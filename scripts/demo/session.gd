@@ -33,6 +33,7 @@ var boss
 var brass := 0
 var freeze := 0.0
 var shake := 0.0
+var clean_view := false
 var cleared := ""
 
 const Gear = preload("arsenal.gd")
@@ -332,15 +333,21 @@ func defeated(foe) -> void:
 		say("+%d brass" % foe.base[7])
 
 func _ready() -> void:
+	if "--trial" in OS.get_cmdline_user_args():
+		save_path = ""
 	Controls.install()
 	hero.game = self
 	enter("nave","font")
 	resume_data = Chronicle.load_slot(save_path)
 	mode = "title"
 	cursor = 0 if resume_data.is_empty() else 1
-	get_window().title = "Project Cathedral  |  The Held Sea"
+	get_window().title = "Project Cathedral  |  The Held Sea"+("  |  No saves" if save_path.is_empty() else "")
 
 func _input(event: InputEvent) -> void:
+	if event is InputEventKey and event.keycode==KEY_K and event.pressed and not event.echo:
+		clean_view = not clean_view
+		shake = 0.0
+		say("Combat effects off" if clean_view else "Combat effects on")
 	if event is InputEventJoypadButton or (event is InputEventJoypadMotion and absf(event.axis_value)>0.55):
 		use_pad = true
 	elif event is InputEventKey or event is InputEventMouseButton:

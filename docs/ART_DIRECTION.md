@@ -1,6 +1,6 @@
 # Art direction | Iron, glass and an overhead sea
 
-> **Phase 3A candidate** · Compare three native body heights and three material tiers in [Character Studio](CHARACTER_STUDIO.md). The bare-headed Wanderer uses a muted neck wrap, leather harness and travel-worn linen. Approval is pending.
+> **Phase 3B** · The 56 px Wanderer is the approved foundation. Use the [motion guide](MOTION.md) for planted strides, depth changes, per-cel blade tips and the Fallen Sentinel, and [Character Studio](CHARACTER_STUDIO.md) for tier and mixed-equipment review.
 
 > **Phase 2 implementation** · The demo reuses the saved eight-frame torch through a shared wall sconce. The knight attachments, enemies, bosses, scenery, effects and HUD use temporary procedural drawing. The layered master and export settings are unchanged. See the [playtest guide](PLAYTEST.md) for the current build. The original design notes follow.
 

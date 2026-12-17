@@ -1,6 +1,6 @@
 # Development roadmap | Earn the next expansion
 
-> **Phase 3A review gate** · The [standing pose and equipment study](CHARACTER_STUDIO.md) covers part of M07. The current scope ends before live integration, movement art or production animation. Artist and scale approval remains pending.
+> **Phase 3B** · The approved 56 px soldier and Fallen Sentinel are live. [Motion review](MOTION.md) records M07 progress and the proposed remaining sprite order. Human evaluation, guard design and a dedicated audio pass remain open.
 
 > **Phase 2 implementation** · The playable demo exercises M02 through M06 and selected later features. The scope includes two continuous automated routes. Physical controller checks, human difficulty tuning and production art gates remain open. See the [playtest guide](PLAYTEST.md) for the current build. The original design notes follow.
 

@@ -10,10 +10,11 @@ func burst(p: Vector2,c: Color) -> void:
 		sparks.append([p,Vector2.from_angle(TAU*i/14)*randf_range(48,158),0.32,c])
 
 func impact(p: Vector2, color: Color, amount: int) -> void:
-	burst(p,color)
-	numbers.append([p,amount,0.58,color])
+	if not game.clean_view:
+		burst(p,color)
+		numbers.append([p,amount,0.58,color])
 	game.freeze = 0.045
-	game.shake = 0.13
+	game.shake = 0.0 if game.clean_view else 0.13
 
 func arrow(at: Vector2,target: Vector2,damage: int) -> void:
 	shots.append([at,(target-at).normalized()*274,damage])
@@ -68,19 +69,9 @@ func _physics_process(dt: float) -> void:
 func _draw() -> void:
 	var p = game.hero
 	var base: Vector2 = p.position-Vector2(0,23)
-	if p.charge>0:
+	if p.charge>0 and not game.clean_view:
 		glow(base,44,44,Color(1,0.69,0.17,p.charge))
 		draw_arc(base,31,-PI/2,-PI/2+TAU*p.charge/0.77,32,Color("ffd981"),2)
-	if p.swing_time>0:
-		var t: float = 1-p.swing_time/p.swing_total
-		draw_set_transform(base,0,Vector2(p.facing,1))
-		var end: float = p.swing_angle()
-		var dir := -1.0 if p.combo==2 else 1.0
-		for i in 8:
-			var col := Color("ffb33f") if p.heavy else Color("ceffff")
-			col.a = (1-i/8.0)*sin(t*PI)
-			draw_arc(Vector2.ZERO,p.reach-i*1.5+(12 if p.heavy else 0),end+dir*(-1.83+i*0.19),end,24,col,1.6)
-		draw_set_transform(Vector2.ZERO)
 	for a in shots:
 		var v: Vector2 = a[1].normalized()
 		line(a[0],a[0]-v*23,Color("9f412c"),3)
@@ -105,6 +96,8 @@ func _draw() -> void:
 				var h := (94.0 if t.kind=="eruption" else 18.0)*(0.73+0.27*sin(t.life*12+i))
 				poly([left,y,left+6,y-h,left+7,y],col)
 				box(left+3,y-h*0.42,2,h*0.42,Color("fffbc7"))
+	if game.clean_view:
+		return
 	for s in sparks:
 		line(s[0],s[0]-s[1]*0.036,s[3],1.6)
 	if not game.settings[1]:

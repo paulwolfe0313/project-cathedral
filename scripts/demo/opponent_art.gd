@@ -8,7 +8,55 @@ const BRASS := Color("c7874b")
 const HOT := Color("ff7934")
 const WAX := Color("e6bb7d")
 const BONE := Color("ffedb5")
+const Sentinel := preload("res://assets/characters/enemies/fallen_sentinel_frames.tres")
 @onready var foe := get_parent()
+var distance := 0.0
+var moving := false
+var clip := "idle"
+var phase := 0.0
+
+func _ready() -> void:
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+
+func march(dx: float) -> void:
+	moving = absf(dx)>0.005
+	if moving and foe.state in ["chase","patrol"]:
+		distance = fposmod(distance+absf(dx)/40.0,1.0)
+
+static func sample(id: String,progress: float) -> Texture2D:
+	var count := Sentinel.get_frame_count(id)
+	var total := 0.0
+	for i in count:
+		total += Sentinel.get_frame_duration(id,i)
+	var t := progress*total
+	for i in count:
+		t -= Sentinel.get_frame_duration(id,i)
+		if t<0:
+			return Sentinel.get_frame_texture(id,i)
+	return Sentinel.get_frame_texture(id,count-1)
+
+func sentinel_pose() -> void:
+	phase = clampf(1.0-foe.timer/foe.duration,0,1)
+	match foe.state:
+		"tell":
+			clip = "tell"
+			# The AI tests a hit one tick after release. Lead with the
+			# accelerating frames during the last 53 ms of the warning.
+			if foe.timer<=0.053:
+				clip = "strike"
+				phase = (0.053-foe.timer)/0.25
+		"strike":
+			clip = "strike"
+			phase = lerpf(0.212,1.0,phase)
+		"recover":
+			clip = "recover"
+		"stun":
+			clip = "hurt"
+		"dead":
+			clip = "defeat"
+		_:
+			clip = "march" if moving else "idle"
+			phase = distance if moving else fposmod(foe.time/1.32,1.0)
 
 func _draw() -> void:
 	var f = foe
@@ -18,10 +66,10 @@ func _draw() -> void:
 	var bob := roundf(sin(f.time*4)*1.1)
 	var stride := sin(f.time*10)*clampf(absf(f.velocity.x)/46,0,1)*4
 	var scale_y := 1.0
-	if f.state=="dead":
+	if f.state=="dead" and f.kind!="sentinel":
 		scale_y = maxf(0.01,ratio)
 		modulate = Color(1,0.57,0.33,ratio)
-	elif f.blink>0:
+	elif f.blink>0 and not f.game.clean_view:
 		modulate = Color(2.5,1.5,1.6)
 	else:
 		modulate = Color.WHITE
@@ -52,6 +100,11 @@ func _draw() -> void:
 		var y: float = -f.size_px.y-23
 		box(-17,y,34,4,INK)
 		box(-16,y+1,32.0*f.hp/f.maximum,2,HOT)
+	if f.kind=="sentinel":
+		sentinel_pose()
+		draw_set_transform(Vector2.ZERO,0,Vector2(f.face,1))
+		draw_texture(sample(clip,phase),Vector2(-72,-80))
+		return
 	var tilt := -0.19 if f.state=="stun" else 0.0
 	draw_set_transform(base,tilt*f.face,Vector2(f.face,scale_y))
 	if f.kind=="antler":

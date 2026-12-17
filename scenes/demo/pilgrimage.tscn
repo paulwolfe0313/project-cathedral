@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/demo/session.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/player/knight.tscn" id="2"]
-[ext_resource type="Script" path="res://scripts/player/keeper.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/player/soldier/motion_actor.gd" id="3"]
 [ext_resource type="Script" path="res://assets/environment/sky.gd" id="4"]
 [ext_resource type="Script" path="res://ui/demo_hud.gd" id="5"]
 

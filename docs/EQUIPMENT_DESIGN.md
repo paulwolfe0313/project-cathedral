@@ -1,6 +1,6 @@
 # Equipment and inventory | Discoveries that change a route
 
-> **Phase 3A study** · [Character Studio](CHARACTER_STUDIO.md) tests ten independent slots, whole-component coverage and two rings plus an amulet. This isolated inventory has no live save mapping.
+> **Phase 3B** · Live armor and weapons map existing save IDs onto [the animated kit](MOTION.md). [Character Studio](CHARACTER_STUDIO.md) retains ten independently changeable slots. Its mixed loadouts, shields and jewelry tests remain disposable.
 
 > **Phase 2 implementation** · The playable inventory has a weapon slot, armor slot, relic slot, key and two consumables. Drops equip directly. Crafting and upgrade tiers remain proposals. See the [playtest guide](PLAYTEST.md) for the current build. The original design notes follow.
 

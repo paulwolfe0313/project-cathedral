@@ -1,5 +1,14 @@
 # Project Cathedral | Repository status
 
+## Phase 3B · Live character motion · 17 December 2026
+
+The owner approved the 56 px soldier. [The Held Sea](../scenes/demo/pilgrimage.tscn) and [Character Studio](../scenes/tests/character_studio.tscn) now share [the animated actor](../scripts/player/soldier/motion_actor.gd). The starting scene path, 640 × 360 viewport, GL Compatibility, save format and reference course remain unchanged. This pass began at clean revision `f86c050`. The earlier approval notes below record prior decisions.
+
+- [Motion guide](MOTION.md) covers inspection, contact, rebuilds, recordings, limits and remaining sprite order. The [hero master](../art_source/characters/soldier/motion_56.aseprite) contains 216 frames and 21 tags. The [Fallen Sentinel](../art_source/characters/enemies/fallen_sentinel.aseprite) has 58 frames across seven actions in six encounters. The three 3A studies remain separate.
+- Aseprite 1.3.18.7 reopened the saved artwork. A second export matched SHA-256 across 49 files in the character source and asset directories. The connectivity check covered 1,728 motion composites without detached pixels. Godot 4.8 Stable imported and started cleanly. Twelve suites at 60 Hz passed 287 checks including the [35 motion checks](../tests/motion.gd), 69 Studio checks and 183 earlier checks. The two personal slot hashes matched.
+- GL captures from simulated play show the Nave route, clean attacks in both directions, aerial actions and a Wax Market defeat. Studio footage is a separate quarter-speed study. Local proofs and logs live in `.godot/motion-review/`. A sprint contact sample moved at most 0.84 px from its starting point. Physical controller trials, human combat feel and packaged-build validation remain open.
+
+
 ## Phase 3A · Visual approval pending · 17 December 2026
 
 [Character Studio](../scenes/tests/character_studio.tscn) and the [equipment production guide](CHARACTER_STUDIO.md) are available for review. The working recommendation is the [56 px Wanderer](../art_source/characters/soldier/wanderer_56.aseprite). The editable 48 and 64 px studies remain alternatives. No hero, physical size or final design has been adopted for the live game.

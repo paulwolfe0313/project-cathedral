@@ -1,5 +1,7 @@
 # Combat design | A hit the player can explain
 
+> **Phase 3B** · The [animated attacks](MOTION.md) use the existing normalized 30–63% contact window and per-target history. A painted blade segment refines the live melee box. Opponent timing and zone rules remain unchanged. K suppresses combat effects for inspection.
+
 > **Phase 2 implementation** · The demo supports a three-hit chain, charged and directional strikes, rolling, stagger, damage, flasks and two bosses. Dedicated guard, parry and perfect block are future work. See the [playtest guide](PLAYTEST.md) for the current build. The original design notes follow.
 
 **Approved direction** · Deliberate, responsive combat with readable counterplay. **Proposal** · All new moves, timings, effects and tuning rules below. Preserve the [current controller](../scripts/player/knight.gd) as the initial comparison.

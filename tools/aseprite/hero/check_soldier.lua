@@ -37,16 +37,20 @@ local function check(n,f,layers,code)
   if failed<=10 then print("DETACHED",n,f,code,p%192-96,p//192-104) end
  end
 end
-for _,n in ipairs{48,56,64} do
- local s=assert(app.open(root.."/art_source/characters/soldier/wanderer_"..n..".aseprite"))
+local motion=app.params.motion=="1"
+local stem=motion and "motion_" or "wanderer_"
+-- Base-3 digits correspond to head, chest, arms, legs and boots.
+local samples={0,121,242,2,33,130,240,181}
+for _,n in ipairs(motion and {56} or {48,56,64}) do
+ local s=assert(app.open(root.."/art_source/characters/soldier/"..stem..n..".aseprite"))
  assert(s.width==192 and s.height==160 and s.colorMode==ColorMode.RGB)
- assert(#s.frames==6 and s.tags[1].name=="idle")
- for f=1,6 do
+ assert((motion or #s.frames==6) and s.tags[1].name=="idle")
+ for f=1,#s.frames do
   local layers={}
   for _,group in ipairs(s.layers) do
    for _,layer in ipairs(group.layers) do
     local cel=layer:cel(f)
-    if layer.name~="cloak_0_back" then assert(cel,layer.name) end
+    if not motion and layer.name~="cloak_0_back" then assert(cel,layer.name) end
     local slot,id=layer.name:match("^([^_]+)_(%d+)_")
     if slot and cel then
      local mask={}
@@ -55,7 +59,7 @@ for _,n in ipairs{48,56,64} do
       assert(alpha==0 or alpha==255)
       if alpha==255 then
        local x,y=pt.x+cel.position.x,pt.y+cel.position.y
-       assert(x>0 and x<191 and y>0 and y<104,layer.name)
+       assert(x>0 and x<191 and y>0 and y<(motion and 159 or 104),layer.name)
        mask[#mask+1]=x+y*192
       end
      end
@@ -63,8 +67,13 @@ for _,n in ipairs{48,56,64} do
     end
    end
   end
-  assert(#layers>=51)
-  for code=0,242 do check(n,f,layers,code) end
+  if motion then
+   assert(#layers>=30)
+   for _,code in ipairs(samples) do check(n,f,layers,code) end
+  else
+   assert(#layers>=51)
+   for code=0,242 do check(n,f,layers,code) end
+  end
  end
 end
 print("Aseprite composites checked",total,"detached",failed)

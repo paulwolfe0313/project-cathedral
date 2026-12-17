@@ -33,19 +33,9 @@ var healing := 0.0
 var last_roll := 0.0
 var landed := 0.0
 
-func _enter_tree() -> void:
-	# The prototype owns the base armor renderer. This variant changes equipment only.
-	$Art.set_script(preload("res://assets/sprites/keeper_art.gd"))
-
-func swing_angle() -> float:
-	var direction := 0.0
-	if attack_line<0:
-		direction = -PI/2
-	elif attack_line>0 and airborne:
-		direction = PI/2
-	var t := 1.0-swing_time/swing_total
-	var arc := lerpf(-1.9,1.28,smoothstep(0.07,0.68,t))
-	return direction+(-arc if combo==2 else arc)
+# Resolve visuals against the controller's tick before checking contact.
+func sample_strike() -> void:
+	pass
 
 func hurtbox() -> Rect2:
 	return Rect2(position-Vector2(9,38),Vector2(18,38))
@@ -125,6 +115,7 @@ func _attack_step(delta: float) -> void:
 		return
 	swing_time = maxf(0,swing_time-delta)
 	swinging = SWING_TIME*swing_time/swing_total
+	sample_strike()
 	if not active_contact():
 		return
 	game.break_seal()

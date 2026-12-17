@@ -3,13 +3,17 @@ extends Node2D
 const Kit = preload("regalia.gd")
 const Rig = preload("soldier_rig.gd")
 var kit := Kit.new()
-var rig := Rig.new()
+var rig := Rig.new(1,true)
 var pose := 0
 var elapsed := 0.0
 var playing := true
 var debug := false
 var show_joints := false
-var angle := INF
+# The actor or the studio samples a shared phase. Standalone art may autoplay.
+var phase := 0.0
+var total_ms := 0.0
+var stretch := 1.0
+const ATTACKS := ["cross","return","thrust","heavy","rise","plunge","air_cut"]
 var live_edge := false
 var isolate := -1
 var ink_shadow := true
@@ -26,9 +30,10 @@ func select_clip(id: String,repeat:=true) -> bool:
 			loop = repeat
 			first_pose = int(tag[1])
 			last_pose = int(tag[2])
-			pose = first_pose
-			elapsed = 0
-			playing = true
+			total_ms = 0.0
+			for i in range(first_pose,last_pose+1):
+				total_ms += rig.data.frames[i].ms
+			seek(0.0)
 			return true
 	return false
 
@@ -36,35 +41,63 @@ func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	select_clip("idle")
 
+func seek(progress: float) -> void:
+	rig.reset_legs()
+	phase = clampf(progress,0,1)
+	elapsed = total_ms*phase
+	pose = first_pose
+	while pose<last_pose and elapsed>=rig.data.frames[pose].ms-0.0001:
+		elapsed -= rig.data.frames[pose].ms
+		pose += 1
+	live_edge = clip in ATTACKS and phase>=0.30 and phase<=0.63
+	queue_redraw()
+
+func sample(id: String,progress: float) -> void:
+	if clip!=id and not select_clip(id):
+		return
+	seek(progress)
+
+func phase_at(index: int) -> float:
+	var ms := 0.0
+	for i in range(first_pose,index):
+		ms += rig.data.frames[i].ms
+	return ms/total_ms
+
 func _process(delta: float) -> void:
 	if playing:
-		elapsed += delta*1000
-		while elapsed>=rig.data.frames[pose].ms:
-			elapsed -= rig.data.frames[pose].ms
-			if pose<last_pose:
-				pose += 1
-			elif loop:
-				pose = first_pose
-			else:
-				playing = false
-				break
-	queue_redraw()
+		var next := phase+delta*1000.0/total_ms
+		if not loop and next>=1:
+			playing = false
+		seek(fposmod(next,1.0) if loop else next)
+
+func _part(part: Dictionary) -> void:
+	if not kit.visible_part(part) or (isolate>=0 and part.slot!=kit.SLOTS[isolate]):
+		return
+	var source := Rig.rect(part.box)
+	var dest := Rect2(Rig.vec(part.at),source.size)
+	if part.slot in ["legs","boots"] and rig.support!="" and part.key.contains("_"+rig.support+"_"):
+		dest.position.x += rig.correction
+	if part.slot=="weapon" and stretch!=1.0:
+		var point := rig.joint(pose,"main_grip")
+		draw_set_transform(point,0,Vector2(stretch,1))
+		dest.position -= point
+	draw_texture_rect_region(rig.texture,dest,source)
+	if part.slot=="weapon" and stretch!=1.0:
+		draw_set_transform(Vector2.ZERO)
 
 func _draw() -> void:
 	if ink_shadow and isolate<0:
 		draw_line(Vector2(-15,-0.5),Vector2(14,-0.5),Color("070512a4"),1)
+	var placed := false
 	for part in rig.data.frames[pose].parts:
-		if not kit.visible_part(part) or (isolate>=0 and part.slot!=kit.SLOTS[isolate]):
+		if rig.leg_pose>=0 and part.slot in ["legs","boots"]:
+			if not placed:
+				for piece in rig.data.frames[rig.leg_pose].parts:
+					if piece.slot in ["legs","boots"]:
+						_part(piece)
+				placed = true
 			continue
-		var source := Rig.rect(part.box)
-		var dest := Rect2(Rig.vec(part.at),source.size)
-		if part.slot=="weapon" and is_finite(angle):
-			var point := rig.joint(pose,"main_grip")
-			draw_set_transform(point,angle-(Rig.vec(part.tip)-point).angle())
-			dest.position -= point
-		draw_texture_rect_region(rig.texture,dest,source)
-		if part.slot=="weapon" and is_finite(angle):
-			draw_set_transform(Vector2.ZERO)
+		_part(part)
 	if debug:
 		_geometry()
 	if show_joints:
@@ -88,9 +121,9 @@ func _geometry() -> void:
 			draw_line(bone[0]+normal*side,bone[1]+normal*side,Color("ff3541"),0.7)
 		draw_arc(bone[1],bone[2],0,TAU,18,Color("ff3541"),0.6)
 	draw_rect(rig.physical(),Color("43ff85"),false,0.86)
-	var edge := rig.blade(pose,kit.selected[5],angle)
+	var edge := rig.blade(pose,kit.selected[5],stretch)
 	if not edge.is_empty():
 		draw_line(edge[0],edge[1],Color("ff7b1649"),3)
-		draw_line(edge[0],edge[1],Color("ff891b") if live_edge else Color("ffb44f"),1.15)
+		draw_line(edge[0],edge[1],Color("ff930f") if live_edge else Color("7a93b6"),1.15)
 		for v in edge:
-			draw_circle(v,1.5,Color("ff7a12"))
+			draw_circle(v,1.5,Color("ff7a12") if live_edge else Color("7a93b6"))

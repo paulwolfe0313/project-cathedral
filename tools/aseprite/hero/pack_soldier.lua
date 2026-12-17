@@ -4,7 +4,8 @@ local P=dofile(app.params.root.."/tools/aseprite/hero/layout.lua")
 local src=assert(app.params.source)
 local sprite=assert(app.open(src))
 local n=assert(tonumber(app.params.size))
-local stem=app.params.dest.."/wanderer_"..n
+local motion=app.params.motion=="1"
+local stem=app.params.dest..(motion and "/motion_" or "/wanderer_")..n
 assert(sprite.width==P.w and sprite.height==P.h)
 local result={version=1,size=n,origin={P.ox,P.oy},canvas={P.w,P.h},frames={},tags={}}
 for _,tag in ipairs(sprite.tags) do
@@ -18,7 +19,7 @@ local function visit(group)
   else
    assert(not known[layer.name],"Duplicate part "..layer.name)
    known[layer.name]=layer
-   if layer.name~="Sockets" and layer.name~="Anatomy_reference" then
+   if not layer.name:match("^Sockets%d*$") and not layer.name:match("^Tip%d$") and layer.name~="Anatomy_reference" then
     local slot,id=layer.name:match("^([^_]+)_(%d+)_")
     assert(slot,layer.name)
     layers[#layers+1]={layer=layer,slot=slot,id=tonumber(id)}
@@ -44,13 +45,17 @@ local function place(img)
 end
 for f,fr in ipairs(sprite.frames) do
  local frame={ms=math.floor(fr.duration*1000+0.5),joints={},parts={}}
- local rig=assert(known.Sockets:cel(f),"Missing socket markers on frame "..f)
- for pt in rig.image:pixels() do
-  local c=pt()
-  if app.pixelColor.rgbaA(c)>0 then
-   local name=assert(P.keys[app.pixelColor.rgbaB(c)])
-   assert(not frame.joints[name],"Duplicate socket "..name)
-   frame.joints[name]={pt.x+rig.position.x-P.ox,pt.y+rig.position.y-P.oy}
+ for _,plane in ipairs({known.Sockets,known.Sockets2,known.Sockets3}) do
+  local rig=plane:cel(f)
+  if rig then
+   for pt in rig.image:pixels() do
+    local c=pt()
+    if app.pixelColor.rgbaA(c)>0 then
+     local name=assert(P.keys[app.pixelColor.rgbaB(c)])
+     assert(not frame.joints[name],"Duplicate socket "..name)
+     frame.joints[name]={pt.x+rig.position.x-P.ox,pt.y+rig.position.y-P.oy}
+    end
+   end
   end
  end
  for _,name in ipairs(P.keys) do assert(frame.joints[name],name) end
@@ -62,16 +67,28 @@ for f,fr in ipairs(sprite.frames) do
    assert(rect.width>0 and rect.height>0,row.layer.name)
    local x=cel.position.x+rect.x
    local y=cel.position.y+rect.y
-   assert(x>0 and y>0 and x+rect.width<P.w and y+rect.height<P.h,row.layer.name)
+   assert(x>0 and y>0 and x+rect.width<P.w and y+rect.height<P.h,row.layer.name.." "..f.." "..x..","..y..".."..(x+rect.width)..","..(y+rect.height))
    local crop=Image(img,rect)
    local t={key=row.layer.name,slot=row.slot,id=row.id,box=place(crop),at={x-P.ox,y-P.oy},
     order=index+(cel.zIndex or 0),rank=index}
    if row.slot=="weapon" then
-    local low,high=rect.height,-1
-    for j=0,rect.height-1 do
-     if app.pixelColor.rgbaA(crop:getPixel(rect.width-1,j))>0 then low=math.min(j,low) high=j end
+    local guide=known["Tip"..row.id]
+    local marker=guide and guide:cel(f)
+    if marker then
+     local bounds=marker.image:shrinkBounds()
+     assert(bounds.width==1 and bounds.height==1,"Ambiguous tip on "..f)
+     local u,v=marker.position.x+bounds.x,marker.position.y+bounds.y
+     assert(u>=x and v>=y and u<x+crop.width and v<y+crop.height and
+      app.pixelColor.rgbaA(crop:getPixel(u-x,v-y))>0,"Tip outside blade on "..f.." / "..row.id)
+     t.tip={u-P.ox,v-P.oy}
+    else
+     assert(not motion or f<=6,"Missing blade tip on "..f)
+     local low,high=rect.height,-1
+     for j=0,rect.height-1 do
+      if app.pixelColor.rgbaA(crop:getPixel(rect.width-1,j))>0 then low=math.min(j,low) high=j end
+     end
+     t.tip={t.at[1]+rect.width-1,t.at[2]+math.floor((low+high)/2)}
     end
-    t.tip={t.at[1]+rect.width-1,t.at[2]+math.floor((low+high)/2)}
    end
    table.insert(frame.parts,t)
   end
@@ -82,6 +99,7 @@ for f,fr in ipairs(sprite.frames) do
  end)
  result.frames[f]=frame
 end
+assert(top+tall+1<=4096,"Split motion atlas before exceeding 4096 pixels")
 local atlas=Image(width,top+tall+1,ColorMode.RGB)
 for _,part in ipairs(images) do atlas:drawImage(part[1],part[2]) end
 atlas:saveAs(stem.."_parts.png")
@@ -91,7 +109,7 @@ file:close()
 print("RIG",n,#layers,#result.frames,#images,atlas.width,atlas.height)
 -- Review sheets are derived examples only. Runtime uses the independent atlas.
 for tier=1,2 do
- local columns=math.min(6,#result.frames)
+ local columns=math.min(motion and 16 or 6,#result.frames)
  local sheet=Image(P.w*columns,P.h*math.ceil(#result.frames/columns),ColorMode.RGB)
  for f,frame in ipairs(result.frames) do
   for _,part in ipairs(frame.parts) do

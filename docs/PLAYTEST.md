@@ -1,4 +1,6 @@
-# The Held Sea | Phase 2 playtest
+# The Held Sea | Playtest
+
+The approved 56 px soldier and Fallen Sentinel now appear in regular play. K toggles clean combat review. For a save-free run, launch with `-- --trial` or open [Character Studio](CHARACTER_STUDIO.md) and press P. See [motion and capture instructions](MOTION.md).
 
 Open the project in Godot 4.8 Stable and press F5. The default [Pilgrimage scene](../scenes/demo/pilgrimage.tscn) opens on the title screen. The [original Nave](../scenes/levels/nave.tscn) and [torch preview](../scenes/tests/torch_preview.tscn) still run separately with F6.
 

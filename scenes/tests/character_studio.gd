@@ -61,12 +61,15 @@ var mixed := -1
 var debug := false
 var pins := false
 var frozen := false
-var frame := 0
+var phase := 0.0
+var slow := false
+var clip := "walk"
+var names: Array[String] = []
 var isolated := false
 var pan := Vector2.ZERO
 var testing := false
 var help := false
-var sample := false
+
 
 func _ready() -> void:
 	game = Demo.instantiate()
@@ -78,6 +81,8 @@ func _ready() -> void:
 	game.begin(false)
 	actor.art.kit = kit
 	actor.scale_body(scale_index)
+	for tag in actor.art.rig.data.tags:
+		names.append(tag[0])
 	for i in 5:
 		var subject := Art.new()
 		stage.add_child(subject)
@@ -122,6 +127,7 @@ func play() -> void:
 	actor.art.visible = true
 	actor.bonus = Vector4i.ZERO
 	game.begin(false)
+	scale_index = 1
 	actor.scale_body(scale_index)
 	actor.apply_jewelry()
 	actor.rest()
@@ -134,6 +140,12 @@ func play() -> void:
 func _process(dt: float) -> void:
 	var offset := ((get_viewport().get_visible_rect().size-Vector2(640,360))*0.5).floor()
 	overlay.offset = offset
+	if not testing and not frozen and not help:
+		var reference = subjects[1] if mode==2 else subjects[0]
+		phase = fposmod(phase+dt*(250.0 if slow else 1000.0)/reference.total_ms,1.0)
+		for node in subjects:
+			if node.visible:
+				node.seek(phase)
 	if not testing and mode==1:
 		var axis := Vector2(int(Input.is_key_pressed(KEY_RIGHT))-int(Input.is_key_pressed(KEY_LEFT)),
 			int(Input.is_key_pressed(KEY_DOWN))-int(Input.is_key_pressed(KEY_UP)))
@@ -146,7 +158,7 @@ func _place(index: int,x: float,y: float,k: int,size_index: int,look: int) -> vo
 	var node = subjects[index]
 	node.visible = true
 	node.rig.select(size_index)
-	node.select_clip("idle")
+	node.select_clip(clip if size_index==1 and mode!=2 else "idle")
 	node.scale = Vector2(k*facing,k)
 	node.position = Vector2(x,y).round()
 	node.kit = kit if look<0 else Kit.new()
@@ -156,12 +168,11 @@ func _place(index: int,x: float,y: float,k: int,size_index: int,look: int) -> vo
 	node.isolate = -1
 	node.debug = debug
 	node.show_joints = pins
-	node.playing = not frozen and not sample
-	node.pose = frame
-	node.elapsed = 0
-	node.angle = -0.27 if sample else INF
-	node.live_edge = sample
-	node.queue_redraw()
+	node.playing = false
+	node.seek(phase)
+
+func lineup_scale() -> int:
+	return 3 if clip in ["idle","step","walk","run"] else 2
 
 func _position_subject() -> void:
 	var k: int = ZOOM[zoom]
@@ -171,6 +182,10 @@ func _position_subject() -> void:
 	if k==1 and background>=2:
 		y = 280
 	var x := 217.0-facing*minf(16*k,61)
+	if clip=="plunge" and k==2:
+		y = 188
+	if clip in Art.ATTACKS and k==4:
+		x = 218-facing*124
 	subjects[0].position = (Vector2(x,y)+pan).round()
 	overlay.get_node("Backdrop").queue_redraw()
 
@@ -186,7 +201,14 @@ func refresh() -> void:
 	if mode==0:
 		for i in 3:
 			var x: int = [64,254,462][i] if facing>0 else [143,350,574][i]
-			_place(i,x,(269 if scale_index==2 else 254) if background<2 else 280,3,scale_index,i)
+			var y := (269 if scale_index==2 else 254) if background<2 else 280
+			if lineup_scale()==2:
+				x = [123,279,442][i] if facing>0 else [517,361,198][i]
+				if clip not in ["charge","heavy","roll"]:
+					x = [81,260,452][i] if facing>0 else [559,380,188][i]
+				if clip=="plunge":
+					y = 180
+			_place(i,x,y,lineup_scale(),scale_index,i)
 	elif mode==1:
 		_place(0,0,0,ZOOM[zoom],scale_index,-1)
 		_position_subject()
@@ -209,6 +231,17 @@ func refresh() -> void:
 func focus() -> void:
 	mode = 1
 	pan = Vector2.ZERO
+
+func choose(id: String) -> void:
+	clip = id
+	scale_index = 1
+	phase = 0
+	frozen = false
+	if mode==2:
+		focus()
+	if mode==1 and (clip in Art.ATTACKS or clip in ["charge","roll"]) and zoom>1:
+		zoom = 1
+	refresh()
 
 func _input(event: InputEvent) -> void:
 	if not event is InputEventKey or not event.pressed or event.echo:
@@ -236,6 +269,9 @@ func _input(event: InputEvent) -> void:
 		return
 	elif key==KEY_TAB:
 		mode = (mode+1)%4
+		if mode==2:
+			clip = "idle"
+			phase = 0
 		isolated = false
 		pan = Vector2.ZERO
 	elif key==KEY_B:
@@ -245,6 +281,8 @@ func _input(event: InputEvent) -> void:
 		facing *= -1
 	elif key in [KEY_BRACKETLEFT,KEY_BRACKETRIGHT]:
 		scale_index = posmod(scale_index+(-1 if key==KEY_BRACKETLEFT else 1),3)
+		clip = "idle"
+		phase = 0
 	elif key==KEY_Z:
 		if mode==1:
 			zoom = (zoom+1)%4
@@ -269,15 +307,25 @@ func _input(event: InputEvent) -> void:
 		isolated = false
 		focus()
 	elif key==KEY_L:
-		frame = subjects[0].pose
 		frozen = not frozen
+	elif key==KEY_T:
+		slow = not slow
+	elif key in [KEY_COMMA,KEY_PERIOD]:
+		choose(names[posmod(names.find(clip)+(-1 if key==KEY_COMMA else 1),names.size())])
+		return
 	elif key==KEY_N:
-		frame = subjects[0].pose+1 if subjects[0].pose<subjects[0].last_pose else subjects[0].first_pose
+		var ref = subjects[0]
+		var count: int = ref.last_pose-ref.first_pose+1
+		var step := -1 if event.shift_pressed else 1
+		phase = ref.phase_at(ref.first_pose+posmod(ref.pose-ref.first_pose+step,count))
 		frozen = true
 	elif key==KEY_V:
-		sample = not sample
-		debug = true
 		focus()
+		choose("cross")
+		zoom = 2
+		phase = 0.47
+		frozen = true
+		debug = true
 	elif key==KEY_HOME:
 		pan = Vector2.ZERO
 	else:

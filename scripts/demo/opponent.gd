@@ -215,6 +215,7 @@ func _act(delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	if not game.playing():
 		return
+	var before := position.x
 	timer -= delta
 	time += delta
 	blink = maxf(0,blink-delta)
@@ -227,4 +228,6 @@ func _physics_process(delta: float) -> void:
 			set_physics_process(false)
 	else:
 		_act(delta)
+	if kind=="sentinel":
+		get_child(1).march(position.x-before)
 	get_child(1).queue_redraw()
