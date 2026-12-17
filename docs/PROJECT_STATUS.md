@@ -1,5 +1,15 @@
 # Project Cathedral | Repository status
 
+## Phase 3D and 4A · Combat and interface · 17 December 2026
+
+Start with the [combat and interface field guide](VESPER.md), [playtest controls](PLAYTEST.md) and [native gallery](../reviews/phase_4a/index.html). Work started from clean `a9aeb80`. A verified recovery copy outside Git contains all 376 project files in the preservation set. The existing Pilgrimage startup path, original prototype, renderer and 640 × 360 game resolution remain intact.
+
+- Projectile paths now stop on the nearest solid or actor. Enemy Studio has six numbered drills. The 56 px Wanderer gains eight authored combat motions, branching actions, explicit critical input and attack commitment. Enemies have individual posture profiles.
+- Twelve editable UI masters feed the title, HUD and journal. Inventory comparisons and character forecasts share combat calculations. The 15 Rose skills and eight rooms retain their gameplay data. Version 1 saves accept optional map survey data and markers.
+- The isolated regression run passed 499 checks across 17 suites plus 56 GL layout and mouse checks. Simulated controller input and live Windows GL rendering were tested. Native 1440p and a physical controller still need hardware review.
+- During the final 60 FPS profile each room averaged approximately 60 FPS. The longest steady-play sample took 24.29 ms. Room entry and warm gameplay are reported separately in the guide. Watch texture memory as more equipment variants enter production.
+- Next, play the six drills on a physical Xbox pad, review remaining attack overlap and class readability, and check 1440p on a suitable display. Earlier milestones follow.
+
 ## Phase 3C · Enemy population and healing · 17 December 2026
 
 The approved 56 px Wanderer sets the production standard for new humanoids. The [review gallery](../reviews/phase_3c/index.html) covers all eight regular enemies, both bosses and the Amber Vial. [Enemy Studio](ENEMY_STUDIO.md) lists the active editable masters, controls, contact sheets, publishing workflow, profiling data and open issues. Work began from clean revision `90f031a`. Startup, renderer, room geometry, player movement artwork and the v1 save schema are unchanged.

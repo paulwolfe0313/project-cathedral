@@ -88,6 +88,7 @@ func hit(amount: int,direction: int) -> void:
 		art.sample("death" if health<=0 else "hurt",0)
 
 func attack_name() -> String:
+	if not form.is_empty(): return form
 	if attack_line<0:
 		return "rise"
 	if attack_line>0 and airborne:

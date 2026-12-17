@@ -1,5 +1,6 @@
 extends CharacterBody2D
 
+const Trace := preload("trajectory.gd")
 const Art = preload("watch_art.gd")
 const Motion = preload("foe_motion.gd")
 # HP, speed, view, reach, damage, tell, recovery, brass, poise
@@ -67,11 +68,67 @@ var last_tip := Vector2.ZERO
 var cadence := 0
 var art: Node2D
 
+# A posture break creates a timed opening. Re-entry is locked until the
+# defender has had time to stand. Heavy enemies brace late in their tell.
+const RESOLVE := {
+	"sentinel":[1.0,.44,.8,true],"archer":[.8,.51,.84,true],"hound":[.73,.42,.7,false],
+	"penitent":[1.22,.44,.87,true],"wraith":[1.55,.63,.72,false],"sister":[1,.4,1.0,true],
+	"halberdier":[2.65,.68,.89,true],"guardian":[5.15,.86,1.12,true],
+	"pell":[9.2,1.4,1.24,false],"antler":[11.7,1.65,1.32,false]}
+var maximum_poise := 1.0
+var poise_rate := 1.0
+var poise_delay := 1.25
+var stagger_span := .7
+var break_lock := 0.0
+var susceptible := false
+var opening := 0.0
+var alert_pressure := 0.0
+var exposed := 0.0
+var rethink := 0.0
+var shift_dir := 1
+var resistance := .54
+var punish_scale := 1.28
+var brace_time := .31
+
+func can_critical(p) -> bool:
+	if not susceptible or hp<=0 or intangible() or state in ["intro","dormant"] or not p.is_on_floor(): return false
+	var dx: float = p.position.x-position.x
+	if absf(dx)<17 or absf(dx)>43 or absf(p.position.y-position.y)>12 or dx*p.facing>=0: return false
+	var unaware := state in ["idle","turn","patrol","return"] and memory<=0 and dx*face<0
+	return (unaware or opening>0) and _clear(p.position-Vector2(0,27),position-Vector2(0,27))
+
+func open_guard(hold: float) -> void:
+	opening = 0
+	guard_break = true
+	velocity.x = 0
+	break_lock = maxf(break_lock,hold+1.0)
+	change_state("stun",hold)
+
+func braced() -> bool:
+	return kind in HEAVIES and (state=="strike" or (state=="tell" and timer<brace_time))
+
+func firing_lane(to: Vector2) -> bool:
+	var origin := world_at(motion.tip)
+	return _clear(world_at(motion.heart),origin) and _clear(origin,to)
+
+func seek_lane() -> void:
+	if rethink<=0:
+		shift_dir = 1 if position.x<(patrol.x+patrol.y)*.5 else -1
+		rethink = .65
+	cooldown = maxf(cooldown,.32)
+	change_state("flank",.38)
+
 func setup(session, key: String, row: Array) -> void:
 	game = session
 	uid = key
 	kind = row[0]
 	base = STATS[kind]
+	var profile: Array = RESOLVE[kind]
+	maximum_poise = profile[0]
+	poise_rate = profile[1]
+	stagger_span = profile[2]
+	susceptible = profile[3]
+	poise = maximum_poise
 	maximum = base[0]
 	hp = maximum
 	boss = kind in ["pell","antler"]
@@ -132,13 +189,19 @@ func hurtbox() -> Rect2:
 	return outer
 
 func touched_by(player,bounds: Rect2) -> bool:
+	if absf(player.position.x-position.x)>bounds.size.x+size_px.x+45: return false
+	var edge: PackedVector2Array = player.edge()
 	for zone in hurt_regions():
-		if player.blade_touches(zone,bounds) and _clear(player.position-Vector2(0,20),zone.get_center()):
+		if not bounds.intersects(zone): continue
+		if edge.is_empty():
+			if player.blade_touches(zone,bounds) and _clear(player.position-Vector2(0,26),zone.get_center()): return true
+			continue
+		if player.blade_touches(zone,bounds) and Trace.contact(game.room,player.position-Vector2(0,27),edge,zone,3):
 			return true
 	return false
 
 func _clear(a: Vector2,b: Vector2) -> bool:
-	return get_world_2d().direct_space_state.intersect_ray(PhysicsRayQueryParameters2D.create(a,b,1)).is_empty()
+	return Trace.clear(game.room,a,b)
 
 func change_state(next: String, seconds: float) -> void:
 	state = next
@@ -176,14 +239,14 @@ func _pose() -> void:
 			else:
 				motion.seek("idle",fposmod(time/1.32,1.0))
 
-func receive(amount: int, force: float) -> void:
+func receive(amount: int, force: float, execution:=false) -> void:
 	if hp<=0 or intangible():
 		return
 	if boss and not active:
 		_engage()
 	var back: bool = (game.hero.position.x-position.x)*face<0
 	var armor := kind in ["guardian","sentinel","halberdier","pell"]
-	if kind=="guardian" and amount<maximum:
+	if not execution and kind=="guardian" and amount<maximum:
 		amount = roundi(amount*(1.35 if back else .68))
 	if kind=="halberdier" and absf(position.x-game.hero.position.x)<48:
 		force *= 1.9
@@ -192,21 +255,29 @@ func receive(amount: int, force: float) -> void:
 	hp = maxi(0,hp-amount)
 	blink = 0.115 if game.fx.options.reaction else 0.0
 	var where := position-Vector2(0,size_px.y*.61)
-	game.fx.impact(where,Color("ffcb70"),amount)
+	game.fx.impact(where,Color("ffe9b4") if execution else Color("ffcb70"),amount,2 if execution else int(force>=2.0))
 	game.fx.emit("armor" if armor else ("magic" if kind in ["sister","wraith"] else "blood"),where,-face)
-	poise += force
-	decay = 1.1
+	if execution:
+		game.fx.emit("critical",where,-face)
+		opening = 0
+	elif break_lock<=0 and state not in ["stun","transform","intro"]:
+		var weight := resistance if braced() else (punish_scale if state=="recover" else 1.0)
+		poise = maxf(0,poise-force*weight)
+		decay = poise_delay
+	alert_pressure = minf(3.0,alert_pressure+.85)
 	point = game.hero.position.x
 	memory = 2.1
 	if hp==0:
 		change_state("dead",1.0 if boss else .72)
 		game.fx.emit("death",where,face)
 		game.defeated(self)
-	elif poise>=base[8] and state not in ["stun","transform"] and (not boss or state=="recover"):
-		poise = 0
-		guard_break = force>1.5 or state=="guard" or boss
-		change_state("stun",.53 if guard_break else .29)
-		velocity.x = signf(position.x-game.hero.position.x)*104 if game.fx.options.knockback else 0.0
+	elif execution or (poise<=0 and break_lock<=0 and state not in ["stun","transform","intro"]):
+		guard_break = true
+		opening = stagger_span*.85 if susceptible and not execution else 0.0
+		break_lock = stagger_span+.6
+		game.fx.emit("break",where,face)
+		change_state("stun",stagger_span if not execution else .52)
+		velocity.x = signf(position.x-game.hero.position.x)*(86 if execution else 40) if game.fx.options.knockback else 0.0
 	elif state=="dormant":
 		change_state("intro",.48)
 
@@ -238,9 +309,10 @@ func _plan() -> void:
 			if move=="bash": tell = .39
 		"guardian":
 			move = ["crush","slam","sweep"][cycle%3]
+			if dx<51 and cycle>1: move = "sweep"
 			if move=="crush": tell += .35
 		"halberdier":
-			move = "cleave" if dx<55 else ["low","thrust","cleave"][cycle%3]
+			move = "low" if dx<59 else ("thrust" if game.hero.velocity.x*face< -38 else ["low","thrust","cleave"][cycle%3])
 		"sister":
 			move = "shift" if dx<65 and cycle%2==1 else ("star" if cycle%2 else "curse")
 			if cycle%3==0 and dx>65 and _ally():
@@ -253,7 +325,7 @@ func _plan() -> void:
 		"wraith":
 			move = ["veil","chime","dash"][cycle%3]
 		_:
-			move = ["delay","cut","return"][cycle%3]
+			move = "delay" if alert_pressure>1.35 and cycle%2==1 else ["delay","cut","return"][cycle%3]
 			if move=="delay": tell += .33
 	change_state("tell",tell)
 
@@ -283,7 +355,7 @@ func _release() -> void:
 	var pos: Vector2 = world_at(motion.tip)
 	match move:
 		"arrow","fire","chime","star":
-			if _clear(pos,aim):
+			if firing_lane(aim):
 				game.fx.arrow(pos,aim,base[4]+(4 if move=="fire" else 0),move)
 		"needles":
 			for lane in [-3,-2,-1,1,2,3]:
@@ -321,11 +393,7 @@ func has_contact(target: Rect2) -> bool:
 		return false
 	if not motion.active:
 		return false
-	var edge := attack_edge()
-	var area := target.grow(contact_radius())
-	var n := (edge[1]-edge[0]).orthogonal()
-	var overlaps := absf(n.dot(area.get_center()-edge[0])) <= n.abs().dot(area.size)*.5
-	return overlaps and target.intersects(hit_zone(),true) and _clear(position-Vector2(0,22),target.get_center())
+	return Trace.contact(game.room,position-Vector2(0,22),attack_edge(),target,contact_radius())
 
 func _strike() -> float:
 	var speed: float = {"cut":86,"return":62,"delay":106,"lunge":202,"grab":92,
@@ -349,7 +417,7 @@ func _strike() -> float:
 		var at: Vector2 = world_at(motion.tip)
 		at.y = home_y
 		game.fx.emit("debris",at,face)
-		game.fx.wave(at,face,17)
+		if _clear(position-Vector2(0,25),at-Vector2(0,5)): game.fx.wave(at,face,17)
 	if not landed and move not in SHOTS and move not in SPELLS:
 		for zone in game.hero.regions():
 			if has_contact(zone):
@@ -393,9 +461,14 @@ func _pursue(dx: float,dy: float) -> float:
 		sees = false
 		heard = false
 	sees = (sees or boss) and (boss or memory>0 or dx*face>=0 or d<base[2]*.68)
+	if dx*face<0 and memory<=0 and not boss and game.hero.quiet_steps>0 and not noisy and d>=17: sees = false
 	if sees:
 		sees = _clear(position-Vector2(0,size_px.y*.55),game.hero.position-Vector2(0,21))
+	if sees and (game.hero.healing>0 or (game.hero.heavy and game.hero.attack_phase() in ["follow","recovery"]) or game.hero.velocity.x*face>98):
+		exposed = minf(.45,exposed+get_physics_process_delta_time())
+	else: exposed = 0
 	if sees:
+		if exposed>.18: run *= 1.18
 		var fresh := memory<=0
 		point = game.hero.position.x
 		memory = 1.65
@@ -410,7 +483,7 @@ func _pursue(dx: float,dy: float) -> float:
 				return 0
 			return face*run
 		var room_behind := position.x-face*16>patrol.x and position.x-face*16<patrol.y
-		if room_behind and ((kind=="archer" and d<110 and d>42) or (kind=="halberdier" and d<60 and cooldown>0)):
+		if room_behind and exposed<.18 and ((kind=="hound" and cooldown>0 and d<65) or (kind=="sister" and d>64 and d<108) or (kind=="archer" and d<110 and d>42) or (kind=="halberdier" and d<60 and cooldown>0)):
 			state = "retreat"
 			return -face*run
 		var reach: float = base[3]
@@ -419,7 +492,9 @@ func _pursue(dx: float,dy: float) -> float:
 			reach = 83
 		if d<=reach and (absf(dy)<size_px.y*.72 or kind in ["archer","sister","wraith"]):
 			if _can_commit():
-				_plan()
+				if kind in ["archer","sister","wraith"] and d>42 and not firing_lane(game.hero.position-Vector2(0,21)):
+					seek_lane()
+				else: _plan()
 			else:
 				state = "guard"
 			return 0
@@ -453,6 +528,8 @@ func _pursue(dx: float,dy: float) -> float:
 func _act(delta: float) -> float:
 	var offset: Vector2 = game.hero.position-position
 	var distance := absf(offset.x)
+	if state=="flank" and timer>0:
+		return shift_dir*float(base[1])
 	if state=="dormant":
 		if distance<(155 if kind=="sister" else 121) and absf(offset.y)<78:
 			change_state("intro" if kind=="penitent" else "alert",.71)
@@ -466,8 +543,16 @@ func _act(delta: float) -> float:
 			return 0
 		state = "chase"
 	elif state=="tell":
-		if move in SHOTS and timer>duration*.45 and offset.x*face>=0:
-			aim = game.hero.position-Vector2(0,21)
+		if move in SHOTS or (kind=="sister" and move=="curse"):
+			var eye: Vector2 = game.hero.position-Vector2(0,21)
+			if not _clear(world_at(motion.head),eye):
+				seek_lane()
+				return 0
+			if timer>duration*.45 and offset.x*face>=0:
+				aim = eye
+			if move in SHOTS and not firing_lane(aim):
+				seek_lane()
+				return 0
 		if timer<=0:
 			_release()
 		return 0
@@ -506,8 +591,15 @@ func _physics_process(delta: float) -> void:
 	memory -= delta
 	blink = maxf(0,blink-delta)
 	decay -= delta
-	if decay<=0:
-		poise = 0
+	opening = maxf(0,opening-delta)
+	rethink -= delta
+	alert_pressure = maxf(0,alert_pressure-delta*.43)
+	if break_lock>0:
+		break_lock -= delta
+		if break_lock<=0:
+			poise = maximum_poise
+	elif decay<=0:
+		poise = minf(maximum_poise,poise+poise_rate*delta)
 	if state=="dead":
 		if position.y<home_y-1:
 			position.y = minf(home_y,position.y+delta*120)

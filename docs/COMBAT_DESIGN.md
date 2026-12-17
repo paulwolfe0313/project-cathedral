@@ -1,5 +1,7 @@
 # Combat design | A hit the player can explain
 
+> **Implemented in Phase 3D** · [Strike table and test drills](VESPER.md) cover the live 15 forms, 140 ms single buffer, reciprocal cover, posture recovery and deliberate Q or R3 critical attacks. See [the combat recordings](../reviews/phase_4a/index.html#combat). Earlier design targets below remain proposals where they differ.
+
 > **Phase 3C** · The Wanderer retains the 30–63% directional strike interval and per-target hit history. Enemy attacks use four marked release frames inside 16-cel actions. The [Vial and combat guide](ENEMY_STUDIO.md) covers the interruptible 700 ms sip, pose-based regions, stagger, coordination and effects. F7 shows geometry. K toggles cosmetic feedback.
 
 > **Phase 2 implementation** · The demo supports a three-hit chain, charged and directional strikes, rolling, stagger, damage, flasks and two bosses. Dedicated guard, parry and perfect block are future work. See the [playtest guide](PLAYTEST.md) for the current build. The original design notes follow.

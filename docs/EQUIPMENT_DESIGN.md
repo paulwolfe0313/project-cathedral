@@ -1,5 +1,7 @@
 # Equipment and inventory | Discoveries that change a route
 
+> **Phase 4A** · The [inventory](../ui/journal.gd) illustrates all 12 items. There are three actual equipment slots. Rings share the relic slot. [Live comparison rules](VESPER.md) use the equipped build, including the unarmed fallback. Presentation rarity has no effect on damage.
+
 > **Phase 3B** · Live armor and weapons map existing save IDs onto [the animated kit](MOTION.md). [Character Studio](CHARACTER_STUDIO.md) retains ten independently changeable slots. Its mixed loadouts, shields and jewelry tests remain disposable.
 
 > **Phase 2 implementation** · The playable inventory has a weapon slot, armor slot, relic slot, key and two consumables. Drops equip directly. Crafting and upgrade tiers remain proposals. See the [playtest guide](PLAYTEST.md) for the current build. The original design notes follow.

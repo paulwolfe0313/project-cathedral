@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/demo_hud.gd" id="1"]
+[ext_resource type="Script" path="res://ui/journal.gd" id="2"]
+[ext_resource type="Script" path="res://ui/chart.gd" id="3"]
+[ext_resource type="Script" path="res://ui/preferences.gd" id="4"]
+
+[node name="Display" type="Control"]
+script = ExtResource("1")
+offset_right = 640.0
+offset_bottom = 360.0
+
+[node name="Journal" type="Control" parent="."]
+visible = false
+offset_right = 640.0
+offset_bottom = 360.0
+script = ExtResource("2")
+
+[node name="Chart" type="Control" parent="Journal"]
+visible = false
+clip_contents = true
+offset_left = 14.0
+offset_top = 46.0
+offset_right = 444.0
+offset_bottom = 314.0
+script = ExtResource("3")
+
+[node name="Strip" type="HBoxContainer" parent="."]
+offset_top = 325.0
+offset_right = 640.0
+offset_bottom = 352.0
+alignment = 1
+theme_override_constants/separation = 15
+mouse_filter = 2
+
+[node name="Preferences" type="Node" parent="."]
+script = ExtResource("4")

@@ -10,6 +10,9 @@ var room
 var current := ""
 var flags := {}
 var seen := {}
+var survey := {}
+var pins := {}
+var found := ""
 var high := true
 var bound := "nave"
 var mode := "play"
@@ -89,6 +92,8 @@ func begin(resume: bool) -> void:
 	high = snap.get("high",true)
 	brass = int(snap.get("brass",0))
 	seen = snap.get("seen",{})
+	survey = snap.get("survey",{})
+	pins = snap.get("pins",{})
 	bound = snap.get("bound","nave")
 	fallen.clear()
 	shake = 0
@@ -106,6 +111,7 @@ func award(key: String) -> void:
 	if not items.has(key):
 		items.append(key)
 	say("Found   /   "+Gear.ITEMS[key][1])
+	found = key
 
 func equip(key: String) -> void:
 	if not items.has(key):
@@ -174,105 +180,13 @@ func book(number: int, resting:=false) -> void:
 	cursor = 0
 	page = number
 	pan = Vector2.ZERO
+	zoom = 1.0
+	hud.turn_page()
 
 func _menus() -> void:
-	var ok := Input.is_action_just_pressed("accept") or Input.is_action_just_pressed("use")
-	var back := Input.is_action_just_pressed("cancel") or Input.is_action_just_pressed("quit_game")
-	var x := int(Input.is_action_just_pressed("move_right") or Input.is_action_just_pressed("ui_right"))-int(Input.is_action_just_pressed("move_left") or Input.is_action_just_pressed("ui_left"))
-	var y := int(Input.is_action_just_pressed("south") or Input.is_action_just_pressed("ui_down"))-int(Input.is_action_just_pressed("north") or Input.is_action_just_pressed("ui_up"))
-	var tab := Input.is_action_just_pressed("pages") or Input.is_action_just_pressed("next_tab")
-	if mode=="title":
-		cursor = posmod(cursor+y,4)
-		if resume_data.is_empty() and cursor==1:
-			cursor = 2 if y>=0 else 0
-		if ok:
-			match cursor:
-				0:
-					if not resume_data.is_empty():
-						mode = "confirm"
-						cursor = 0
-					else:
-						begin(false)
-				1: begin(true)
-				2:
-					previous = mode
-					mode = "settings"
-					cursor = 0
-				3: get_tree().quit()
-	elif mode=="confirm":
-		cursor = posmod(cursor+y,2)
-		if back or (ok and cursor==0):
-			mode = "title"
-			cursor = 1
-		elif ok:
-			begin(false)
-	elif mode=="pause":
-		cursor = posmod(cursor+y,7)
-		if back:
-			mode = "play"
-		elif ok:
-			match cursor:
-				0: mode = "play"
-				1,2,3,4: book(cursor-1)
-				5:
-					previous = mode
-					mode = "settings"
-					cursor = 0
-				6:
-					save_now()
-					if not save_failed:
-						cursor = 1
-						enter("nave","font")
-						mode = "title"
-	elif mode=="settings":
-		cursor = posmod(cursor+y,4)
-		if back or (ok and cursor==3):
-			mode = previous
-			cursor = 0
-		elif ok or x:
-			if cursor<3:
-				settings[cursor] = not settings[cursor]
-	elif mode=="victory":
-		if back or ok:
-			mode = "play"
-	elif mode=="book":
-		if back or (page<4 and Input.is_action_just_pressed(["pack","stats","rose","atlas"][page])):
-			mode = "play"
-			from_font = false
-			return
-		if tab or Input.is_action_just_pressed("prev_tab"):
-			book(posmod(page+(1 if tab else -1),5),from_font)
-			return
-		if page==0:
-			cursor = posmod(cursor+y,items.size())
-			if ok:
-				equip(items[cursor])
-		elif page==1:
-			cursor = posmod(cursor+y,6)
-			if ok:
-				increase(cursor)
-		elif page==2:
-			if ok:
-				invest(selected)
-			if Input.is_action_just_pressed("reset_tree"):
-				refund()
-			if Input.is_action_just_pressed("power") or Input.is_key_pressed(KEY_EQUAL):
-				zoom = minf(1.65,zoom+0.16)
-			if Input.is_action_just_pressed("drink") or Input.is_key_pressed(KEY_MINUS):
-				zoom = maxf(0.62,zoom-0.16)
-			var stick := Vector2.ZERO
-			for device in Input.get_connected_joypads():
-				var value := Vector2(Input.get_joy_axis(device,JOY_AXIS_RIGHT_X),Input.get_joy_axis(device,JOY_AXIS_RIGHT_Y))
-				if value.length()>stick.length():
-					stick = value
-			if stick.length()>0.3:
-				pan -= stick*3
-			if Input.is_action_pressed("stride"):
-				pan -= Input.get_vector("move_left","move_right","north","south")*3
-			elif x or y:
-				_move_glass(Vector2(x,y))
-			pan = pan.clamp(Vector2(-155,-110),Vector2(155,110))
-	elif mode=="play":
+	if mode!="play":
+		hud.navigate()
+	else:
 		if Input.is_action_just_pressed("quit_game"):
 			mode = "pause"
 			cursor = 0
@@ -298,8 +212,8 @@ func _move_glass(dir: Vector2) -> void:
 			best = score
 			next = id
 	selected = next
-	var focus: Vector2 = (Gear.NODES[selected][2]+Vector2(0,30))*zoom
-	pan = focus.clamp(Vector2(-132,-87),Vector2(132,87))-focus
+	var focus: Vector2 = Gear.NODES[selected][2]*zoom
+	pan = focus.clamp(Vector2(-166,-112),Vector2(166,112))-focus
 
 func _populate() -> void:
 	boss = null
@@ -335,32 +249,37 @@ func defeated(foe) -> void:
 		say("+%d brass" % foe.base[7])
 
 func _ready() -> void:
-	if "--trial" in OS.get_cmdline_user_args():
+	if save_path==Chronicle.SAVE and (Chronicle.review_run() or get_tree().current_scene!=self):
 		save_path = ""
 	Controls.install()
 	# The small deduplicated pages are shared by every instance and room.
 	for kind in Opponent.TITLES:
 		Opponent.Motion.read_sheet(kind)
 	hero.game = self
+	# Warm weapon and vial rig metadata on the title rather than a timed attack.
+	hero.art.rig.select(1,false,true)
+	hero.art.rig.select(1,true)
+	hero.art.rig.select(1)
 	enter("nave","font")
 	resume_data = Chronicle.load_slot(save_path)
 	mode = "title"
-	cursor = 0 if resume_data.is_empty() else 1
+	cursor = 1 if resume_data.is_empty() else 0
+	hud.bind(self)
 	get_window().title = "Project Cathedral  |  The Held Sea"+("  |  No saves" if save_path.is_empty() else "")
 
 func _input(event: InputEvent) -> void:
-	if event is InputEventKey and event.keycode==KEY_F7 and event.pressed and not event.echo:
+	if mode=="play" and event is InputEventKey and event.keycode==KEY_F7 and event.pressed and not event.echo:
 		fx.geometry = not fx.geometry
 		hero.art.debug = fx.geometry
 		for foe in foes:
 			foe.art.queue_redraw()
-	if event is InputEventKey and event.keycode==KEY_K and event.pressed and not event.echo:
+	if mode=="play" and event is InputEventKey and event.keycode==KEY_K and event.pressed and not event.echo:
 		clean_view = not clean_view
 		shake = 0.0
 		say("Combat effects off" if clean_view else "Combat effects on")
 	if event is InputEventJoypadButton or (event is InputEventJoypadMotion and absf(event.axis_value)>0.55):
 		use_pad = true
-	elif event is InputEventKey or event is InputEventMouseButton:
+	elif event is InputEventKey or event is InputEventMouseButton or event is InputEventMouseMotion:
 		use_pad = false
 
 func _process(_dt: float) -> void:
@@ -370,6 +289,7 @@ func playing() -> bool:
 	return mode == "play" and freeze<=0 and not closing_menu
 
 func say(message: String) -> void:
+	found = ""
 	notice = message
 	notice_time = 2.5
 
@@ -465,7 +385,7 @@ func use(key: String) -> void:
 		else:
 			say(blocked(key))
 	else:
-		hero.healing = 0
+		hero._cancel()
 		mode = "travel"
 		destination = key
 		ride = District.rule(current,key)=="lift"
@@ -503,21 +423,24 @@ func _physics_process(delta: float) -> void:
 				fade = 0.16
 				save_now()
 		return
-	if victory_delay>0 and mode=="play":
+	if victory_delay>0 and playing():
 		victory_delay -= delta
 		if victory_delay<=0:
 			mode = "victory"
 			return
 	var was_playing := mode=="play"
 	_menus()
+	if was_playing and mode!="play": hero.clear_intent()
 	closing_menu = not was_playing and mode=="play"
 	if not was_playing or not playing():
 		return
+	var sector := clampi(int(hero.position.x*6/room.dim.x),0,5)
+	survey[current] = int(survey.get(current,0)) | (1 << sector)
 	for pit in room.pits:
 		if pit.has_point(hero.position):
 			die()
 			return
-	if victory_delay<=0 and Input.is_action_just_pressed("use") and hero.hurt<=0 and hero.rolling<=0:
+	if victory_delay<=0 and Input.is_action_just_pressed("use") and hero.hurt<=0 and hero.rolling<=0 and hero.swing_time<=0 and hero.recovering<=0 and hero.healing<=0 and hero.charge<=0:
 		use(room.near(hero.position))
 	_track(delta)
 

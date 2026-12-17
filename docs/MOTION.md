@@ -1,5 +1,7 @@
 # Motion review | The Held Sea
 
+> **Phase 3D** · [Blade forms](../art_source/characters/soldier/blade_forms.aseprite) adds eight 16-frame tags to the same 56 px rig. See [attack keys](../tools/aseprite/hero/forms.lua), [playback and contact rules](VESPER.md) and [recordings](../reviews/phase_4a/index.html#combat).
+
 > **Phase 3C** · [Enemy Studio and the Amber Vial](ENEMY_STUDIO.md) supersede the earlier drinking, enemy and timing notes. The original 56 px movement and sword masters remain the production reference.
 
 ## Play and inspect

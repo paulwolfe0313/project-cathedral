@@ -1,5 +1,7 @@
 # Art direction | Iron, glass and an overhead sea
 
+> **Phase 3D and 4A** · The [source register](VESPER.md#artwork-and-rebuilding) covers eight additional attack tags and twelve editable UI masters. Export saved layers with `tools/export_soldier.ps1 -FormsOnly` and `tools/export_ui.ps1`. Never rerun authoring over an edited master.
+
 > **Phase 3C** · The approved 56 px Wanderer sets the production benchmark for humanoid proportion, moving joints, material ramps, planted feet and grip placement. Compare every new silhouette at native scale in [Enemy Studio](ENEMY_STUDIO.md). Keep editable ground pivots, hidden contact markers and the untrimmed sheet alongside the packed runtime page. [Character Studio](CHARACTER_STUDIO.md) shows the matching Vial action across the equipment tiers.
 
 > **Phase 2 implementation** · The demo reuses the saved eight-frame torch through a shared wall sconce. The knight attachments, enemies, bosses, scenery, effects and HUD use temporary procedural drawing. The layered master and export settings are unchanged. See the [playtest guide](PLAYTEST.md) for the current build. The original design notes follow.

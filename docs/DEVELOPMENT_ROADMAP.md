@@ -1,5 +1,7 @@
 # Development roadmap | Earn the next expansion
 
+> **Phase 3D and 4A** · [Combat and interface implementation](VESPER.md) adds six balance drills, continuous projectile obstruction and the illustrated journal. Review the [current status](PROJECT_STATUS.md) for outstanding hardware, content and balance work.
+
 > **Phase 3B** · The approved 56 px soldier and Fallen Sentinel are live. [Motion review](MOTION.md) records M07 progress and the proposed remaining sprite order. Human evaluation, guard design and a dedicated audio pass remain open.
 
 > **Phase 2 implementation** · The playable demo exercises M02 through M06 and selected later features. The scope includes two continuous automated routes. Physical controller checks, human difficulty tuning and production art gates remain open. See the [playtest guide](PLAYTEST.md) for the current build. The original design notes follow.

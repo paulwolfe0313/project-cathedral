@@ -236,7 +236,7 @@ func run() -> void:
 	check(foe.hp==foe.maximum and not p.active_contact(),"no windup damage")
 	await wait_ticks(16)
 	check(foe.hp==foe.maximum-20 and not p.active_contact(),"one active strike on a Sentinel, unchanged damage")
-	await wait_ticks(70)
+	await wait_ticks(93) # Includes the new posture-break opportunity.
 	check(p.health<100,"enemy hits studio regions")
 	await press(KEY_P)
 	check(not studio.testing and g.save_path=="" and g.resume_data.is_empty(),"return to inspection without a save")

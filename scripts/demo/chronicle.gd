@@ -4,8 +4,12 @@ const SAVE := "user://cathedral_pilgrimage_v1.json"
 const VERSION := 1
 const Arsenal = preload("arsenal.gd")
 
+static func review_run() -> bool:
+	var args := OS.get_cmdline_args()
+	return DisplayServer.get_name()=="headless" or "--trial" in OS.get_cmdline_user_args() or "--script" in args or "-s" in args or "--quit-after" in args or "--write-movie" in args
+
 static func snapshot(g) -> Dictionary:
-	return {"version":VERSION,"bound":g.bound,"flags":g.flags,"seen":g.seen,"high":g.high,
+	return {"version":VERSION,"bound":g.bound,"flags":g.flags,"seen":g.seen,"survey":g.survey,"pins":g.pins,"high":g.high,
 		"attributes":g.attributes,"items":g.items,"gear":g.gear,"brass":g.brass,"skills":g.skills}
 
 static func _read(path: String):
@@ -46,6 +50,15 @@ static func _valid(d) -> bool:
 		var key = d.gear[slot]
 		if key!="" and (not d.items.has(key) or Arsenal.ITEMS[key][0]!=slot):
 			return false
+	if not d.get("pins",{}) is Dictionary or not d.get("survey",{}) is Dictionary:
+		return false
+	for k in d.get("pins",{}):
+		var mark = d.pins[k]
+		if not mark is Array or mark.size()!=2: return false
+		for point in mark:
+			if not (point is int or point is float) or point<0 or point>1: return false
+	for mask in d.get("survey",{}).values():
+		if not (mask is int or mask is float) or mask<0 or mask>63: return false
 	var used := []
 	for id in d.skills:
 		if not Arsenal.eligible(id,used):
@@ -56,6 +69,8 @@ static func _valid(d) -> bool:
 static func write(path: String, g) -> bool:
 	if path.is_empty():
 		return true
+	if path==SAVE and (review_run() or g.get_tree().current_scene!=g):
+		return false
 	var temp := path+".tmp"
 	var file := FileAccess.open(temp,FileAccess.WRITE)
 	if file==null:

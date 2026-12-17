@@ -83,6 +83,7 @@ func _ready() -> void:
 	actor.scale_body(scale_index)
 	for tag in actor.art.rig.data.tags:
 		names.append(tag[0])
+	names.append_array(Art.Forms.EXTRA)
 	for i in 5:
 		var subject := Art.new()
 		stage.add_child(subject)

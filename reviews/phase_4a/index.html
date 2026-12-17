@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Cathedral • The Held Sea • Combat and interface</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090c14;color:#d6d1c4;font:16px/1.55 Georgia,serif}
+main,nav,header{max-width:1370px;margin:auto;padding:0 3%}header{padding-block:48px 26px;background:linear-gradient(95deg,#080b14 26%,#090b1490 57%,transparent),url("../../assets/ui/main_menu.png") right center /auto 128% no-repeat}
+h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(36px,6vw,72px);font-weight:normal;color:#ffefd4;line-height:1.07;letter-spacing:-.04em}h2{margin-top:44px;color:#efd2a4;font-size:30px;font-weight:normal}h3{font-weight:normal;color:#f3e0c9;margin-top:14px}
+p{max-width:72ch}header p{max-width:42ch}nav{background:#10131e;border-block:1px solid #70503b;display:flex;gap:24px;flex-wrap:wrap;padding-block:15px}
+a{color:#e6b978;text-underline-offset:4px}a:hover,a:focus{color:#fff}small,nav,figcaption{font:13px/1.6 system-ui,sans-serif;color:#b7bfd0}small{letter-spacing:.19em;text-transform:uppercase;color:#96d5cc}
+img{display:block;width:100%;height:auto;image-rendering:pixelated;border:1px solid #624e3d}
+figure{margin:0 0 10px;min-width:0}figcaption{padding-top:7px}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}article{break-inside:avoid}
+hr{border:none;border-top:1px solid #644e36;margin-block:30px}
+footer{padding:34px 0;color:#bdac99}
+@media(max-width:840px){.pair{grid-template-columns:1fr}header{background:#0f1320}}
+</style>
+<header>
+<small>Project Cathedral &nbsp; · &nbsp; 3D / 4A &nbsp; · &nbsp; 17 December 2026</small>
+<h1>The Held Sea</h1>
+<p>A study of patience, iron and stained glass. Captured in Godot 4.8 on the GL Compatibility renderer.</p>
+</header>
+<nav><a href="#combat">Combat recordings</a><a href="#journal">Before and after</a><a href="#details">Details and confirmations</a><a href="#display">Display checks</a></nav>
+<main>
+<section id="combat">
+<h2>Combat recordings</h2>
+<p>These are native 640 × 360 playbacks from Enemy Studio with simulated input. Each GIF samples one draw in three at 60 Hz. Aseprite reduced the palette for GIF playback. Choose a frame or recording to open the file on its own.</p>
+<div class="pair">
+<figure><h3>Sword branches</h3><a href="combo.gif" title="Open Sword branches"><img src="combo.gif" width="640" height="360" alt="Sword branches" loading="lazy"></a><figcaption>Two cuts into a descending finisher, then a cross-cut into a rising rake. Stamina is reset between these two demonstrations.</figcaption></figure>
+<figure><h3>Repeated attacks</h3><a href="reckless.gif" title="Open Repeated attacks"><img src="reckless.gif" width="640" height="360" alt="Repeated attacks" loading="lazy"></a><figcaption>The mace lands through the light chain. The Wanderer loses 32 HP.</figcaption></figure>
+<figure><h3>The opening</h3><a href="deliberate.gif" title="Open The opening"><img src="deliberate.gif" width="640" height="360" alt="The opening" loading="lazy"></a><figcaption>A cut, a roll through the mace and a returning counter. The Wanderer keeps 100 HP.</figcaption></figure>
+<figure><h3>Break and riposte</h3><a href="critical.gif" title="Open Break and riposte"><img src="critical.gif" width="640" height="360" alt="Break and riposte" loading="lazy"></a><figcaption>A heavy strike opens the Halberdier. Q commits to the finishing thrust.</figcaption></figure>
+<figure><h3>Crossfire</h3><a href="wall.gif" title="Open Crossfire"><img src="wall.gif" width="640" height="360" alt="Crossfire" loading="lazy"></a><figcaption>The wall stops the horizontal arrow. The metal deck intercepts the falling one.</figcaption></figure>
+<figure><h3>After release</h3><a href="chase.gif" title="Open After release"><img src="chase.gif" width="640" height="360" alt="After release" loading="lazy"></a><figcaption>The shutter rises while an arrow is in flight. The archer loses sight of the Wanderer.</figcaption></figure>
+<figure><h3>One queued strike</h3><a href="spam.gif" title="Open One queued strike"><img src="spam.gif" width="640" height="360" alt="One queued strike" loading="lazy"></a><figcaption>Repeated light inputs against the Guardian leave the Wanderer exposed. Observe stamina and recovery.</figcaption></figure>
+<figure><h3>Run behind cover</h3><a href="shelter.gif"><img src="shelter.gif" width="640" height="360" alt="Run behind cover" loading="lazy"></a><figcaption>The archer releases first. The Wanderer sprints behind a stationary screen while the arrow is moving.</figcaption></figure>
+<figure><h3>From a heavy opener</h3><a href="heavy.gif"><img src="heavy.gif" width="640" height="360" alt="From a heavy opener" loading="lazy"></a><figcaption>A second heavy produces a committed finish. A timed light produces a quick return. Stamina resets once between demonstrations.</figcaption></figure>
+</div>
+</section>
+<section id="journal">
+<h2>Before and after</h2>
+<p>Native screenshots from the same project, taken before and after Phase 4A. The populated pages use an isolated level 12 build with all items for inspection. The comparison captures show the same equipment and skill selections where applicable.</p>
+<article id="title"><h3>The Held Sea</h3><div class="pair"><figure><a href="before_title.png" title="Open The Held Sea before"><img src="before_title.png" width="640" height="360" alt="The Held Sea before" loading="lazy"></a><figcaption>Previous interface</figcaption></figure><figure><a href="after_title.png" title="Open The Held Sea after"><img src="after_title.png" width="640" height="360" alt="The Held Sea after" loading="lazy"></a><figcaption>Phase 4A</figcaption></figure></div></article>
+<article id="hud"><h3>Wax Market</h3><div class="pair"><figure><a href="before_hud.png" title="Open Wax Market before"><img src="before_hud.png" width="640" height="360" alt="Wax Market before" loading="lazy"></a><figcaption>Previous interface</figcaption></figure><figure><a href="after_hud.png" title="Open Wax Market after"><img src="after_hud.png" width="640" height="360" alt="Wax Market after" loading="lazy"></a><figcaption>Phase 4A</figcaption></figure></div></article>
+<article id="inventory"><h3>Inventory</h3><div class="pair"><figure><a href="before_inventory.png" title="Open Inventory before"><img src="before_inventory.png" width="640" height="360" alt="Inventory before" loading="lazy"></a><figcaption>Previous interface</figcaption></figure><figure><a href="after_inventory.png" title="Open Inventory after"><img src="after_inventory.png" width="640" height="360" alt="Inventory after" loading="lazy"></a><figcaption>Phase 4A</figcaption></figure></div></article>
+<article id="character"><h3>The Wanderer</h3><div class="pair"><figure><a href="before_character.png" title="Open The Wanderer before"><img src="before_character.png" width="640" height="360" alt="The Wanderer before" loading="lazy"></a><figcaption>Previous interface</figcaption></figure><figure><a href="after_character.png" title="Open The Wanderer after"><img src="after_character.png" width="640" height="360" alt="The Wanderer after" loading="lazy"></a><figcaption>Phase 4A</figcaption></figure></div></article>
+<article id="rose"><h3>Rose Window</h3><div class="pair"><figure><a href="before_rose.png" title="Open Rose Window before"><img src="before_rose.png" width="640" height="360" alt="Rose Window before" loading="lazy"></a><figcaption>Previous interface</figcaption></figure><figure><a href="after_rose.png" title="Open Rose Window after"><img src="after_rose.png" width="640" height="360" alt="Rose Window after" loading="lazy"></a><figcaption>Phase 4A</figcaption></figure></div></article>
+<article id="map"><h3>District chart</h3><div class="pair"><figure><a href="before_map.png" title="Open District chart before"><img src="before_map.png" width="640" height="360" alt="District chart before" loading="lazy"></a><figcaption>Previous interface</figcaption></figure><figure><a href="after_map.png" title="Open District chart after"><img src="after_map.png" width="640" height="360" alt="District chart after" loading="lazy"></a><figcaption>Phase 4A</figcaption></figure></div></article>
+<article id="pause"><h3>Pause</h3><div class="pair"><figure><a href="before_pause.png" title="Open Pause before"><img src="before_pause.png" width="640" height="360" alt="Pause before" loading="lazy"></a><figcaption>Previous interface</figcaption></figure><figure><a href="after_pause.png" title="Open Pause after"><img src="after_pause.png" width="640" height="360" alt="Pause after" loading="lazy"></a><figcaption>Phase 4A</figcaption></figure></div></article>
+<article id="settings"><h3>Settings</h3><div class="pair"><figure><a href="before_settings.png" title="Open Settings before"><img src="before_settings.png" width="640" height="360" alt="Settings before" loading="lazy"></a><figcaption>Previous interface</figcaption></figure><figure><a href="after_settings.png" title="Open Settings after"><img src="after_settings.png" width="640" height="360" alt="Settings after" loading="lazy"></a><figcaption>Phase 4A</figcaption></figure></div></article>
+<article id="notes"><h3>Controls</h3><div class="pair"><figure><a href="before_notes.png" title="Open Controls before"><img src="before_notes.png" width="640" height="360" alt="Controls before" loading="lazy"></a><figcaption>Previous interface</figcaption></figure><figure><a href="after_notes.png" title="Open Controls after"><img src="after_notes.png" width="640" height="360" alt="Controls after" loading="lazy"></a><figcaption>Phase 4A</figcaption></figure></div></article>
+<article id="dead"><h3>Death</h3><div class="pair"><figure><a href="before_dead.png" title="Open Death before"><img src="before_dead.png" width="640" height="360" alt="Death before" loading="lazy"></a><figcaption>Previous interface</figcaption></figure><figure><a href="after_dead.png" title="Open Death after"><img src="after_dead.png" width="640" height="360" alt="Death after" loading="lazy"></a><figcaption>Phase 4A</figcaption></figure></div></article>
+<article id="victory"><h3>Demo completion</h3><div class="pair"><figure><a href="before_victory.png" title="Open Demo completion before"><img src="before_victory.png" width="640" height="360" alt="Demo completion before" loading="lazy"></a><figcaption>Previous interface</figcaption></figure><figure><a href="after_victory.png" title="Open Demo completion after"><img src="after_victory.png" width="640" height="360" alt="Demo completion after" loading="lazy"></a><figcaption>Phase 4A</figcaption></figure></div></article>
+</section>
+<section id="details">
+<h2>Details and confirmations</h2>
+<p>Forward progress, map discovery and boss phase were set up for these captures. No personal saves were used. Confirmations default to Cancel.</p>
+<div class="pair">
+<figure><h3>Chest discovery</h3><a href="after_treasure.png" title="Open Chest discovery"><img src="after_treasure.png" width="640" height="360" alt="Chest discovery" loading="lazy"></a></figure>
+<figure><h3>Font bound</h3><a href="after_font.png" title="Open Font bound"><img src="after_font.png" width="640" height="360" alt="Font bound" loading="lazy"></a></figure>
+<figure><h3>Level purchase</h3><a href="after_confirm_level.png" title="Open Level purchase"><img src="after_confirm_level.png" width="640" height="360" alt="Level purchase" loading="lazy"></a></figure>
+<figure><h3>Pane restoration</h3><a href="after_confirm_skill.png" title="Open Pane restoration"><img src="after_confirm_skill.png" width="640" height="360" alt="Pane restoration" loading="lazy"></a></figure>
+<figure><h3>Equipment change</h3><a href="after_confirm_gear.png" title="Open Equipment change"><img src="after_confirm_gear.png" width="640" height="360" alt="Equipment change" loading="lazy"></a></figure>
+<figure><h3>Equipment preview</h3><a href="after_greatsword.png" title="Open Equipment preview"><img src="after_greatsword.png" width="640" height="360" alt="Equipment preview" loading="lazy"></a></figure>
+<figure><h3>Greatsword in hand</h3><a href="after_greatsword_sheet.png" title="Open Greatsword in hand"><img src="after_greatsword_sheet.png" width="640" height="360" alt="Greatsword in hand" loading="lazy"></a></figure>
+<figure><h3>Map detail</h3><a href="after_detail.png" title="Open Map detail"><img src="after_detail.png" width="640" height="360" alt="Map detail" loading="lazy"></a></figure>
+<figure><h3>Pell arrives</h3><a href="after_intro.png" title="Open Pell arrives"><img src="after_intro.png" width="640" height="360" alt="Pell arrives" loading="lazy"></a></figure>
+<figure><h3>Second phase</h3><a href="after_boss.png" title="Open Second phase"><img src="after_boss.png" width="640" height="360" alt="Second phase" loading="lazy"></a></figure>
+<figure><h3>Optional victory</h3><a href="after_secret.png" title="Open Optional victory"><img src="after_secret.png" width="640" height="360" alt="Optional victory" loading="lazy"></a></figure>
+<figure><h3>Replacement confirmation</h3><a href="after_confirm.png" title="Open Replacement confirmation"><img src="after_confirm.png" width="640" height="360" alt="Replacement confirmation" loading="lazy"></a></figure>
+<figure><h3>Credits</h3><a href="after_credits.png" title="Open Credits"><img src="after_credits.png" width="640" height="360" alt="Credits" loading="lazy"></a></figure>
+</div>
+</section>
+<section id="display">
+<h2>Display checks</h2>
+<p>The viewport remains 640 × 360. The files below are the engine’s native framebuffer before integer enlargement. The screen supported 1920 × 1080. Xbox events were simulated.</p>
+<div class="pair">
+<figure><h3>1280 × 720 window</h3><a href="layout_window_720.png" title="Open 1280 × 720 window"><img src="layout_window_720.png" width="640" height="360" alt="1280 × 720 window" loading="lazy"></a></figure>
+<figure><h3>1920 × 1080 window</h3><a href="layout_window_1080.png" title="Open 1920 × 1080 window"><img src="layout_window_1080.png" width="640" height="360" alt="1920 × 1080 window" loading="lazy"></a></figure>
+<figure><h3>1920 × 1080 fullscreen</h3><a href="layout_fullscreen.png" title="Open 1920 × 1080 fullscreen"><img src="layout_fullscreen.png" width="640" height="360" alt="1920 × 1080 fullscreen" loading="lazy"></a></figure>
+</div>
+</section>
+<footer><a href="#combat">Back to combat</a> &nbsp; · &nbsp; Project Cathedral &nbsp; / &nbsp; Local development review</footer>
+</main>
+</html>

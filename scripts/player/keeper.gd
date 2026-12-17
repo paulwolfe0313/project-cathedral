@@ -1,5 +1,17 @@
 extends "res://scripts/player/knight.gd"
 # Reuse the knight's collider, visual contract and resource timers.
+const Forms := preload("forms.gd")
+const Trace := preload("res://scripts/demo/trajectory.gd")
+@export_range(.1,.15,.005) var buffer_seconds := .14
+var form := ""
+var critical
+var queued := ""
+var poise_force := 0.0
+var quiet_steps := 0.0
+var low_stamina := 0.0
+var recovering := 0.0
+var missed := false
+var hit_stone := false
 var game
 var ladder: Array = []
 var dropping := 0.0
@@ -39,6 +51,9 @@ var last_roll := 0.0
 var landed := 0.0
 
 # Resolve visuals against the controller's tick before checking contact.
+func edge() -> PackedVector2Array:
+	return PackedVector2Array()
+
 func sample_strike() -> void:
 	pass
 
@@ -76,38 +91,100 @@ func hit(amount: int, direction: int) -> void:
 	if health <= 0:
 		game.die()
 
-func _cancel() -> void:
+func clear_intent() -> void:
 	attack_buffer = 0
+	queued = ""
+	charge = 0
+	jump_buffer = 0
+
+func _cancel() -> void:
+	clear_intent()
 	swing_time = 0
 	swinging = 0
 	combo_window = 0
-	charge = 0
 	healing = 0
-	jump_buffer = 0
+	critical = null
+	recovering = 0
+	form = ""
+	missed = false
+
+func attack_phase() -> String:
+	if swing_time>0: return Forms.phase(1.0-swing_time/swing_total)
+	return "recovery" if recovering>0 else "neutral"
+
+func _request() -> void:
+	if hurt>0 or healing>0 or health<=0 or charge>0: return
+	if attack_buffer>0: return
+	if swing_time+recovering>buffer_seconds or rolling>buffer_seconds: return
+	if Input.is_action_just_pressed("power"): queued = "heavy"
+	elif Input.is_action_just_pressed("attack"): queued = "light"
+	else: return
+	attack_buffer = buffer_seconds
+
+func _select(strong: bool) -> String:
+	if critical: return "mercy"
+	if airborne:
+		return "plunge" if strong or attack_line>0 else "air_cut"
+	if attack_line<0 and not strong: return "rise"
+	if last_roll>0 and not strong: return "counter"
+	if Input.is_action_pressed("stride") and absf(velocity.x)>WALK+8:
+		return "pierce" if strong else "running_cut"
+	if combo_window>0 and Forms.FOLLOW.has(form):
+		if form!="heavy" or strong or combo_window>.17:
+			return Forms.FOLLOW[form]["heavy" if strong else "light"]
+	return "heavy" if strong else "cross"
 
 func _strike(force: float) -> void:
 	heavy = force>0
 	airborne = not is_on_floor()
 	attack_line = int(signf(Input.get_axis("north","south")))
-	combo = 0 if heavy else (combo%3 + 1 if combo_window>0 else 1)
-	var finisher := combo==3
-	var cost := (25.0+force*10) if heavy else (18.0 if finisher else 13.0)
-	if stamina < cost:
-		charge = 0
-		attack_buffer = 0
+	var next := _select(heavy)
+	var move: Array = Forms.DATA[next]
+	var paid := clampf((force-.30)/.70,0,1) if next=="heavy" else 0.0
+	var cost: float = move[1]+Forms.CHARGE_COST*paid
+	clear_intent()
+	if stamina+.0001<cost or exhausted:
+		low_stamina = .35
+		critical = null
 		return
 	_spend(cost)
-	swing_total = (0.51 if heavy else (0.37 if finisher else 0.276))/speed_factor
+	recovery = Forms.RECOVERY
+	if stamina<Forms.DATA.cross[1]: exhausted = true
+	form = next
+	last_roll = 0
+	combo = 1 if not heavy else 0
+	if form=="return": combo = 2
+	if form=="thrust": combo = 3
+	attack_line = -1 if form=="rise" else (1 if form=="plunge" else 0)
+	swing_total = float(move[0])/speed_factor
 	swing_time = swing_total
-	combo_window = swing_total+0.34
-	var multiplier: float = (1.65+force*1.32)*heavy_bonus if heavy else [1.0,1.0,1.14,1.56][combo]
-	swing_damage = roundi(power_base*multiplier*(1.23 if airborne else 1.0))
-	attack_buffer = 0
-	charge = 0
+	combo_window = swing_total+.34
+	swing_damage = roundi(power_base*(float(move[2])+paid*1.32)*(heavy_bonus if heavy else 1.0))
+	poise_force = stagger_power*(float(move[3])+paid*1.35)
+	missed = false
+	hit_stone = false
 	struck.clear()
+	if form=="plunge":
+		velocity.y = 426
+	if critical:
+		facing = int(signf(critical.position.x-position.x))
+		var correction := Vector2(clampf(critical.position.x-position.x-facing*31,-9,9),0)
+		var step := position+correction
+		if not test_move(global_transform,correction) and Trace.clear(game.room,position-Vector2(0,18),step-Vector2(0,18)) and not Trace.clear(game.room,step-Vector2(0,2),step+Vector2(0,3)):
+			move_and_collide(correction)
+		critical.open_guard(swing_total*.62)
+	velocity.x = 0 if form=="mercy" else velocity.x
+
+func critical_target():
+	if not is_on_floor() or swing_time>0 or rolling>0 or hurt>0 or healing>0 or recovering>0:
+		return null
+	for foe in game.foes:
+		if foe.can_critical(self):
+			return foe
+	return null
 
 func blade() -> Rect2:
-	var width := reach+(14 if heavy else 0)
+	var width: int = reach+(int(Forms.DATA[form][5]) if Forms.DATA.has(form) else 0)
 	if attack_line<0:
 		return Rect2(position+Vector2(-30,-80),Vector2(60,74))
 	if attack_line>0 and airborne:
@@ -120,32 +197,58 @@ func _attack_step(delta: float) -> void:
 		return
 	swing_time = maxf(0,swing_time-delta)
 	swinging = SWING_TIME*swing_time/swing_total
+	if swing_time<=0:
+		critical = null
+		if missed and (queued=="" or form not in Forms.FOLLOW):
+			recovering = maxf(recovering,float(Forms.DATA[form][6])/speed_factor)
+		return
 	sample_strike()
 	if not active_contact():
+		missed = swing_time<swing_total*.36 and struck.is_empty()
 		return
 	game.break_seal()
 	var area := blade()
 	for foe in game.foes:
-		if foe.hp<=0 or struck.has(foe) or not foe.touched_by(self,area):
+		if foe.hp<=0 or struck.has(foe) or (critical and critical!=foe) or not foe.touched_by(self,area):
 			continue
 		struck[foe] = true
-		foe.receive(swing_damage,stagger_power*(2.8 if heavy else (1.7 if combo==3 else 1.0)))
+		var damage := swing_damage
+		if form=="plunge" and foe.is_on_floor(): damage = roundi(damage*1.22)
+		foe.receive(damage,poise_force,form=="mercy")
+	if not hit_stone and struck.is_empty():
+		var edge: PackedVector2Array = self.edge()
+		if edge.size()>1:
+			var hit := Trace.terrain(game.room,position-Vector2(0,24),edge[1])
+			if not hit.is_empty():
+				hit_stone = true
+				game.fx.surface(hit,"blade",Vector2(facing,0))
 	game.fx.cut(area)
 
 func _combat(delta: float, floor_now: bool) -> void:
+	if floor_now and Input.is_action_just_pressed("critical"):
+		critical = critical_target()
+		if critical:
+			_strike(0)
+			return
 	if floor_now and Input.is_action_just_pressed("drink") and flasks>0 and health<max_hp:
 		healing = drink_duration
 		consumed = false
-		charge = 0
-		attack_buffer = 0
+		clear_intent()
 	elif charge>0:
-		charge = minf(0.77,charge+delta)
-		if not Input.is_action_pressed("power") or charge>=0.77:
-			_strike(charge/0.77)
-	elif Input.is_action_just_pressed("power") and stamina>=26:
-		charge = 0.01
+		charge = minf(.77,charge+delta)
+		if not Input.is_action_pressed("power") or charge>=.77:
+			_strike(charge/.77)
 	elif attack_buffer>0:
-		_strike(0.0)
+		if queued=="light": _strike(0)
+		elif queued=="heavy":
+			if not floor_now or (combo_window>0 and Forms.FOLLOW.has(form)) or Input.is_action_pressed("stride") or not Input.is_action_pressed("power"):
+				_strike(.01)
+			elif stamina>=Forms.DATA.heavy[1] and not exhausted:
+				clear_intent()
+				charge = .01
+			else:
+				low_stamina = .35
+				clear_intent()
 
 func sip(delta: float) -> void:
 	amber = maxf(0,amber-delta)
@@ -160,6 +263,7 @@ func sip(delta: float) -> void:
 			amber = 0.54
 
 func place(at: Vector2) -> void:
+	quiet_steps = 0
 	amber = 0
 	_cancel()
 	position = at
@@ -182,17 +286,19 @@ func rest() -> void:
 	recovery = 0
 	flasks = 3
 
+const TIMERS := ["rolling","invulnerable","hurt","recovery","dropping","jump_buffer","grace","combo_window","attack_buffer","last_roll","landed","recovering","low_stamina"]
+
 func _physics_process(delta: float) -> void:
 	if not game or not game.playing():
 		return
 	var axis := Input.get_axis("move_left","move_right")
 	var vertical := Input.get_axis("north","south")
-	for field in ["rolling","invulnerable","hurt","recovery","dropping","jump_buffer","grace","combo_window","attack_buffer","last_roll","landed"]:
+	for field in TIMERS:
 		set(field,maxf(0,get(field)-delta))
 	sip(delta)
 	var jump := Input.is_action_just_pressed("jump")
-	if healing<=0 and Input.is_action_just_pressed("attack"):
-		attack_buffer = 0.22
+	if attack_buffer<=0: queued = ""
+	_request()
 	_attack_step(delta)
 	var floor_now := is_on_floor() and dropping == 0
 	if floor_now:
@@ -200,7 +306,11 @@ func _physics_process(delta: float) -> void:
 		fresh_jump = false
 	if jump:
 		jump_buffer = 0.125
-	if hurt == 0 and rolling == 0 and swing_time == 0 and healing == 0:
+	# A connected opener can roll out only in the last part of recovery.
+	if floor_now and swing_time>0 and swing_time<swing_total*.12 and form in ["cross","return"] and not struck.is_empty():
+		if Input.is_action_just_pressed("roll") and stamina>=roll_cost and not exhausted:
+			_cancel()
+	if hurt == 0 and rolling == 0 and swing_time == 0 and recovering<=0 and healing == 0:
 		if jump and vertical > 0.45 and ((floor_now and _on_platform()) or not ladder.is_empty()):
 			dropping = 0.19
 			velocity.y = 115
@@ -211,9 +321,10 @@ func _physics_process(delta: float) -> void:
 			return
 		if absf(axis) > 0.05:
 			facing = int(signf(axis))
-		if Input.is_action_just_pressed("roll") and floor_now and stamina >= roll_cost:
+		if Input.is_action_just_pressed("roll") and floor_now and stamina >= roll_cost and not exhausted:
 			charge = 0
-			last_roll = 0.62
+			clear_intent()
+			last_roll = 0.56
 			_spend(roll_cost)
 			rolling = ROLL_TIME
 			invulnerable = maxf(invulnerable,protection)
@@ -232,26 +343,42 @@ func _physics_process(delta: float) -> void:
 	elif rolling > 0:
 		velocity.x = facing * (235+144*rolling/ROLL_TIME)
 	else:
-		var sprint := healing<=0 and Input.is_action_pressed("stride") and not exhausted and absf(axis)>0.1
+		var sprint := swing_time<=0 and charge<=0 and recovering<=0 and healing<=0 and Input.is_action_pressed("stride") and not exhausted and absf(axis)>0.1
 		if sprint and floor_now:
-			_spend(21*delta)
+			_spend(Forms.SPRINT_PER_SECOND*delta)
 		var speed := RUN if sprint else (73.0 if Input.is_action_pressed("step") else WALK)
 		speed *= move_factor
-		if healing>0:
+		if healing>0 or form=="mercy" and swing_time>0:
 			speed = 0
 		elif swinging>0 or charge>0:
 			speed *= 0.28
 		var accel := 1860 if axis == 0 else 1450
 		velocity.x = move_toward(velocity.x,speed*axis,accel*delta)
-	if recovery <= 0:
+	if swing_time>0 and form!="":
+		var t := 1.0-swing_time/swing_total
+		var push: float = Forms.DATA[form][4]
+		if push>0 and t>.14 and t<.59:
+			velocity.x = facing*push/(.45*swing_total)
+	if recovery <= 0 and swing_time<=0:
 		stamina = minf(max_sp,stamina+stamina_rate*delta)
-		if stamina >= 24:
+		if stamina >= Forms.EXHAUSTION:
 			exhausted = false
 	set_collision_mask_value(3,dropping<=0)
 	velocity.y = minf(640,velocity.y+GRAVITY*delta)
 	move_and_slide()
+	# A short grace after a quiet approach lets the player plant their feet.
+	if swing_time>0 or hurt>0 or rolling>0 or not is_on_floor() or absf(velocity.x)>87:
+		quiet_steps = 0
+	elif absf(velocity.x)>2:
+		quiet_steps = .28
+	else:
+		quiet_steps = maxf(0,quiet_steps-delta)
 	if not floor_now and is_on_floor():
 		landed = 0.45
+		if form=="plunge" and (swing_time>0 or combo_window>0):
+			recovering = maxf(recovering,swing_time+.17)
+			game.fx.emit("dust",position,1)
+			game.fx.emit("dust",position,-1)
 	$Art.scale.x = facing
 
 func _on_platform() -> bool:

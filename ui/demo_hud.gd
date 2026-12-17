@@ -1,388 +1,550 @@
-extends "res://assets/paint.gd"
+extends "res://ui/vesper.gd"
 
-const Gear = preload("res://scripts/demo/arsenal.gd")
-const District = preload("res://scripts/demo/district.gd")
-const PAPER := Color("fff0d0")
-const OCHRE := Color("edc27c")
-const COOL := Color("8ed6d2")
-const DIM := Color("a5a8bd")
-const TRIM := Color("926744")
-const BACK := Color("0c0d19fa")
-const RED := Color("842e3c")
-const TABS := ["Inventory","Character","Rose Window","Map","Controls"]
-@onready var game := get_parent().get_parent()
-var clock := 0.0
-var displayed_health := 0.0
+const TITLE := ["Continue","New Game","Settings","Controls","Credits","Quit"]
+const PAUSE := ["Resume","Inventory","Character","Rose Window","World map","Settings","Controls","Return to title"]
+@onready var book = $Journal
+@onready var prefs = $Preferences
+@onready var strip: HBoxContainer = $Strip
+var command := ""
+var return_to := ""
+var hint := ""
+var prompt_ids := []
+var glyphs := {}
+var modal := ""
+var question := ""
+var answer := 0
+var overlay := preload("res://ui/vesper.gd").new()
+var dragging := false
+var origin := Vector2.ZERO
+var smooth_hp := 1.0
+var smooth_sp := 1.0
+var boss_hp := 1.0
+var boss_name := ""
+var stage := ""
+var fade := 0.0
+var pointer := Vector2.ZERO
 
-func _process(delta: float) -> void:
-	clock += delta
-	var hero = game.hero
-	if hero.amber>0 and displayed_health<hero.health:
-		displayed_health = move_toward(displayed_health,hero.health,delta*hero.max_hp*2.8)
-	else:
-		displayed_health = hero.health
-	position = ((get_viewport_rect().size-Vector2(640,360))*0.5).floor()
+func bind(session) -> void:
+	g = session
+	prefs.bind(g)
+	book.setup(g,self)
+	overlay.g = g
+	add_child(overlay)
+	overlay.draw.connect(draw_question)
+	overlay.visible = false
+
+func turn_page() -> void:
+	book.turn()
+	dragging = false
+
+func arm(action: String,title: String) -> void:
+	modal = action
+	answer = 0
+	question = title
+	hover = ""
+	book.hover = ""
+	command = ""
+
+func confirm() -> void:
+	match modal:
+		"skill":
+			if Gear.eligible(g.selected,g.skills) and g.points()>=Gear.cost(g.selected):
+				g.invest(g.selected)
+				book.chart.acquire(g.selected)
+		"level": g.increase(g.cursor)
+		"refund": g.refund()
+		"equip":
+			var key: String = book.selected()
+			if key!="": g.equip(key)
+			book.rebuild()
+		"title":
+			g.save_now()
+			if not g.save_failed:
+				g.enter("nave","font")
+				g.mode = "title"
+				g.cursor = 1 if g.resume_data.is_empty() else 0
+	modal = ""
+
+func _input(e: InputEvent) -> void:
+	if not g or not is_visible_in_tree() or g.mode not in ["book","title","confirm","pause","settings","victory","credits"]: return
+	if e is InputEventKey or e is InputEventJoypadButton or e is InputEventJoypadMotion:
+		if e is InputEventJoypadMotion and absf(e.axis_value)<.45: return
+		hover = ""
+		book.hover = ""
+		book.chart.hover = ""
+		return
+	if not (e is InputEventMouseButton or e is InputEventMouseMotion): return
+	pointer = e.position-position
+	var journal: bool = g.mode=="book"
+	var chart = book.chart
+	var on_chart: bool = journal and g.page in [2,3] and chart.get_rect().has_point(pointer)
+	var key: String = book.pick(pointer) if journal else pick(pointer)
+	if on_chart:
+		var node: String = chart.pick(pointer-chart.position)
+		key = "node"+node if node!="" else "paper"
+		chart.hover = node
+	for i in strip.get_child_count():
+		if strip.visible and strip.get_child(i).get_rect().has_point(pointer-strip.position):
+			key = prompt_ids[i]
+	if modal!="": key = overlay.pick(pointer)
+	hover = key
+	book.hover = key
+	if e is InputEventMouseMotion:
+		if key.begins_with("choice") and modal=="" and g.mode in ["title","confirm","pause","settings"]:
+			g.cursor = key.trim_prefix("choice").to_int()
+		if dragging and e.button_mask&MOUSE_BUTTON_MASK_LEFT:
+			g.pan += e.relative
+			if origin.distance_to(pointer)>3: origin = Vector2.INF
+		return
+	if not e.pressed:
+		if dragging and e.button_index==MOUSE_BUTTON_LEFT:
+			dragging = false
+			if origin!=Vector2.INF and on_chart and g.page==3:
+				g.pan -= pointer-chart.position-chart.ORIGIN
+		return
+	if e.button_index==MOUSE_BUTTON_LEFT:
+		if key=="paper":
+			dragging = true
+			origin = pointer
+		else: command = key
+	elif e.button_index==MOUSE_BUTTON_RIGHT: command = "back"
+	elif e.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]:
+		var up: bool = e.button_index==MOUSE_BUTTON_WHEEL_UP
+		if journal and g.page in [2,3]: command = "plus" if up else "minus"
+		else: command = "up" if up else "down"
+
+func pressed(a: String) -> bool:
+	return Input.is_action_just_pressed(a)
+
+func navigate() -> void:
+	var key := command
+	command = ""
+	var ok := pressed("accept") or pressed("use") or key=="apply"
+	var back := pressed("cancel") or pressed("quit_game") or key=="back"
+	var x := int(pressed("move_right") or pressed("ui_right"))-int(pressed("move_left") or pressed("ui_left"))
+	var y := int(pressed("south") or pressed("ui_down") or key=="down")-int(pressed("north") or pressed("ui_up") or key=="up")
+	if x or y or key!="" or ok or back: prefs.sound(ok)
+	if modal!="":
+		if back: modal = ""
+		elif x or y: answer = 1-answer
+		elif key=="yes" or (ok and answer==1): confirm()
+		elif ok or key=="no": modal = ""
+		return
+	if key.begins_with("choice"):
+		g.cursor = key.trim_prefix("choice").to_int()
+		ok = true
+	match g.mode:
+		"title":
+			g.cursor = posmod(g.cursor+y,TITLE.size())
+			if g.resume_data.is_empty() and g.cursor==0: g.cursor = 5 if y<0 else 1
+			if ok:
+				match g.cursor:
+					0:
+						if not g.resume_data.is_empty(): g.begin(true)
+					1:
+						if g.resume_data.is_empty(): g.begin(false)
+						else:
+							g.mode = "confirm"
+							g.cursor = 0
+					2,3,4: subpage(["settings","controls","credits"][g.cursor-2])
+					5: get_tree().quit()
+		"confirm":
+			g.cursor = posmod(g.cursor+x+y,2)
+			if back or (ok and not g.cursor):
+				g.mode = "title"
+				g.cursor = 0
+			elif ok: g.begin(false)
+		"pause":
+			g.cursor = posmod(g.cursor+y,PAUSE.size())
+			if back: g.mode = "play"
+			elif ok:
+				match g.cursor:
+					0: g.mode = "play"
+					1,2,3,4:
+						return_to = ""
+						g.book(g.cursor-1)
+					5: subpage("settings")
+					6: subpage("controls")
+					7: arm("title","Return to the title screen?")
+		"credits":
+			if back or ok: leave_subpage()
+		"settings":
+			g.cursor = posmod(g.cursor+y,prefs.ROWS.size())
+			if back or (g.cursor==11 and ok): leave_subpage()
+			elif x or ok or key in ["less","more"]:
+				prefs.adjust(g.cursor,-1 if x<0 or key=="less" else 1)
+		"victory":
+			if ok or back: g.mode = "play"
+		"book": journal_input(key,x,y,ok,back)
+
+func subpage(kind: String) -> void:
+	g.previous = g.mode
+	g.cursor = 0
+	if kind=="controls":
+		return_to = g.previous
+		g.book(4)
+	else: g.mode = kind
+
+func leave_subpage() -> void:
+	g.mode = g.previous
+	g.cursor = 1 if g.mode=="title" and g.resume_data.is_empty() else 0
+
+func journal_input(key: String,x: int,y: int,ok: bool,back: bool) -> void:
+	var tab := int(pressed("pages") or pressed("next_tab") or key=="next")-int(pressed("prev_tab") or key=="prev")
+	if back or (g.page<4 and pressed(["pack","stats","rose","atlas"][g.page])):
+		g.from_font = false
+		g.mode = return_to if return_to!="" else "play"
+		g.cursor = 1 if g.mode=="title" and g.resume_data.is_empty() else 0
+		return_to = ""
+		return
+	if return_to!="": return
+	if tab or key.begins_with("tab"):
+		g.book(posmod(g.page+tab,5) if tab else key.right(1).to_int(),g.from_font)
+		return
+	match g.page:
+		0:
+			if pressed("filter_items") or key=="filter" or key.begins_with("cat"):
+				book.category = key.right(1).to_int() if key.begins_with("cat") else posmod(book.category+1,8)
+				g.cursor = 0
+				book.rebuild()
+			elif pressed("reset_tree") or key=="sort":
+				book.order = posmod(book.order+1,3)
+				g.cursor = 0
+				book.rebuild()
+			elif key.begins_with("worn"):
+				book.category = 0
+				book.rebuild()
+				g.cursor = maxi(0,book.list.find(key.substr(4)))
+			elif book.list.size():
+				if key.begins_with("item"): g.cursor = clampi(key.substr(4).to_int(),0,book.list.size()-1)
+				elif x or y: g.cursor = posmod(g.cursor+x+y*4,book.list.size())
+				if ok and key!="filter" and not pressed("filter_items"):
+					var k: String = book.selected()
+					var slot: String = Gear.ITEMS[k][0]
+					if slot=="key": return
+					arm("equip",("Remove " if k in g.gear.values() else "Use " if slot=="use" else "Equip ")+Gear.ITEMS[k][1]+"?")
+		1:
+			g.cursor = posmod(g.cursor+y,6)
+			if key.begins_with("att"): g.cursor = key.right(1).to_int()
+			if ok:
+				if not g.from_font or g.brass<g.price(): g.increase(g.cursor)
+				else: arm("level","Raise %s for %d brass?" % [Gear.ATTRIBUTES[g.cursor],g.price()])
+		2,3: chart_input(key,x,y,ok)
+
+func chart_input(key: String,x: int,y: int,ok: bool) -> void:
+	var rose: bool = g.page==2
+	if key.begins_with("node"):
+		g.selected = key.substr(4)
+	if key=="center" or pressed("center_view"):
+		book.chart.focus()
+	var old: float = g.zoom
+	if key=="plus" or pressed("power") or Input.is_key_pressed(KEY_EQUAL): g.zoom = minf(2.65,g.zoom+.16)
+	if key=="minus" or pressed("drink") or Input.is_key_pressed(KEY_MINUS): g.zoom = maxf(.84,g.zoom-.16)
+	g.pan *= g.zoom/old
+	for device in Input.get_connected_joypads():
+		var stick := Vector2(Input.get_joy_axis(device,JOY_AXIS_RIGHT_X),Input.get_joy_axis(device,JOY_AXIS_RIGHT_Y))
+		if stick.length()>.3: g.pan -= 3*stick
+	var dir := Input.get_vector("move_left","move_right","north","south")
+	if not rose or Input.is_action_pressed("stride"):
+		g.pan -= dir*3
+		if dir==Vector2.ZERO: g.pan -= Vector2(x,y)*8
+	elif x or y: g._move_glass(Vector2(x,y))
+	var bounds: Vector2 = Vector2(215,134)*g.zoom
+	g.pan = g.pan.clamp(-bounds,bounds)
+	if rose:
+		if (key=="refund" or pressed("reset_tree")) and not g.skills.is_empty():
+			if g.from_font: arm("refund","Return all Rose points?")
+			else: g.refund()
+		elif ok and g.selected not in g.skills:
+			if Gear.eligible(g.selected,g.skills) and g.points()>=Gear.cost(g.selected):
+				arm("skill","Light %s for %d point%s?" % [Gear.NODES[g.selected][0],Gear.cost(g.selected),"s" if Gear.cost(g.selected)>1 else ""])
+			else: g.invest(g.selected)
+	elif ok: book.chart.mark()
+
+func button_glyph(code: String) -> Texture2D:
+	if not glyphs.has(code):
+		var atlas := AtlasTexture.new()
+		atlas.atlas = PROMPTS
+		var column := maxi(0,["A","B","X","Y","R3","RS"].find(code))
+		atlas.region = Rect2(32*column,0 if code in ["A","B","X","Y"] else 32,32,32)
+		glyphs[code] = atlas
+	return glyphs[code]
+
+func prompts() -> void:
+	strip.visible = not overlay.visible and g.mode in ["title","pause","confirm","book","credits","settings","victory"]
+	if not strip.visible: return
+	var signature := str([g.mode,g.page,g.use_pad,return_to,g.from_font])
+	if signature==hint: return
+	hint = signature
+	var entries := []
+	if g.mode=="book" and return_to=="":
+		entries.append(["next","Z / Q","LB RB","Pages"])
+		if g.page==0: entries.append(["sort","X","X","Sort"])
+		if g.page in [2,3]:
+			entries.append(["center","Home","R3","Focus"])
+			entries.append(["plus","F / R","LT RT","Zoom"])
+			entries.append(["","Shift + WASD","RS","Pan"])
+	elif g.mode in ["settings","title","pause","confirm"]: entries.append(["down","W / S","D-pad","Select"])
+	if g.mode!="book" or (return_to=="" and g.page<4): entries.append(["apply","Enter","A","Confirm"])
+	if g.mode!="title": entries.append(["back","Esc","B","Back"])
+	for child in strip.get_children():
+		strip.remove_child(child)
+		child.queue_free()
+	prompt_ids.clear()
+	for entry in entries:
+		var cap := Label.new()
+		var label := key_hint(entry[1],entry[2])
+		cap.text = label+"  "+entry[3]
+		if g.use_pad and label.length()<=2:
+			cap.text = "       "+entry[3]
+			var badge := TextureRect.new()
+			badge.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			badge.texture = button_glyph(label)
+			badge.size = Vector2(21,21)
+			badge.position = Vector2(-2,-3)
+			badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			cap.add_child(badge)
+			var letter := Label.new()
+			letter.text = label
+			letter.size = badge.size
+			letter.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			letter.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			letter.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			letter.add_theme_font_size_override("font_size",10)
+			badge.add_child(letter)
+		cap.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		cap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		cap.add_theme_color_override("font_color",IV)
+		cap.add_theme_color_override("font_shadow_color",BG)
+		cap.add_theme_constant_override("shadow_offset_y",1)
+		cap.add_theme_font_size_override("font_size",11)
+		strip.add_child(cap)
+		prompt_ids.append(entry[0])
+
+func _process(dt: float) -> void:
+	if not g or not is_visible_in_tree(): return
+	position = ((get_viewport_rect().size-Vector2(640,360))/2).round()
+	if not prefs.values[4]: clock += dt
+	if not g.boss: boss_name = ""
+	var title: bool = g.mode in ["title","confirm","credits"] or (g.mode=="settings" and g.previous=="title") or return_to=="title"
+	if prefs.song.is_inside_tree():
+		if title and not prefs.song.playing: prefs.song.play()
+		if not title and prefs.song.playing: prefs.song.stop()
+	var page_id: String = g.mode+str(g.page)
+	if page_id!=stage:
+		stage = page_id
+		hover = ""
+		dragging = false
+		fade = .12 if g.mode=="book" and not prefs.values[4] else 0.0
+		book.visible = g.mode=="book"
+		if not book.visible: book.preview.set_process(false)
+	if book.visible:
+		fade = maxf(0,fade-dt)
+		book.modulate.a = 1-fade*2.5
+		book.animate(dt)
+	overlay.visible = modal!="" or (g.mode=="book" and g.notice_time>1.1 and g.notice!="" and g.notice!="Explore west for the Foundry Key")
+	if overlay.visible: overlay.queue_redraw()
+	prompts()
+	var p = g.hero
+	smooth_hp = move_toward(smooth_hp,float(p.health)/p.max_hp,dt*.52)
+	smooth_sp = move_toward(smooth_sp,p.stamina/p.max_sp,dt*1.25)
+	if g.boss:
+		if boss_name!=g.boss.kind:
+			boss_name = g.boss.kind
+			boss_hp = 1.0
+		boss_hp = move_toward(boss_hp,float(g.boss.hp)/g.boss.maximum,dt*.39)
 	queue_redraw()
 
-func label(s: String, x: float, y: float, size:=11, color:=PAPER, center:=true) -> void:
-	var font := ThemeDB.fallback_font
-	var at := Vector2(x-(font.get_string_size(s,HORIZONTAL_ALIGNMENT_LEFT,-1,size).x*0.5 if center else 0),y).round()
-	draw_string(font,at+Vector2(1,1),s,HORIZONTAL_ALIGNMENT_LEFT,-1,size,Color.BLACK)
-	draw_string(font,at,s,HORIZONTAL_ALIGNMENT_LEFT,-1,size,color)
-
-func gem(x: float,y: float,r: float,c: Color) -> void:
-	poly([x,y-r,x+r,y,x,y+r,x-r,y],c)
-
-func rule(x: int,y: int,r: int) -> void:
-	box(x-r,y,2*r,1,TRIM)
-	for i in [-1,1]:
-		gem(x+i*r,y,3,OCHRE)
-	gem(x,y,6,BACK)
-	gem(x,y,3,OCHRE)
-
-func panel(x: int,y: int,w: int,h: int) -> void:
-	box(x-1,y-1,w+2,h+2,Color("05050d"))
-	box(x,y,w,h,TRIM)
-	box(x+1,y+1,w-2,h-2,BACK)
-	for a in [x,x+w-1]:
-		for b in [y,y+h-1]:
-			gem(a,b,4,OCHRE)
-			gem(a,b,2,RED)
-
-func prompt(k: String,p: String) -> String:
-	return p if game.use_pad else k
-
 func _draw() -> void:
-	if not game.room:
+	hits.clear()
+	if not g: return
+	if g.mode=="book": return
+	if g.mode in ["title","confirm","credits"] or (g.mode=="settings" and g.previous=="title"):
+		title_art()
+	if g.mode in ["play","travel","dead"]:
+		vitals()
+		if g.mode=="dead":
+			box(-700,-480,2048,1280,Color("110511b0"))
+			panel(135,126,370,106,1)
+			heading("The flame gutters",320,169,25,IV)
+			rule(320,183,267)
+			text_at("Returning to "+District.ROOMS[g.bound].name,320,207,12,GOLD)
+		elif g.mode=="travel":
+			box(-700,-480,2048,1280,Color(0,0,.04,.46))
+			heading("Passage to "+District.ROOMS[g.destination].name,320,181,19)
+		elif g.fade>0: box(-700,-480,2048,1280,Color(0,0,.05,g.fade*4))
 		return
-	if game.mode in ["play","dead","travel"]:
-		_play()
-		if game.mode=="dead":
-			box(-600,-300,1840,960,Color("130213c6"))
-			label("THE SEA CLAIMS YOU",320,177,22,Color("f38b76"))
-			rule(320,191,103)
-			label("Returning to "+District.ROOMS[game.bound].name,320,214)
-		elif game.fade>0:
-			box(-600,-300,1840,960,Color(0.018,0.018,0.045,game.fade/0.16))
-		elif game.mode=="travel":
-			box(-600,-300,1840,960,Color(0.018,0.018,0.045,clampf(1-game.transition*4.5,0,1)))
-	elif game.mode=="book":
-		_book()
-	else:
-		_overlay()
-	if game.save_failed:
-		label("Save failed   /   Check the user data folder",320,355,10,Color("ff7062"))
-
-func _bar(x: int,y: int,w: int,h: int,ratio: float,c: Color) -> void:
-	box(x-2,y-2,w+4,h+4,Color("05040b"))
-	box(x-1,y-1,w+2,h+2,TRIM.darkened(0.3))
-	box(x,y,w,h,Color("2c1421"))
-	var fill := roundi(w*clampf(ratio,0,1))
-	if fill>0:
-		box(x,y,fill,h,c)
-		box(x,y,fill,1,c.lightened(0.48))
-		box(x,y+h-1,fill,1,c.darkened(0.32))
-	for k in [x-2,x+w+2]:
-		gem(k,y+h*0.5,3,OCHRE)
-
-func _play() -> void:
-	var p = game.hero
-	_bar(37,14,129,8,displayed_health/p.max_hp,Color("cc3446").lerp(OCHRE,p.amber))
-	_bar(37,27,110,5,p.stamina/p.max_sp,Color("36af8f"))
-	gem(23,23,15,BACK)
-	gem(23,23,13,OCHRE)
-	gem(23,23,11,RED)
-	label(str(game.level()),23,27,10)
-	for i in 3:
-		var c := OCHRE if i<p.flasks else DIM.darkened(0.55)
-		var x := 18+i*13
-		gem(x,47,6,Color("130d19"))
-		gem(x,47,4,c)
-		box(x-2,40,4,3,c)
-		box(x-1,45,2,2,PAPER if i<p.flasks else TRIM)
-	label("%d  BRASS" % game.brass,59,50,10,OCHRE,false)
-	if game.intro<=0:
-		label(game.room.spec.name.to_upper(),537,23,11,PAPER)
-	if p.charge>0:
-		_bar(271,281,98,4,p.charge/0.77,OCHRE)
-	if game.boss:
-		var b = game.boss
-		label(b.TITLES[b.kind]+"     "+("II" if b.phase==2 else "I"),320,307,13,PAPER)
-		_bar(152,314,336,7,float(b.hp)/b.maximum,Color("db4543"))
-	elif game.settings[2] and game.intro<=0:
-		label(prompt("Tab   /   Journal","View   /   Journal"),537,38,10,DIM)
-	var key: String = game.room.near(p.position)
-	if key != "" and game.mode=="play":
-		var tip: String = prompt("[E]   ","[Y]   ")+game.prompt(key)
-		var half := ceili(ThemeDB.fallback_font.get_string_size(tip,HORIZONTAL_ALIGNMENT_LEFT,-1,11).x/2)+13
-		panel(320-half,328,half*2,21)
-		label(tip,320,343)
-	if game.intro>0 and game.mode=="play":
-		glow(Vector2(320,66),175,40,Color("07081cda"))
-		label(game.room.spec.name,320,70,19)
-		rule(320,82,78)
-	if game.notice_time>0 and game.mode=="play":
-		var half := ceili(ThemeDB.fallback_font.get_string_size(game.notice,HORIZONTAL_ALIGNMENT_LEFT,-1,12).x*0.5)+9
-		box(320-half,88,2*half,21,Color("0a0a1cca"))
-		label(game.notice,320,103,12,OCHRE)
-
-func _overlay() -> void:
-	box(-600,-300,1840,960,Color("060519a6"))
-	glow(Vector2(320,196),235,228,Color("060515e4"))
-	var choices: Array
-	var y := 119
-	var heading := ""
-	match game.mode:
+	if g.mode!="title": box(-700,-480,2048,1280,Color("02030cb5"))
+	match g.mode:
 		"title":
-			_logo()
-			y = 194
-			choices = ["New Game","Continue","Settings","Quit"]
+			for i in TITLE.size():
+				choice("choice"+str(i),TITLE[i],161,151+i*26,190,g.cursor==i,i==0 and g.resume_data.is_empty(),26)
 		"pause":
-			heading = "Pilgrimage paused"
-			choices = ["Resume","Inventory","Character","Rose Window","Map","Settings","Return to title"]
+			panel(181,33,278,283)
+			heading("Pilgrimage paused",320,69,20)
+			rule(320,81,217)
+			for i in PAUSE.size():
+				choice("choice"+str(i),PAUSE[i],320,103+i*27,216,g.cursor==i)
 		"confirm":
-			heading = "Replace saved journey?"
-			choices = ["Keep my save","Begin anew"]
-			y = 179
-		"settings":
-			heading = "Settings"
-			choices = ["Camera shake","Damage numbers","Journal hint","Back"]
-			for i in 3:
-				choices[i] += "    /    "+("On" if game.settings[i] else "Off")
-			y = 159
+			panel(117,104,406,149,1)
+			heading("Replace saved journey?",320,141,20)
+			text_at("A new pilgrimage will replace the current slot.",320,165,12,FAINT)
+			for i in 2: choice("choice"+str(i),["Keep my save","Begin anew"][i],320,193+i*29,208,g.cursor==i)
+		"settings": settings()
+		"credits":
+			panel(126,69,388,218)
+			heading("Project Cathedral",320,118,26)
+			rule(320,133,253)
+			text_at("T H E   H E L D   S E A",320,160,12,GOLD)
+			text_at("An original journey through the drowned district",320,187,12,IV)
+			text_at("Built with Godot 4.8 and Aseprite",320,209,12,FAINT)
+			choice("back","Return",320,254,176,true)
 		"victory":
-			var pell = game.cleared=="pell"
-			glow(Vector2(320,180),320,205,BACK)
-			label("THE HELD SEA     /     "+("DEMO COMPLETE" if pell else "SECRET VANQUISHED"),320,98,12,OCHRE)
-			var foe := "Pell, Keeper of Wicks" if pell else "The Antler Below"
-			label(foe,320,142,25)
-			rule(320,160,142)
-			label("DEFEATED",320,185,13,COOL)
-			label("Received   /   "+("Wick Shears" if pell else "Mirror Tine"),320,214,14)
-			label(prompt("Enter","A")+"   /   Continue exploring",320,272,12,OCHRE)
-			return
-	if heading!="":
-		label(heading,320,y-49,19)
-		rule(320,y-33,92)
-	for i in choices.size():
-		var selected = game.cursor==i
-		if selected:
-			panel(220,y-16,200,22)
-			for side in [-1,1]:
-				gem(320+side*(81+2*sin(clock*4)),y-5,4,OCHRE)
-		var disabled = game.mode=="title" and i==1 and game.resume_data.is_empty()
-		label(choices[i],320,y,13,Color("696477") if disabled else (OCHRE if selected else PAPER))
-		y += 26
-	label(prompt("W / S   Select      Enter   Confirm","D-pad   Select      A   Confirm"),320,329,11,DIM)
+			panel(93,66,454,222)
+			var pell: bool = g.cleared=="pell"
+			item("shears" if pell else "tine",320,108,2)
+			text_at("DEMO COMPLETE" if pell else "SECRET VANQUISHED",320,151,13,GOLD)
+			heading("Pell, Keeper of Wicks" if pell else "The Antler Below",320,181,23)
+			rule(320,195,302)
+			text_at("Received   ·   "+("Wick Shears" if pell else "Mirror Tine"),320,221,14,TEAL)
+			choice("apply","Continue exploring",320,255,222,true)
 
-# Eleven-row carved capitals, drawn at a fixed three pixels per cell.
-func _logo() -> void:
-	const GLYPHS := {
-		"C":[30,51,97,96,96,96,96,96,97,51,30],
-		"A":[8,28,54,54,99,99,127,99,99,99,119],
-		"T":[127,107,73,8,8,8,8,8,8,8,28],
-		"H":[119,99,99,99,99,127,99,99,99,99,119],
-		"E":[127,99,97,96,100,124,100,96,97,99,127],
-		"D":[124,102,99,99,99,99,99,99,99,102,124],
-		"R":[126,99,99,99,102,124,108,102,99,99,115],
-		"L":[112,96,96,96,96,96,96,96,97,99,127]}
-	var c := Vector2(320,48)
-	for i in 8:
-		var a := Vector2.from_angle(TAU*i/8)
-		draw_arc(c+a*9,9,0,TAU,24,TRIM)
-		gem(c.x+a.x*21,c.y+a.y*21,2,OCHRE)
-	draw_arc(c,24,0,TAU,48,TRIM)
-	gem(320,48,8,OCHRE)
-	gem(320,48,5,RED)
-	label("P  R  O  J  E  C  T",320,92,11,OCHRE)
-	for i in 9:
-		var glyph: Array = GLYPHS["CATHEDRAL"[i]]
-		for row in 11:
-			for col in 7:
-				if glyph[row] & (64>>col):
-					var x := 185+i*31+col*3
-					var y := 103+row*3
-					box(x+1,y+2,3,3,TRIM.darkened(0.48))
-					box(x,y,3,3,PAPER.lerp(OCHRE,row/12.0))
-	for i in [-1,1]:
-		box(320+i*99-33,154,66,1,TRIM)
-		gem(320+i*132,154,3,OCHRE)
-	label("T H E   H E L D   S E A",320,158,10,COOL)
+func title_art() -> void:
+	box(-700,-480,2048,1280,BG)
+	draw_texture(CITY,Vector2.ZERO)
+	var shift := roundf(sin(clock*.37)*2)
+	# Brass window reflections move only below the waterline.
+	for i in 17:
+		var ref_y := 251+i*4
+		var drift := roundf(3.0*sin(i*1.65+clock*1.15))
+		part(CITY,302+drift,ref_y,302,ref_y,254,2)
+	for i in 37:
+		var x := 254+fmod(i*97.2+clock*(4+i%5),369)
+		var y := 220+i%9*5+sin(clock*.44+i)*3
+		box(x,y,12+i%6*7,1,Color("bfdfed19"))
+	for i in 64:
+		var x := 40+fmod(i*67+clock*3.4,600)
+		var y := fposmod(317+i*47-clock*(4+i%4),341)
+		box(x,y,1,1,Color(1,.76,.39,.33+.24*sin(i+clock*1.4)))
+	for side in [-1,1]:
+		var edge := 4 if side<0 else 631
+		box(edge,0,5,360,BG)
+		box(edge,0,1,360,LINE)
+		for i in 5: draw_arc(Vector2(edge+side*35,131),122+i*3,-PI,0,70,Color("1a1822"))
+		for i in 4:
+			var x: float = edge-side*(14+i*13)+shift
+			var y := 294+(i*19)%26
+			box(x-3,y+29,12,57,BG)
+			part(ART,x-5,y,202,57,12,36)
+			halo(Vector2(x+1,y),24+sin(clock*3+i)*3,Color("ff712f46"))
+			jewel(x+1,y-2,3,Color("ffc558"))
+			box(x,y-6+sin(i+clock*8),2,6,IV)
+	for i in 40:
+		var x := 246+i*8+shift
+		var y := 6+pow(float(i)/39,1.25)*21
+		draw_line(Vector2(x,y),Vector2(x+9,y+.6),Color("111527"),2)
+	box(558+shift,25,2,30,Color("151522"))
+	draw_set_transform(Vector2(559+shift,53),sin(clock*.78)*.074)
+	part(ART,-20,-4,190,0,40,32,Color("ac998e"))
+	draw_set_transform(Vector2.ZERO)
+	if g.mode!="title": return
+	halo(Vector2(161,67),103,Color("bf854b17"))
+	rule(161,30,196)
+	text_at("P  R  O  J  E  C  T",161,54,12,GOLD)
+	heading("CATHEDRAL",162,92,39,Color("653a26"),284)
+	heading("CATHEDRAL",161,90,39,IV,284)
+	rule(161,104,246)
+	text_at("T H E    H E L D    S E A",161,124,11,TEAL)
+	if g.save_path.is_empty(): text_at("Trial   ·   no saves",515,346,11,FAINT)
 
-func _book() -> void:
-	box(-600,-300,1840,960,Color("030310c8"))
-	panel(13,12,614,333)
-	for i in TABS.size():
-		var x := 84+118*i
-		if game.page==i:
-			box(x-54,19,108,23,RED.darkened(0.43))
-			gem(x-48,31,3,OCHRE)
-		label(TABS[i],x,35,12,PAPER if i==game.page else DIM)
-	rule(320,48,291)
-	match game.page:
-		0: _inventory()
-		1: _build()
-		2: _glass()
-		3: _map()
-		4: _guide()
-	if game.notice_time>0:
-		box(26,288,588,21,Color("301624"))
-		label(game.notice,320,303,12,OCHRE)
-	rule(320,314,291)
-	label(prompt("Z / Tab   Pages         E / Enter   Confirm         Esc   Close","LB / RB   Pages         A / Y   Confirm         B   Close"),320,334,11,DIM)
-
-func _row(x: int,y: int,w: int,s: String,on: bool,tag: String="") -> void:
-	if on:
-		box(x,y-15,w,21,Color("562432"))
-		gem(x+9,y-4,4,OCHRE)
-	label(s,x+20,y,11,PAPER if on else DIM,false)
-	if tag!="":
-		label(tag,x+w-20,y,10,COOL)
-
-func _wrap(s: String,x: int,y: int,w: int) -> void:
-	draw_multiline_string(ThemeDB.fallback_font,Vector2(x,y),s,HORIZONTAL_ALIGNMENT_LEFT,w,12,4,DIM,TextServer.BREAK_WORD_BOUND|TextServer.BREAK_MANDATORY)
-
-func _inventory() -> void:
-	var id: String = game.items[game.cursor]
-	var data: Array = Gear.ITEMS[id]
-	var place: String = data[0]
-	var worn: String = game.gear.get(place,"")
-	var first := clampi(game.cursor-4,0,maxi(0,game.items.size()-9))
-	label("PACK    /    %d of %d" % [game.cursor+1,game.items.size()],38,73,12,OCHRE,false)
-	for i in range(first,mini(first+9,game.items.size())):
-		var k: String = game.items[i]
-		_row(33,98+22*(i-first),232,Gear.ITEMS[k][1],i==game.cursor,"ON" if game.gear.values().has(k) else "")
-	box(277,65,1,215,TRIM)
-	label(place.to_upper(),300,73,11,OCHRE,false)
-	label(data[1],300,99,17,PAPER,false)
-	_wrap(data[2],300,123,298)
-	if place in ["weapon","armor"]:
-		var old: Array = Gear.ITEMS.get(worn,["","","",8 if place=="weapon" else 0,1.14,32])
-		var desc := "Damage   %d     /     Speed   %.2fx     /     Reach   %d" % [data[3],data[4],data[5]] if place=="weapon" else "Defense   %d" % data[3]
-		label(desc,300,171,11,COOL,false)
-		var delta := "Change   %+d damage    %+.2f speed    %+d reach" % [data[3]-old[3],data[4]-old[4],data[5]-old[5]] if place=="weapon" else "Change   %+d defense" % (data[3]-old[3])
-		if id!=worn:
-			label(delta,300,189,11,DIM,false)
-	var action := "Unequip" if id==worn else "Equip"
-	if place=="use":
-		action = "Consume"
-	elif place=="key":
-		action = "Carried"
-	label(action,300,211,12,OCHRE,false)
-	for i in 3:
-		var slot: String = ["weapon","armor","relic"][i]
-		label(slot.capitalize(),300,236+i*18,11,DIM,false)
-		label(Gear.ITEMS.get(game.gear[slot],["","—"])[1],402,236+i*18,11,PAPER,false)
-
-func _build() -> void:
-	var p = game.hero
-	label("Level %d       %d brass       %d to level" % [game.level(),game.brass,game.price()],44,80,14,OCHRE,false)
-	label("Rose points     %d" % game.points(),459,80,12,COOL,false)
-	for i in 6:
-		_row(40,115+i*24,230,Gear.ATTRIBUTES[i],game.cursor==i,str(int(game.attributes[i])))
-	label(Gear.PERKS[game.cursor],51,261,12,COOL,false)
-	var values := [["HP",p.max_hp],["Stamina",int(p.max_sp)],["Defense",p.defense],["Damage",p.power_base],["Speed","%.2fx" % p.speed_factor],["Flask",p.flask_value]]
-	for i in values.size():
-		label(values[i][0],349,115+i*24,12,DIM,false)
-		label(str(values[i][1]),552,115+i*24,12,PAPER)
-	label("Confirm to level up" if game.from_font else "Rest at a font to level up",449,261,12,OCHRE)
-
-func _glass() -> void:
-	var origin: Vector2 = Vector2(218,180)+game.pan+Vector2(0,30)*game.zoom
-	var span := Rect2(36,65,364,212)
-	var colors := {"B":Color("ef8772"),"E":Color("fcd97f"),"P":Color("65dacb")}
-	var positions := {}
-	glow(Vector2(218,170),200,137,Color("22405692"))
-	for i in 12:
-		var c := Vector2(218,170)+Vector2.from_angle(i*PI/6)*54
-		draw_arc(c,50,0,TAU,48,Color("45405a"))
-	draw_arc(Vector2(218,170),105,0,TAU,96,TRIM)
-	for key in Gear.NODES:
-		positions[key] = (origin+Gear.NODES[key][2]*game.zoom).round()
-	for key in positions:
-		var xy: Vector2 = positions[key]
-		if not span.has_point(xy):
+func settings() -> void:
+	panel(116,8,408,311)
+	heading("Settings",320,36,18)
+	rule(320,45,315)
+	for i in prefs.ROWS.size():
+		var id := "choice"+str(i)
+		var y: int = 62+21*i
+		if i==11:
+			choice(id,"Back",320,y,212,g.cursor==i)
 			continue
-		for neighbor in ([""] if Gear.ROOTS.has(key) else [])+Gear.NODES[key][3]:
-			var pt: Vector2 = positions.get(neighbor,origin)
-			if span.has_point(pt):
-				line(xy,pt,OCHRE if (game.skills.has(neighbor) or game.skills.has(key) or neighbor=="") else Color("545067"),2)
-	if span.has_point(origin):
-		gem(origin.x,origin.y,10,OCHRE)
-		gem(origin.x,origin.y,6,PAPER)
-	for key in positions:
-		var xy: Vector2 = positions[key]
-		if not span.has_point(xy):
-			continue
-		var color: Color = colors[key[0]] if key[1].is_valid_int() else Color("d2aeff")
-		var lit: bool = game.skills.has(key)
-		var live := Gear.eligible(key,game.skills)
-		var r := 11 if Gear.cost(key)==2 else 9
-		if lit or key==game.selected:
-			glow(xy,22,22,Color(color,0.45))
-		if key==game.selected:
-			draw_arc(xy,r+4+sin(clock*4),0,TAU,32,PAPER,1.5)
-		gem(xy.x,xy.y,r+1,Color("070719"))
-		gem(xy.x,xy.y,r,color if lit or live else color.darkened(0.6))
-		gem(xy.x,xy.y,r-2,color if lit else BACK)
-		gem(xy.x,xy.y,3,PAPER if lit else color.darkened(0.26 if live else 0.7))
-	var id: String = game.selected
-	var data: Array = Gear.NODES[id]
-	label("BASTION   /   EDGE   /   PASSAGE",509,73,10,OCHRE)
-	label("1 point left" if game.points()==1 else "%d points left" % game.points(),509,97,13,COOL)
-	label(data[0],509,133,15,PAPER)
-	_wrap(data[1],422,156,174)
-	var info := "Illuminated" if game.skills.has(id) else ("Cost   %d" % Gear.cost(id) if Gear.eligible(id,game.skills) else "Locked")
-	label(info,509,203,12,OCHRE)
-	label("One pinnacle only",509,222,10,DIM)
-	label(prompt("Shift + WASD   Pan","Right stick   Pan"),509,247,11,DIM)
-	label(prompt("- / =   Zoom","LT / RT   Zoom"),509,263,11,DIM)
-	label("X   Refund at a font",509,279,11,DIM)
-	if game.notice_time<=0:
-		label("Solid   Lit       Bright rim   Available       Dim rim   Locked",221,302,10,DIM)
+		if g.cursor==i or hover==id: panel(139,y-14,362,28,3 if g.cursor==i else 4)
+		text_at(prefs.ROWS[i],163,y+4,12,IV,-1)
+		text_at(prefs.describe(i),411,y+4,12,TEAL)
+		hit(id,155,y-10,330,20)
+		if g.cursor==i:
+			text_at("‹",346,y+5,16,GOLD)
+			text_at("›",478,y+5,16,GOLD)
+			hit("less",337,y-10,20,20)
+			hit("more",467,y-10,20,20)
 
-func _map() -> void:
-	const POS := {"nave":Vector2(304,170),"loft":Vector2(304,94),"cell":Vector2(137,94),
-		"market":Vector2(137,170),"court":Vector2(432,170),"kiln":Vector2(551,170),
-		"weir":Vector2(137,244),"sump":Vector2(304,244)}
-	for a in POS:
-		if not game.seen.has(a):
-			continue
-		for b in District.ROOMS[a].marks:
-			if not POS.has(b):
-				continue
-			var lock := District.rule(a,b)
-			if lock=="seal" and not game.flags.has("seal"):
-				continue
-			var open: bool = lock=="" or game.flags.has(lock) or (lock=="high" and game.high) or (lock=="low" and not game.high)
-			var c := TRIM if open else RED
-			var end: Vector2 = POS[b] if game.seen.has(b) else POS[a].lerp(POS[b],0.5)
-			line(POS[a],end,c,2)
-			gem(end.x,end.y,4,c)
-	for id in POS:
-		if game.seen.has(id):
-			var pt: Vector2 = POS[id]
-			panel(int(pt.x)-55,int(pt.y)-13,110,26)
-			label(District.ROOMS[id].name,pt.x,pt.y+4,11,COOL if id==game.current else PAPER)
-			if id==game.current:
-				gem(pt.x,pt.y-15,5,COOL)
-			if id==game.bound:
-				gem(pt.x,pt.y+14,4,OCHRE)
-	label("Tide   "+("HIGH" if game.high else "LOW")+"       /       Cyan   You       /       Gold   Font       /       Red   Blocked",320,297,11,DIM)
+func draw_question() -> void:
+	overlay.hits.clear()
+	if modal=="":
+		overlay.panel(108,319,424,35,4)
+		overlay.text_at(g.notice,320,341,12,IV,0,379)
+		return
+	overlay.box(-700,-480,2048,1280,Color("00010cc1"))
+	overlay.panel(113,114,414,131,1)
+	overlay.heading(question,320,158,18,IV,365)
+	overlay.rule(320,175,298)
+	overlay.hover = hover
+	overlay.choice("no","Cancel",236,209,138,answer==0)
+	overlay.choice("yes","Confirm",404,209,138,answer==1)
 
-func _guide() -> void:
-	var rows := [
-		["Run   /   Walk","A D   /   Alt","Left stick   /   L3"],
-		["Sprint   /   Roll","Shift   /   Ctrl","LB   /   B"],
-		["Jump   /   Drop","Space   /   S + Space","A   /   Down + A"],
-		["Climb   /   Aim","W S","Up / Down"],
-		["Light   /   Chain","Left click   x3","X or RB   x3"],
-		["Heavy   /   Charge","Right click or R   /   Hold","RT   /   Hold"],
-		["Heal   /   Interact","F   /   E","LT   /   Y"],
-		["Journal   /   Pause","Tab   /   Esc","View   /   Menu"],
-		["Pack   Stats   Rose   Map","I    C    T    M","View   then   RB"]]
-	for i in rows.size():
-		if i%2==0:
-			box(29,64+i*24,582,22,Color("232336"))
-		for j in 3:
-			label(rows[i][j],43+194*j,79+i*24,11,[OCHRE,PAPER,COOL][j],false)
+func bar(x,y,w,h,ratio,trail,bright,shade) -> void:
+	var n := clampi(roundi(w*ratio),0,w)
+	box(x,y,w,h,BG)
+	box(x,y,w*trail,h,Color("c29866"))
+	box(x,y,n,h,shade)
+	box(x,y,n,h-2,bright)
+	box(x,y,n,1,bright.lightened(.3))
+
+func vitals() -> void:
+	var p = g.hero
+	box(5,4,186,80 if prefs.values[5] else 61,Color("04060de8" if prefs.values[5] else "04060d63"))
+	part(ART,6,7,0,0,181,32)
+	text_at(g.level(),25,27,12,IV,0,22,true)
+	bar(46,14,127,6,float(p.health)/p.max_hp,smooth_hp,Color("c13743"),Color("712236"))
+	var low: bool = p.exhausted or p.low_stamina>0
+	bar(46,27,107,6,p.stamina/p.max_sp,smooth_sp,ROSE if low else Color("45a997"),Color("225054"))
+	item("flask",25,53)
+	text_at(p.flasks,44,57,13,IV)
+	item("brass",70,53)
+	text_at(g.brass,86,57,12,GOLD,-1)
+	if low:
+		icon(1,167,52)
+		text_at("Low",149,56,11,ROSE,1)
+	if p.healing>0: icon(5,137,52)
+	if p.charge>0: icon(2,137,52)
+	if g.playing() and p.critical_target()!=null: text_at(key_hint("Q","R3")+"   Critical",320,69,13,GOLD)
+	text_at(District.ROOMS[g.current].name,620,24,14,IV,1,173,true)
+	if g.settings[2]: text_at(key_hint("Tab","View")+"   Journal",620,40,11,FAINT,1)
+	if prefs.values[5]:
+		text_at("%d / %d HP     %d / %d SP" % [p.health,p.max_hp,p.stamina,p.max_sp],15,78,11,IV,-1)
+	if g.notice_time>0 and not g.boss:
+		panel(189,9,262,37,4)
+		if g.found!="": item(g.found,222,27)
+		text_at(g.notice,330 if g.found!="" else 320,31,11,IV,0,184 if g.found!="" else 222)
+	if g.save_failed: text_at("Could not save",320,62,12,ROSE)
+	if g.intro>0 and not g.boss:
+		var title: String = District.ROOMS[g.current].name
+		heading(title,320,104,21,IV)
+		rule(320,114,174)
+	if g.mode!="play": return
+	if g.boss:
+		var b = g.boss
+		var title: String = b.TITLES[b.kind]
+		if b.state=="intro":
+			panel(143,73,354,54,1)
+			heading(title,320,105,23)
+			rule(320,115,205)
+		text_at(title+"    ·    "+("II" if b.phase==2 else "I"),320,318,14,IV,0,310,true)
+		part(ART,192,323,0,32,256,19)
+		bar(210,330,220,6,float(b.hp)/b.maximum,boss_hp,Color("bc3341"),Color("77242a"))
+	else:
+		var near: String = g.room.near(p.position)
+		if near!="":
+			var verb: String = g.prompt(near)
+			if near=="font" and g.save_path.is_empty(): verb = "Rest and level up"
+			panel(167,307,306,39,4)
+			text_at(key_hint("E","Y")+"     "+verb,320,331,12,IV,0,263)

@@ -105,5 +105,10 @@ func _draw() -> void:
 			draw_arc(Vector2(x,2),t*22+5,PI*.13,PI*.87,16,Color(cold,(1-t)*.72))
 			if f.state=="strike" or f.state=="intro":
 				line(Vector2(x,-2),Vector2(x-f.face*t*22,-sin(t*PI)*16),Color(cold,.67))
+	if f.opening>0 and f.hp>0:
+		var mark := p-Vector2(0,17)
+		draw_polyline(PackedVector2Array([mark+Vector2(-5,0),mark+Vector2(0,-6),mark+Vector2(5,0),mark+Vector2(0,6),mark+Vector2(-5,0)]),Color("ffcf79"),1.5)
+		draw_circle(mark,2,Color("fff0ba"))
 	if f.game.fx.geometry:
 		geometry(f)
+		draw_string(ThemeDB.fallback_font,p-Vector2(41,26),"%s %.1f/%.1f" % [f.state,f.poise,f.maximum_poise],0,-1,10,Color("ffe0a6"))

@@ -1,0 +1,29 @@
+{ "frames": [
+   {
+    "filename": "rose_window.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 288, "h": 288 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 288, "h": 288 },
+    "sourceSize": { "w": 288, "h": 288 },
+    "duration": 100
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.7-x64",
+  "image": "rose_window.png",
+  "format": "RGBA8888",
+  "size": { "w": 288, "h": 288 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "rose_window", "from": 0, "to": 0, "direction": "forward", "color": "#000000ff" }
+  ],
+  "layers": [
+   { "name": "Leaded glass", "opacity": 255, "blendMode": "normal" },
+   { "name": "Ogee ribs", "opacity": 255, "blendMode": "normal" },
+   { "name": "Carved voussoirs", "opacity": 255, "blendMode": "normal" },
+   { "name": "Heart of the sea", "opacity": 255, "blendMode": "normal" }
+  ]
+ }
+}

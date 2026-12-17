@@ -1,5 +1,7 @@
 # The Rose Window | Passive skill design
 
+> **Phase 4A** · The [interactive glass](../ui/chart.gd) renders the same 15-node graph with three bridge nodes and one permitted pinnacle. Light adjacent panes after confirmation. A full refund requires a font. See the [comparison](../reviews/phase_4a/index.html#rose).
+
 > **Phase 2 implementation** · The initial glass has 15 authored nodes, three cross-links and one allowed pinnacle. Buy a node adjacent to a lit neighbor or start at a root. Respecialize for free at a bound font. See the [playtest guide](PLAYTEST.md) for the current build. The original design notes follow.
 
 **Proposal** · A data-driven network for the approved goal of hundreds of interconnected passives. No passive graph or menu currently exists. Numbers below are test values. Players earn at most five points in the proposed slice, leaving most of its fifteen purchases unclaimed.

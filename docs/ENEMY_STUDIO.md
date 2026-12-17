@@ -1,5 +1,7 @@
 # The Held Sea | Enemy Studio and the Amber Vial
 
+> **Phase 3D** · Press 1–6 for [combat drills](VESPER.md). R retries, P returns and T repeats the paired volley in drill 4. Use right mouse or RT for heavy during studio testing. F7 shows state and posture. Trial arena saves remain disabled.
+
 [Review gallery](../reviews/phase_3c/index.html) · [Lineup at 2×](../reviews/phase_3c/lineup.png) · [Healing at ¼ speed](../reviews/phase_3c/drink_slow.gif) · [Combat geometry](../reviews/phase_3c/geometry.png)
 
 ## Reviewing a fight

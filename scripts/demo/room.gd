@@ -21,6 +21,7 @@ var dim: Vector2
 var ground: int
 var ladders: Array
 var marks: Dictionary
+var doorways: Array[String] = []
 var pits: Array[Rect2] = []
 
 func build(session, key: String, bake:=false) -> void:
@@ -31,6 +32,8 @@ func build(session, key: String, bake:=false) -> void:
 	dim = spec.size
 	ground = int(dim.y)-80
 	marks = spec.marks
+	for k in marks:
+		if District.ROOMS.has(k): doorways.append(k)
 	ladders = spec.ladders
 	if baking:
 		var backdrop := Ornament.new()

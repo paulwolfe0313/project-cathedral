@@ -9,7 +9,8 @@ func _ready() -> void:
 
 func _process(dt: float) -> void:
 	var camera := get_viewport().get_camera_2d()
-	if camera and absf(camera.position.x-position.x)>get_viewport_rect().size.x/2+170:
+	var half_view := get_viewport_rect().size*.5
+	if camera and (absf(camera.position.x-position.x)>half_view.x+170 or absf(camera.position.y-position.y)>half_view.y+165):
 		visible = false
 		return
 	visible = true

@@ -13,7 +13,8 @@ var show_joints := false
 var phase := 0.0
 var total_ms := 0.0
 var stretch := 1.0
-const ATTACKS := ["cross","return","thrust","heavy","rise","plunge","air_cut"]
+const Forms := preload("../forms.gd")
+const ATTACKS := Forms.EXTRA+["cross","return","thrust","heavy","rise","plunge","air_cut"]
 var live_edge := false
 var isolate := -1
 var ink_shadow := true
@@ -25,8 +26,8 @@ var first_pose := 0
 var last_pose := 0
 
 func select_clip(id: String,repeat:=true) -> bool:
-	if rig.index==1 and (id=="drink")!=rig.vial:
-		rig.select(1,id=="drink")
+	if rig.index==1 and ((id=="drink")!=rig.vial or (id in Forms.EXTRA)!=rig.forms):
+		rig.select(1,id=="drink",id in Forms.EXTRA)
 	for tag in rig.data.tags:
 		if tag[0]==id:
 			clip = id

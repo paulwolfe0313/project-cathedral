@@ -1,5 +1,7 @@
 # Character progression | What survives a failed expedition
 
+> **Phase 4A** · At a font, choose an attribute and confirm its brass cost. The [character page](../ui/journal.gd) forecasts the same derived values as combat. There is no spare attribute bank. See [progression and compatibility](VESPER.md).
+
 > **Phase 2 implementation** · The demo awards brass. One level buys one attribute increase and a Rose point. Binding the second font grants one extra point. Death keeps carried brass. Loss and recovery systems remain proposals. See the [playtest guide](PLAYTEST.md) for the current build. The original design notes follow.
 
 **Proposal for review** · The current [knight](../scripts/player/knight.gd) has fixed HP and stamina. The economy, levels, Focus, attributes and builds below are design experiments. No new currency or progression exists in the current game.

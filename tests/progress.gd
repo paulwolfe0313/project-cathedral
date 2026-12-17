@@ -14,6 +14,10 @@ func pad(button: JoyButton) -> void:
 	Input.parse_input_event(action)
 	await wait_ticks(3)
 
+func consent() -> void:
+	await tap("move_right")
+	await tap("accept")
+
 func run() -> void:
 	var folder := "user://test_pilgrimage_%d_%d" % [OS.get_process_id(),Time.get_ticks_usec()]
 	if DirAccess.make_dir_absolute(folder)!=OK:
@@ -53,6 +57,7 @@ func run() -> void:
 	await tap("use")
 	for i in 6:
 		await tap("accept")
+		await consent()
 		await tap("south")
 	check(g.level()==7 and g.brass==32 and g.points()==6 and g.from_font,"progressive six-level cost and point grant")
 	check(p.max_hp==109 and p.max_sp==107 and p.stamina_rate==35 and p.power_base==23 and p.speed_factor>1 and p.heavy_bonus>1.17 and p.flask_value==58,"all attributes affect play")
@@ -60,8 +65,10 @@ func run() -> void:
 	g.invest("E2")
 	check(g.skills.is_empty(),"reject missing prerequisites")
 	await tap("accept")
+	await consent()
 	await tap("move_left")
 	await tap("accept")
+	await consent()
 	check(g.skills==["B1","B2"] and p.defense==2 and p.max_hp==124,"linked Bastion path")
 	g.invest("BE")
 	g.invest("E2")
@@ -71,6 +78,7 @@ func run() -> void:
 	await tap("power")
 	check(g.zoom>1.0,"zoom")
 	await tap("reset_tree")
+	await consent()
 	check(g.skills.is_empty() and g.points()==6 and p.defense==0,"font respec")
 	g.invest("P1")
 	g.invest("P2")
@@ -83,10 +91,12 @@ func run() -> void:
 	for item in ["knife","great","coat","plate","lens","band","draught","tonic"]:
 		g.award(item)
 	await tap("pack")
-	await tap("south")
+	await tap("move_right")
 	await tap("accept")
+	await consent()
 	check(g.gear.weapon=="knife" and p.power_base==17 and p.speed_factor>1.55 and p.reach==47,"equip dagger via inventory")
 	await tap("accept")
+	await consent()
 	check(g.gear.weapon=="" and p.power_base==11,"unequip to bare hands")
 	g.equip("great")
 	g.equip("coat")
@@ -116,7 +126,7 @@ func run() -> void:
 	g.save_path = path
 	root.add_child(g)
 	await wait_ticks(2)
-	await tap("north")
+	await tap("south")
 	await tap("accept")
 	check(g.mode=="confirm","New Game asks before overwrite")
 	await tap("cancel")

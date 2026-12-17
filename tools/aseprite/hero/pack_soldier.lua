@@ -5,7 +5,7 @@ local src=assert(app.params.source)
 local sprite=assert(app.open(src))
 local n=assert(tonumber(app.params.size))
 local motion=app.params.motion=="1"
-local stem=app.params.dest..(app.params.vial=="1" and "/amber_vial" or (motion and "/motion_" or "/wanderer_")..n)
+local stem=app.params.dest..(app.params.arts=="1" and "/blade_forms" or app.params.vial=="1" and "/amber_vial" or (motion and "/motion_" or "/wanderer_")..n)
 assert(sprite.width==P.w and sprite.height==P.h)
 local result={version=1,size=n,origin={P.ox,P.oy},canvas={P.w,P.h},frames={},tags={}}
 for _,tag in ipairs(sprite.tags) do
@@ -37,7 +37,7 @@ local function place(img)
  if cache[key] then return cache[key] end
  if left+img.width+1>=width then left=1 top=top+tall+2 tall=0 end
  local region={left,top,img.width,img.height}
- images[#images+1]={img,Point(left,top)}
+ images[#images+1]={img,Point(left,top),region,#images+1}
  left=left+img.width+2
  tall=math.max(tall,img.height)
  cache[key]=region
@@ -98,6 +98,23 @@ for f,fr in ipairs(sprite.frames) do
   return a.order<b.order
  end)
  result.frames[f]=frame
+end
+-- Group the new attacks by height to avoid reserving a blade-sized row
+-- for every small socket. Keep stable ties and all legacy page coordinates.
+if app.params.arts=="1" then
+ table.sort(images,function(a,b)
+  if a[1].height==b[1].height then return a[4]<b[4] end
+  return a[1].height>b[1].height
+ end)
+ left,top,tall=1,1,0
+ for _,entry in ipairs(images) do
+  local img=entry[1]
+  if left+img.width+1>=width then left=1 top=top+tall+2 tall=0 end
+  entry[2]=Point(left,top)
+  entry[3][1],entry[3][2]=left,top
+  left=left+img.width+2
+  tall=math.max(tall,img.height)
+ end
 end
 assert(top+tall+1<=4096,"Split motion atlas before exceeding 4096 pixels")
 local atlas=Image(width,top+tall+1,ColorMode.RGB)

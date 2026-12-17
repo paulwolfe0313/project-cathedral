@@ -1,5 +1,7 @@
 # Technical architecture | From one course to connected rooms
 
+> **Phase 3D and 4A** · [Field guide](VESPER.md) documents live sweeps, posture timers, isolated save guards, the native Vesper controls, optional v1 survey and marker fields, reproducible art exports and profiling. The renderer and world resolution are unchanged. Use `-- --trial` for all development playthroughs.
+
 > **Phase 3C** · The demo preloads shared compact actor pages. [FoeMotion](../scripts/demo/foe_motion.gd) reads marker positions and variable cel timing for rendering and combat. [Room](../scripts/demo/room.gd) combines baked static vaults with live geometry, sky, light and props. See [runtime assets and measurements](ENEMY_STUDIO.md) for rebuilds, timings and limitations. The original course remains separate.
 
 > **Phase 2 implementation** · The demo retains one knight, camera and HUD. Session swaps one room subtree using paired destination names. A versioned local snapshot restores the last font. The original course can still be run directly. See the [playtest guide](PLAYTEST.md) for the current build. The original design notes follow.

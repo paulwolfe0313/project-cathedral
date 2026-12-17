@@ -1,8 +1,9 @@
 -- Construct a NEW editable set from the approved idle. Never called by export.
 local root=assert(app.params.root)
 local path=root.."/tools/aseprite/hero/"
+local arts=app.params.arts=="1"
 local vial=app.params.vial=="1" and dofile(path.."amber.lua")
-local out=assert(app.params.dest)..(vial and "/amber_vial.aseprite" or "/motion_56.aseprite")
+local out=assert(app.params.dest)..(arts and "/blade_forms.aseprite" or vial and "/amber_vial.aseprite" or "/motion_56.aseprite")
 assert(not app.fs.isFile(out),"Refusing to overwrite "..out)
 local D=dofile(path.."pixel.lua")
 local P=dofile(path.."layout.lua")
@@ -367,11 +368,12 @@ app.transaction(function()
   local x,y=P.point(56,10,i)
   blade({hand={x-96,y-48},deg=17,depth=1},4)
  end
- if vial then vial.draw(D,emit) else dofile(path.."poses.lua")(D,emit) end
+ if arts then dofile(path.."forms.lua")(D,emit) elseif vial then vial.draw(D,emit) else dofile(path.."poses.lua")(D,emit) end
  s:deleteTag(s.tags[1])
- if vial then
+ if vial or arts then
   for i=1,6 do s:deleteFrame(1) end
-  tags={{"drink",1,#s.frames}}
+  table.remove(tags,1)
+  for _,row in ipairs(tags) do row[2]=row[2]-6 row[3]=row[3]-6 end
  end
  local loops={idle=true,step=true,walk=true,run=true,ladder=true}
  for _,row in ipairs(tags) do

@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" path="res://scenes/player/knight.tscn" id="2"]
 [ext_resource type="Script" path="res://scripts/player/soldier/motion_actor.gd" id="3"]
 [ext_resource type="Script" path="res://assets/environment/sky.gd" id="4"]
-[ext_resource type="Script" path="res://ui/demo_hud.gd" id="5"]
+[ext_resource type="PackedScene" path="res://ui/vesper.tscn" id="5"]
 
 [node name="Pilgrimage" type="Node2D"]
 script = ExtResource("1")
@@ -22,5 +22,4 @@ position_smoothing_enabled = false
 
 [node name="HUD" type="CanvasLayer" parent="."]
 
-[node name="Display" type="Node2D" parent="HUD"]
-script = ExtResource("5")
+[node name="Display" parent="HUD" instance=ExtResource("5")]

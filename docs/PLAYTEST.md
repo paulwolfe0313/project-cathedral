@@ -1,5 +1,7 @@
 # The Held Sea | Playtest
 
+See [combat, drills, settings and equipment](VESPER.md) and the [local comparison gallery](../reviews/phase_4a/index.html).
+
 Use `-- --trial` for a disposable run. K toggles effects and F7 displays collision and attack guides. Press F or LT once to drink while grounded and injured. The charge is spent 700 ms into the 1.30 s animation. Try [Enemy Studio](ENEMY_STUDIO.md) for single fights or [Character Studio](CHARACTER_STUDIO.md) with `-- --vial` to inspect the flask.
 
 Open the project in Godot 4.8 Stable and press F5. The default [Pilgrimage scene](../scenes/demo/pilgrimage.tscn) opens on the title screen. The [original Nave](../scenes/levels/nave.tscn) and [torch preview](../scenes/tests/torch_preview.tscn) still run separately with F6.
@@ -21,6 +23,7 @@ Open the project in Godot 4.8 Stable and press F5. The default [Pilgrimage scene
 | Heavy strike | Right click or R | RT |
 | Charged heavy | Hold heavy, release or wait for full charge | Hold RT, release or wait for full charge |
 | Air strike, overhead, downward plunge | Attack in air, hold W to aim up or S in air to plunge | Attack in air, hold up or down |
+| Critical or rear attack | Q at the opening | R3 |
 | Drink a flask on the ground | F | LT |
 | Interact | E | Y |
 | Pause or resume | Esc | Menu |
@@ -28,13 +31,19 @@ Open the project in Godot 4.8 Stable and press F5. The default [Pilgrimage scene
 | Character, Rose Window, map | C, T, M | View, then RB to the page |
 | Previous or next journal page | Z or Q, Tab also advances | LB or RB |
 | Navigate menus and nodes | WASD or arrow keys | Left stick or D-pad |
-| Confirm or use item | Enter or E | A or Y |
+| Confirm or inspect | Enter, E or click | A |
+| Change category, sort | F, X | Y, X |
+| Approve an action | Right then Enter, or click Confirm | Right then A |
 | Close menu or cancel | Esc | B or Menu |
-| Pan the Rose | Shift + WASD | Right stick |
-| Zoom out or in | Minus or equals | LT or RT |
+| Pan the Rose or map | Shift + WASD, drag or WASD on the map | Right stick |
+| Center on selection or player | Home | R3 |
+| Toggle one map marker per room | Enter or click Mark crosshair | A |
+| Zoom out or in | F or R, minus or equals, mouse wheel | LT or RT |
 | Refund the Rose at a font | X | X |
 
-The fifth journal page contains a short reference. The menus use directional navigation. An equipped item shows **ON**. Confirm it again to remove it. The settings switches affect the current session.
+The fifth page is a quick reference. Choose an icon to inspect it. Use Equip or Remove to request a change, then confirm. A check mark means equipped. Right click or Esc goes back. Trial settings stay in memory. Normal play persists them between sessions.
+
+Chain L–L–L, L–L–H, L–H, H–L or H–H. H–L needs an early return input. Use sprint plus L or H, a roll into L, or jump into L or H for travel attacks. Walk behind an unaware humanoid, or break its posture with heavy blows. Face the target and use Q or R3 when the critical prompt appears. [Enemy Studio](ENEMY_STUDIO.md) offers drills 1–6.
 
 ## Routes and discoveries
 
@@ -69,19 +78,19 @@ Run these from the project directory in PowerShell. Check the summary and error 
 $godot = "$env:USERPROFILE\Downloads\Godot_v4.8-stable_win64.exe\Godot_v4.8-stable_win64_console.exe"
 & $godot --headless --path . --import
 if ($LASTEXITCODE -ne 0) { throw "Import failed" }
-foreach ($suite in 'integration','torch_art','district','duel','progress','journey','culvert','weir','precision','cadence') {
-    & $godot --headless --path . --fixed-fps 60 --script "res://tests/$suite.gd"
+foreach ($suite in 'integration','torch_art','district','duel','progress','journey','culvert','weir','precision','cadence','hero_studio','motion','watch','amber','commitment','lanes','vesper') {
+    & $godot --headless --path . --fixed-fps 60 --script "res://tests/$suite.gd" -- --trial
     if ($LASTEXITCODE -ne 0) { throw "Failed $suite" }
 }
 foreach ($rate in 30,60,120) {
-    & $godot --headless --path . --fixed-fps $rate --script res://tests/cadence.gd
+    & $godot --headless --path . --fixed-fps $rate --script res://tests/cadence.gd -- --trial
     if ($LASTEXITCODE -ne 0) { throw "Failed at $rate" }
 }
-& $godot --headless --path . --quit-after 190
+& $godot --headless --path . --quit-after 190 -- --trial
 ```
 
-Compare the TRACE values across the three runs. See the [current status](PROJECT_STATUS.md) for results. The local review gallery and logs are under `.godot/demo-review/` and can disappear with the import cache.
+Compare the TRACE values across the three runs. See the [current status](PROJECT_STATUS.md) for results. The gallery is under `reviews/phase_4a/`. Runtime logs are disposable.
 
 ## Limits to test next
 
-The 15–30 minute target, difficulty, individual telegraphs, comfort of the input layout, controller reconnect and pacing need human playtests. Fixed boss stats allow the player to outgrow a fight. The Antler test uses a supplied advanced build. Inventory has three equipment slots, one save slot and no crafting. Water is decorative except for authored routes and attacks. Settings reset on launch. The art is temporary apart from the Aseprite torch. No sound pass, new layered character masters, remapping, multi-slot saving or full production progression is included.
+The 15–30 minute target, difficulty, individual telegraphs, comfort of the input layout, controller reconnect and pacing need human playtests. Fixed boss stats allow the player to outgrow a fight. The Antler test uses a supplied advanced build. Inventory has three equipment slots, one save slot and no crafting. Water is decorative except for authored routes and attacks. Audio covers the title and interface. Dedicated gameplay audio, remapping, multiple slots and physical Xbox testing remain future work.

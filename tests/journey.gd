@@ -127,6 +127,8 @@ func run() -> void:
 	await walk(652)
 	await tap("use")
 	await tap("accept")
+	await tap("move_right")
+	await tap("accept")
 	await tap("cancel")
 	if not report(g.current=="nave" and g.level()==2,"backtrack, rest and spend earnings"):
 		return

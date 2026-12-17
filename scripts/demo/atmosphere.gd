@@ -18,6 +18,7 @@ func _ready() -> void:
 		add_child(plane)
 
 func _process(delta: float) -> void:
+	if room.game.mode not in ["play","dead","travel","victory"]: return
 	clock += delta
 	queue_redraw()
 
@@ -26,9 +27,10 @@ func _draw() -> void:
 	var water: bool = room.id in ["sump","weir"]
 	var fire: bool = room.id in ["kiln","market"]
 	var hue := Color("ff8137") if fire else (Color("58c4cb") if water else Color("869fbb"))
-	var left: int = floori(g.camera.position.x/112)-5
+	var view := Rect2(g.camera.position-get_viewport_rect().size*.5,get_viewport_rect().size)
+	var left: int = floori(view.position.x/112)-1
 	var floor_y: int = room.ground
-	for i in range(left,left+11):
+	for i in range(left,ceili(view.end.x/112)+2):
 		var x := i*112+cos(clock*0.24+i*13)*41
 		glow(Vector2(x,floor_y-30+sin(i+clock*0.45)*25),143,39,Color(hue,0.095))
 		if water:
@@ -45,7 +47,8 @@ func _draw() -> void:
 				glow(Vector2(px,py),5,5,Color(tint,0.36*sin(t*PI)))
 		if room.id=="kiln":
 			glow(Vector2(i*112,floor_y+67),100,102,Color("ff450046"))
-		if room.id=="loft":
+	if room.id=="loft" and view.position.y<202 and view.end.y>114:
+		for i in range(floori((view.position.x-76)/287),ceili((view.end.x+12)/287)):
 			var center := Vector2(i*287+32,158)
 			for ring in [24,32,36]:
 				draw_arc(center,ring,0,TAU,48,Color("735738"),3)

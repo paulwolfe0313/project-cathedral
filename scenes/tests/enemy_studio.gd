@@ -68,6 +68,7 @@ func _clear_arena() -> void:
 
 func select(actor: String) -> void:
 	testing = false
+	drill = -1
 	stage.visible = true
 	id = actor
 	if is_instance_valid(foe): foe.queue_free()
@@ -143,7 +144,44 @@ func encounter(actor: String,room: String,x: int,enemy_x: int) -> void:
 	game.intro = 0
 	game._track(0,true)
 
+const Screen := preload("res://scripts/demo/cover.gd")
+const DRILLS := ["Commitment   /   repeat light attacks","Patience   /   cut, roll, punish","Break   /   heavy then Q or R3","Cover   /   T fires test volley","Flight   /   screen rises after release","Buffer   /   mash one action"]
+var drill := -1
+var shutter
+var screen_raised := false
+
+func practice(which: int) -> void:
+	drill = which
+	safe = false
+	screen_raised = false
+	var actor: String = ["guardian","guardian","halberdier","archer","archer","guardian"][which]
+	var gap: int = [62,62,33,218,218,74][which]
+	encounter(actor,"market",363,363+gap)
+	player.invulnerable = 0
+	if which in [3,4]:
+		shutter = Screen.new()
+		shutter.mount(Vector2(443,game.room.ground+(-39 if which==3 else 44)),Vector2(14,78),"wood")
+		game.room.add_child(shutter)
+		if which==3:
+			var deck := Screen.new()
+			deck.mount(Vector2(362,game.room.ground-82),Vector2(89,7),"metal")
+			game.room.add_child(deck)
+			volley()
+
+func volley() -> void:
+	var mark := Vector2(363,game.room.ground-23)
+	for at in [mark+Vector2(187,0),mark-Vector2(0,206)]:
+		game.fx.arrow(at,mark,18)
+
+func _physics_process(_delta: float) -> void:
+	if testing and drill==4 and is_instance_valid(shutter) and not screen_raised and not game.fx.shots.is_empty():
+		screen_raised = true
+		shutter.position.y = game.room.ground-39
+
 func reset() -> void:
+	if drill>=0:
+		practice(drill)
+		return
 	var room: String = {"pell":"kiln","antler":"weir"}.get(id,"nave")
 	var d: int = {"pell":162,"antler":220,"sister":154,"archer":161,"wraith":119,
 		"hound":81,"halberdier":94,"penitent":101}.get(id,116)
@@ -164,6 +202,12 @@ func _process(dt: float) -> void:
 
 func _input(e: InputEvent) -> void:
 	if not (e is InputEventKey and e.pressed and not e.echo):
+		return
+	if e.keycode>=KEY_1 and e.keycode<=KEY_6:
+		practice(e.keycode-KEY_1)
+		return
+	if testing and e.keycode==KEY_T and drill==3:
+		volley()
 		return
 	match e.keycode:
 		KEY_ESCAPE:
@@ -228,6 +272,9 @@ func _backcloth() -> void:
 
 func _overlay() -> void:
 	if testing:
+		if drill>=0:
+			ui.draw_rect(Rect2(176,8,288,22),PANEL)
+			_label(187,23,"%d  /  %s" % [drill+1,DRILLS[drill]],AMBER)
 		ui.draw_rect(Rect2(75,337,490,21),PANEL)
 		_label(85,351,"P  Return      R  Reset      G  Geometry      V  Effects      I  Invulnerable  %s" % ("ON" if safe else "OFF"),SEA)
 		return
@@ -249,4 +296,4 @@ func _overlay() -> void:
 		ui.draw_rect(Rect2(16+i*w,291,w-2,4),AMBER if m.local==i else (Color("c6523f") if live else Color("3b455b")))
 	_label(16,312,"← →  Enemy       ↑ ↓  Clip       Space  Pause       T  Speed       N / Shift N  Step       F  Face       Z  Zoom")
 	_label(16,331,"G  Geometry       V  Effects       B  Background       C  Wanderer       I  Invulnerable   %s" % ("ON" if safe else "OFF"))
-	_label(16,349,"P   Spar with this enemy          R   Reset          Esc   Exit",AMBER)
+	_label(16,349,"1–6   Combat drills       P   Spar       R   Reset       Esc   Exit",AMBER)

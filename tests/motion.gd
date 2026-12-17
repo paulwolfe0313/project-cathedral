@@ -130,6 +130,7 @@ func actions() -> void:
 	p.rest()
 	await wait_ticks(6)
 	for action in ["cross","return","thrust","heavy","rise"]:
+		while p.recovering>0: await physics_frame
 		if action=="rise":
 			Input.action_press("north")
 		if action=="heavy":
@@ -162,6 +163,7 @@ func actions() -> void:
 		print(action," max horizontal ",horizontal)
 		var full_reach: bool = action=="rise" or is_equal_approx(horizontal,74.0 if action=="heavy" else 60.0)
 		check(valid and full_reach and active and length_max>length_min+6,action+" actor phase, active blade and projected length")
+	while p.recovering>0: await physics_frame
 	p.invulnerable = 0
 	p.stamina = p.max_sp
 	await tap("attack")

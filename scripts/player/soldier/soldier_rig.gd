@@ -10,6 +10,7 @@ static var cache := {}
 var index := 1
 var motion := false
 var vial := false
+var forms := false
 var data: Dictionary
 var texture: Texture2D
 # Per actor only. Cached metadata is never modified, including when two
@@ -23,12 +24,14 @@ func _init(size_index:=1,animated:=false) -> void:
 	motion = animated
 	select(size_index)
 
-func select(size_index: int,drink:=false) -> void:
+func select(size_index: int,drink:=false,extra:=false) -> void:
 	vial = drink
+	forms = extra
 	index = size_index
 	var stem := MOTION if motion and index==1 else PATH % HEIGHTS[index]
 	if vial:
 		stem = "res://assets/characters/soldier/amber_vial"
+	if extra: stem = "res://assets/characters/soldier/blade_forms"
 	if not cache.has(stem):
 		var document = JSON.parse_string(FileAccess.get_file_as_string(stem+"_rig.json"))
 		assert(document and document.version==1 and int(document.size)==HEIGHTS[index])
@@ -81,7 +84,7 @@ func regions(frame: int) -> Array[Rect2]:
 	var crown := head.y-roundf(3.5*scale)
 	var chest_width := roundf(7*scale)
 	var mid := hips.y+4
-	if motion and index==1 and frame>=6:
+	if motion and index==1 and (forms or vial or frame>=6):
 		var sternum := joint(frame,"sternum")
 		return [Rect2(head-Vector2(3,4),Vector2(7,8)),
 			Rect2(neck,sternum-neck).abs().expand(hips).grow(5),
