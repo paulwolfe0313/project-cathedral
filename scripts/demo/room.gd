@@ -1,0 +1,113 @@
+extends "res://assets/environment/masonry.gd"
+
+const District = preload("res://scripts/demo/district.gd")
+const Sconce := preload("res://scenes/demo/wall_torch.tscn")
+const Ornament := preload("ornament.gd")
+const Air := preload("atmosphere.gd")
+var props := preload("interactions.gd").new()
+var game
+var drained := false
+var id: String
+var spec: Dictionary
+var dim: Vector2
+var ground: int
+var ladders: Array
+var marks: Dictionary
+var pits: Array[Rect2] = []
+
+func build(session, key: String) -> void:
+	game = session
+	id = key
+	spec = District.ROOMS[id]
+	dim = spec.size
+	ground = int(dim.y)-80
+	marks = spec.marks
+	ladders = spec.ladders
+	var backdrop := Ornament.new()
+	backdrop.z_index = -4
+	add_child(backdrop)
+	add_child(props)
+	var air := Air.new()
+	air.z_index = 2
+	add_child(air)
+	for x in range(50,int(dim.x),BAY):
+		_mount(x,ground-91)
+		if ground>590:
+			_mount(x,ground-396)
+	var start := 0
+	for gap in spec.gaps:
+		_stone(Rect2(start,ground,gap[0]-start,118))
+		pits.append(Rect2(gap[0],ground+45,gap[1],90))
+		start = gap[0]+gap[1]
+	_stone(Rect2(start,ground,dim.x-start,118))
+	for ledge in spec.ledges:
+		_stone(Rect2(ledge[0],ledge[1],ledge[2],12))
+	_solid(Rect2(-20,-150,45,dim.y+320),false)
+	_solid(Rect2(dim.x-25,-150,45,dim.y+320),false)
+
+func _mount(x: int,y: int) -> void:
+	var light := Sconce.instantiate()
+	light.position = Vector2(x,y)
+	add_child(light)
+
+func _stone(r: Rect2) -> void:
+	stones.append(r)
+	_solid(r,r.size.y<50)
+
+func _solid(r: Rect2, platform: bool) -> void:
+	var body := StaticBody2D.new()
+	body.collision_layer = 4 if platform else 1
+	var shape := RectangleShape2D.new()
+	shape.size = r.size
+	var collision := CollisionShape2D.new()
+	collision.shape = shape
+	collision.one_way_collision = platform
+	body.position = r.get_center()
+	body.add_child(collision)
+	add_child(body)
+
+func near(p: Vector2) -> String:
+	var best := 43.0
+	var result := ""
+	for key in marks:
+		if game.flags.has("loot."+key):
+			continue
+		var distance := p.distance_to(marks[key])
+		if distance < best:
+			best = distance
+			result = key
+	return result
+
+func _draw() -> void:
+	rng.seed = hash(id)
+	box(0,-200,dim.x,dim.y+400,Color(Color(spec.tint).darkened(0.8),0.21))
+	for x in range(50-BAY,int(dim.x)+BAY,BAY):
+		draw_set_transform(Vector2(0,ground-286))
+		_arch(x)
+		_pillar(x)
+		_banner(x+47,31)
+		_chain(x+65,x+270,-15,62)
+		if ground>590:
+			draw_set_transform(Vector2(0,ground-587))
+			_arch(x)
+			_pillar(x)
+			_chain(x+20,x+390,19,73)
+			_banner(x+51,77)
+			_banner(x+367,46)
+			for i in range(x+100,x+355,91):
+				poly([i-33,226,i-33,114,i,63,i+33,114,i+33,226],INK)
+				poly([i-28,223,i-28,114,i,75,i+28,114,i+28,223],Color("234359"))
+				for j in 5:
+					diamond(i,118+j*21,14,10,Color("41808a") if j%2 else RIM)
+				box(i,88,2,135,INK)
+	draw_set_transform(Vector2.ZERO)
+	for stone in stones:
+		_platform(stone)
+	for ladder in ladders:
+		var x: int = ladder[0]
+		for y in range(ladder[1],ladder[2],10):
+			box(x-10,y,21,4,INK)
+			box(x-10,y,20,2,BRASS)
+		for dx in [-11,9]:
+			box(x+dx,ladder[1]-8,4,ladder[2]-ladder[1]+8,INK)
+			box(x+dx+1,ladder[1]-8,2,ladder[2]-ladder[1]+8,PALE)

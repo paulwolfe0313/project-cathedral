@@ -1,0 +1,85 @@
+# The Held Sea | Phase 2 playtest
+
+Open the project in Godot 4.8 Stable and press F5. The default [Pilgrimage scene](../scenes/demo/pilgrimage.tscn) opens on the title screen. The [original Nave](../scenes/levels/nave.tscn) and [torch preview](../scenes/tests/torch_preview.tscn) still run separately with F6.
+
+**For a first run**, choose New Game, go west and find the Foundry Key. Walk up to an arch, object or font and press the interaction button. Opening a lock and going through it take separate presses. Escape pauses. Quit is on the title screen.
+
+## Controls
+
+| Action | Keyboard and mouse | Xbox |
+|---|---|---|
+| Run left or right | A / D | Left stick or D-pad |
+| Walk | Hold Alt while moving | Hold left stick click or tilt the stick slightly |
+| Sprint | Hold Shift | Hold LB |
+| Climb or aim up and down | W / S | Left stick or D-pad up and down |
+| Jump, release early for a shorter jump | Space | A |
+| Drop from a thin platform or ladder | S + Space | Down + A |
+| Ground roll | Ctrl | B |
+| Light chain | Left click up to three times | X or RB up to three times |
+| Heavy strike | Right click or R | RT |
+| Charged heavy | Hold heavy, release or wait for full charge | Hold RT, release or wait for full charge |
+| Air strike, overhead, downward plunge | Attack in air, hold W to aim up or S in air to plunge | Attack in air, hold up or down |
+| Drink a flask on the ground | F | LT |
+| Interact | E | Y |
+| Pause or resume | Esc | Menu |
+| Inventory | I or Tab | View |
+| Character, Rose Window, map | C, T, M | View, then RB to the page |
+| Previous or next journal page | Z or Q, Tab also advances | LB or RB |
+| Navigate menus and nodes | WASD or arrow keys | Left stick or D-pad |
+| Confirm or use item | Enter or E | A or Y |
+| Close menu or cancel | Esc | B or Menu |
+| Pan the Rose | Shift + WASD | Right stick |
+| Zoom out or in | Minus or equals | LT or RT |
+| Refund the Rose at a font | X | X |
+
+The fifth journal page contains a short reference. The menus use directional navigation. An equipped item shows **ON**. Confirm it again to remove it. The settings switches affect the current session.
+
+## Routes and discoveries
+
+| Area | Access | What to look for |
+|---|---|---|
+| Hollow Nave | Start at the golden font | The west door leads to the market. A ladder to the left leads up. The first ground-level doorway right of the font goes down. The locked gate is at the far east end. |
+| Wax Market | West from the Nave | Cross the pit and climb the far western ladder. Open the chest beside the upper exit for the Foundry Key. Check the torn cloth at the far west floor for mail and the eastern upper stall for a knife. |
+| Rope Loft | Left ladder in the Nave, then the upper arch | Jump onto the low scaffold and climb the central ladder. The high eastern platforms hide the Knot of Breath. LOW tide opens the link between Market and Loft. |
+| Saintless Cell | Jump left across the upper Loft ledges | Strike the cracked plaster at the far upper left, then interact. Look above the guardian for the Surveyor's Lens and Brightwater. |
+| Sump Stairs | Lower doorway east of the first font | Descend the ladders. At HIGH tide take the right path across the gap for a keyless court route. The west platforms have the Sluice Greatsword. Sunwax sits above the east path. |
+| Countercourt | Nave east gate with the key, or Sump east arch at HIGH tide | Climb for the Court Harness. Release the brake at the central lift and interact again to ride. Rest near the far right before Pell. |
+| Kiln Chapel | Far right of Countercourt | Leap the low shears, roll past taller blows and leave the marked ground. Slash exposed wicks in phase two. Pell drops Wick Shears. Continue exploring after victory. |
+| Mirror Weir | West of Sump Stairs | Approach from the safe right slab. The Antler Below is optional. Backtrack through the right doorway at any time. Leave the first ripple, watch the reflected strike and time the charge. Cut the hanging brass pin and lure a charge across the dry pier. Victory awards Mirror Tine. |
+
+Bells in the Nave, Market, Loft, Sump and court change a shared tide. HIGH is the starting state. The map shows visited rooms, short links to unexplored exits and blocked routes in red. The broken wall remains hidden on the map until opened.
+
+## Progress and saving
+
+- Resting at either font heals, refills three flasks, binds the respawn point, resets ordinary enemies and opens Character. Death restores you at the bound font with your collected brass.
+- The first level costs 45 brass. Each next level costs 20 more. Choose Vitality for health, Endurance for stamina and recovery, Strength for damage, Dexterity for attack speed, Intelligence for heavy force or Conviction for stronger flasks.
+- Each level adds one Rose point. Binding the second font adds one once. Illuminate adjacent panes, link the branches through bridge nodes and choose at most one two-point pinnacle. Tab to the Rose directly from the font to refund all panes.
+- The single versioned slot lives in `user://cathedral_pilgrimage_v1.json`. It has a `.bak` fallback. Godot's Project menu opens the user data folder. The demo saves after resting, travel, durable interactions, equipment or build changes, boss victories and returning to title. Continue restores a rested character at the bound font. An ordinary kill alone does not force a disk write.
+- New Game asks before replacing a recognized save. A newer file version blocks writes. A red save warning means current progress may exist only in memory.
+
+## Implementation and verification
+
+[Session](../scripts/demo/session.gd) holds the player, camera, HUD, progression and travel. [District](../scripts/demo/district.gd) pairs stable room names and return anchors. [Room](../scripts/demo/room.gd) instantiates a single local collision set and cached masonry. [Encounters](../scripts/demo/encounters.gd) assigns stable enemy IDs and patrols. [Arsenal](../scripts/demo/arsenal.gd) defines the equipment, attribute effects and node graph. [Chronicle](../scripts/demo/chronicle.gd) writes and validates the save. The [keeper](../scripts/player/keeper.gd) extends the prototype controller. The original knight renderer has a small overridable weapon method.
+
+Run these from the project directory in PowerShell. Check the summary and error output of every command. The tests use simulated events. The two continuous journeys start with empty state and never reposition the hero. The smaller fixtures also use explicit placements and authored builds. Only the persistence suite writes a test slot, in its own new directory.
+
+```powershell
+$godot = "$env:USERPROFILE\Downloads\Godot_v4.8-stable_win64.exe\Godot_v4.8-stable_win64_console.exe"
+& $godot --headless --path . --import
+if ($LASTEXITCODE -ne 0) { throw "Import failed" }
+foreach ($suite in 'integration','torch_art','district','duel','progress','journey','culvert','weir','precision','cadence') {
+    & $godot --headless --path . --fixed-fps 60 --script "res://tests/$suite.gd"
+    if ($LASTEXITCODE -ne 0) { throw "Failed $suite" }
+}
+foreach ($rate in 30,60,120) {
+    & $godot --headless --path . --fixed-fps $rate --script res://tests/cadence.gd
+    if ($LASTEXITCODE -ne 0) { throw "Failed at $rate" }
+}
+& $godot --headless --path . --quit-after 190
+```
+
+Compare the TRACE values across the three runs. See the [current status](PROJECT_STATUS.md) for results. The local review gallery and logs are under `.godot/demo-review/` and can disappear with the import cache.
+
+## Limits to test next
+
+The 15–30 minute target, difficulty, individual telegraphs, comfort of the input layout, controller reconnect and pacing need human playtests. Fixed boss stats allow the player to outgrow a fight. The Antler test uses a supplied advanced build. Inventory has three equipment slots, one save slot and no crafting. Water is decorative except for authored routes and attacks. Settings reset on launch. The art is temporary apart from the Aseprite torch. No sound pass, new layered character masters, remapping, multi-slot saving or full production progression is included.

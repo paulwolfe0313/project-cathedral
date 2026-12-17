@@ -37,7 +37,8 @@ func _place(at: Vector2) -> void:
 	await _frames(5)
 
 func _run() -> void:
-	var path: String = ProjectSettings.get_setting("application/run/main_scene")
+	# Pin the original course so the demo can have a different startup scene.
+	var path: String = "res://scenes/levels/nave.tscn"
 	if change_scene_to_file(path) != OK:
 		quit(1)
 		return

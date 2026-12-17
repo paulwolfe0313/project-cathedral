@@ -1,0 +1,105 @@
+# Project Cathedral | Repository status
+
+## Phase 2 · Live development record
+
+Owner authorized a separate eight-room demo and a startup switch after validation. The sections below this record describe the original prototype. Before edits, both existing suites ran under Godot 4.8 with 32 gameplay and 20 torch checks passing. The original Nave, untracked art pipeline and documentation remain reference material. Controller tests are simulated.
+
+**Exploration checkpoint.** The demo fixture passed 21 district checks covering movement, eight-room routing, drop-through, key, tides, lift, seal, pit and repeated transfers. The fixture uses named anchor placement for some transitions. The startup scene is still the reference Nave at this stage.
+
+**Combat checkpoint.** All 17 duel checks passed after adding roll timing to the test fighter and tuning Pell's fixed early-game stats. Coverage includes three enemy types, both heavy inputs, light chain, aerial hit, roll, flask, damage, phase change and a simulated-input victory. This does not measure human difficulty.
+
+**Progression checkpoint.** All 29 progression checks passed. Simulated A, B, RB and View inputs exercise menu boundaries. A unique disposable directory under user data covered repeated checkpoint saves, loading into a fresh scene, backup recovery and refusal to overwrite a newer format. No personal slot was used.
+
+**Expanded demo checkpoint.** The optional encounter passed 11 checks. The 19-step journey cleared the Loft, hidden entrance, Market, gate, court font and Pell exclusively through player actions from the title. Another 19 checks covered precise jumps, bindings, directional cuts, navigation of all 15 nodes and nearest-filtered gameplay torches. GL Compatibility viewport captures showed both victories and all rooms. The validated demo can now become the default. The original gameplay suite will target its reference scene explicitly.
+
+## Playable build · 17 December 2026
+
+[The Held Sea](../scenes/demo/pilgrimage.tscn) now starts by default. See [controls, routes, saves and retest steps](PLAYTEST.md). Press Enter or Xbox A to start. The reference [Nave](../scenes/levels/nave.tscn) and [torch inspection](../scenes/tests/torch_preview.tscn) remain separate. No change to GL Compatibility. No Git staging, commits or installs.
+
+**Final validation** · Godot 4.8.stable.official.6b1d9928d on Windows, Intel OpenGL Compatibility. Resource import and the 190-frame headless default startup completed without reported errors. The ten suites below returned **183 passed, 0 failed** at fixed 60 fps.
+
+| Suite | Passed | Scope |
+|---|---:|---|
+| [integration](../tests/integration.gd) | 32 | Existing prototype assertions now load the original course explicitly |
+| [torch_art](../tests/torch_art.gd) | 20 | Existing Aseprite export and Godot resource checks |
+| [district](../tests/district.gd) | 22 | Movement, doors, concealed loot, tide links, lift, pit, respawn and room cycling |
+| [duel](../tests/duel.gd) | 17 | Enemy behaviors, attacks, stagger opportunities, evasion, healing and Pell |
+| [progress](../tests/progress.gd) | 30 | UI, six attributes, gear, skills, refunds, version checks, backup and fresh-session boss persistence |
+| [journey](../tests/journey.gd) | 19 | Continuous input-only run from the title through the secret, Market key, level-up, court and Pell victory |
+| [culvert](../tests/culvert.gd) | 8 | Continuous keyless Sump route, brake release and return lift at level one |
+| [weir](../tests/weir.gd) | 11 | Retreat, eruption, pier, fixed stats, upgraded test build, optional victory and reward |
+| [precision](../tests/precision.gd) | 19 | Binding inspection, coyote and buffer, directional attacks, all 15 nodes reachable, pan, zoom and native torches |
+| [cadence](../tests/cadence.gd) | 5 | Sprint cap, landing, reversal, roll, slash, exhaustion and recovery |
+
+Separate cadence checks at fixed 30, 60 and 120 render rates returned matching hashes over 170 samples of position, stamina and swing time with 60 Hz physics. Two additional checks observed the drawn victory screens in real GL runs with simulated controls. The [test harness](../tests/demo_harness.gd) disables normal saves. Persistence testing used a fresh disposable directory. The 33 local PNGs and gallery under `.godot/demo-review/` include staged room and UI views. The Aseprite source and export hashes were unchanged. The earlier Lua and export workflow was not rerun.
+
+**Performance sample** · A short local uncapped Nave sample measured 13.12 ms median, 14.23 ms p95 over 80 warm frames, with one active room and a reported 93.5 MiB peak of Godot static memory. First rendered room changes measured about 48–122 ms to frame submission. Separate prop redraws took about 13–20 ms including the frame. A short fade covers the change. These samples do not measure end-to-end display latency or other machines.
+
+**Next work** · Human keyboard and physical Xbox trials including reconnect, first-run time and boss balance. The 15–30 minute estimate remains unverified. Profile first draws before adding areas. Continue with the M07 layered knight and one material sample, including animation contact tests and audio cues. The current demo uses procedural stand-ins, a simplified Antler second phase, a single versioned slot, session-only settings and no audio pass. Formal milestone sign-off is still open.
+
+## Earlier baseline · retained for reference
+
+The following historical notes predate the playable build. Their startup paths, authorization, test and roadmap statements describe the earlier snapshot.
+
+**Snapshot of 17 December 2026** · Design and architecture phase. No feature implementation authorized in this phase.
+
+Start here before planning a change. The [design document](GAME_DESIGN_DOCUMENT.md) describes the intended game. This page describes the working directory at inspection time. Recheck it after checkout, especially if the torch files are absent.
+
+## How to read the evidence
+
+| Label | What it means |
+|---|---|
+| Verified in files | Configuration, source or data inspected locally. This alone says nothing about current runtime behavior. |
+| Previously reported | A previous session or retained output records the result. No new run in this documentation phase. |
+| Approved direction | A creative or technical requirement from the owner. |
+| Proposal | A concrete option for discussion, including numbers, names and interfaces. |
+| Future goal | An intended capability outside the current build. |
+| Owner decision | A choice still open. See the [decision register](GAME_DESIGN_DOCUMENT.md#owner-decisions). |
+
+## Baseline and preservation
+
+- Repository root `C:\GameDev\project-cathedral`. Local `main` tracks `origin/main`. HEAD `97424d6` describes the v0.1.0 playable prototype. No tracked or staged changes showed at inspection. No fetch or comparison with the live server was performed.
+- The working tree also contained **19 untracked torch files**, including the editable master, export tooling, generated assets, preview and test with their sidecars. A checkout of this commit alone cannot reproduce the torch workflow. Keep these files intact. Review them together when the owner requests version control work.
+- There was no existing root agent guide or `docs/` tree. This documentation pass adds the guide and eleven Markdown references. No scenes, gameplay scripts, assets, tests, engine settings or Git settings are part of the change.
+
+## Verified in files
+
+| Area | Present | Boundary |
+|---|---|---|
+| Project | [project.godot](../project.godot) names `ProjectCathedral`, targets 4.8, sets `gl_compatibility` for desktop and mobile, nearest canvas filtering and transform snapping. Viewport 640 × 360, window override 1280 × 720, viewport stretch with expand. | The Windows rendering device setting does not change the selected rendering method. No autoload list. |
+| Entry | [nave.tscn](../scenes/levels/nave.tscn) starts the game. [nave.gd](../scripts/nave.gd) builds three floor spans, eleven elevated platforms, side blockers, two pits, five hostile wards and two shrines. | One horizontal test course with raised paths. No room transfers, map, doors, inventory or save file. |
+| Player | [knight.tscn](../scenes/player/knight.tscn) uses CharacterBody2D, an 18 × 38 box, foot origin and separate Art child. [Controller](../scripts/player/knight.gd) includes acceleration, jump buffering, coyote time, sprint, roll, swing, hurt, depletion, regeneration and respawn. | One swing, also usable airborne. No directional combo, blocking, distinct plunge, gear stats, spells or level system. |
+| Encounters | [ward.gd](../scripts/ward.gd) draws both ward and shrine. A hostile ward takes two sword hits. It charges within 74 px and checks a 58 px range after 0.89 s. A hit costs the knight 25 HP. | No locomotion, general AI, boss phases or room reset model. Destroyed wards free themselves. Respawning the knight does not recreate them. |
+| Recovery | Crossing y > 400 or receiving `died` calls the same respawn routine. The middle shrine heals and changes the in-memory return position. The last only heals. | No currency loss, persistent checkpoint, travel network or automatic saving. |
+| Art and HUD | [Knight drawing](../assets/sprites/knight_art.gd), [sky](../assets/environment/sky.gd), [masonry](../assets/environment/masonry.gd), [fire](../assets/environment/fire.gd) and [vitals](../ui/vitals.gd) use GDScript drawing. The camera follows x and adjusts for higher landings. | The Nave still draws its own fire. The Aseprite torch is a separate example. |
+| Torch pipeline | [Source](../art_source/environment/props/gothic_torch.aseprite), [Lua generator](../tools/aseprite/create_gothic_torch.lua), [PowerShell export](../tools/export_art.ps1) and [Godot builder](../tools/godot/build_sprite_frames.gd) are present locally. [JSON](../assets/environment/props/gothic_torch.json) and [SpriteFrames](../assets/environment/props/gothic_torch_frames.tres) describe eight 32 × 48 cells at 100 ms, tag `burn`. | Export is manually invoked. It needs a saved source, tags and untrimmed, unrotated frames. |
+| Preview | [torch_preview.tscn](../scenes/tests/torch_preview.tscn) references the generated resource at 1× and 4×. L switches illumination, Space pauses, arrows step, Esc exits. | An inspection scene with its own input, lighting and wall. It does not replace the startup scene. |
+
+### Current gameplay bindings
+
+| Action | Keyboard or mouse | Xbox mapping in settings |
+|---|---|---|
+| Move | A / D | Left stick horizontal or D-pad left / right |
+| Jump | Space | A |
+| Sprint | Shift | LB or right trigger |
+| Roll | Ctrl | B |
+| Sword | Left mouse | X or RB |
+| Quit | Esc | Menu |
+
+Menu currently quits immediately. Revisit that binding before adding menus and saves. Physical controller behavior, simultaneous input, remapping and accessibility support remain to be exercised on hardware.
+
+## Previously reported validation
+
+| Evidence | Historical result | Coverage limit |
+|---|---|---|
+| [Gameplay suite](../tests/integration.gd) and local `.godot/torch-review/integration.log` | 32 checks, 0 failed | Fixed-frame synthetic input, actions, damage, two jumps across gaps, checkpoints, camera and boundaries. Several cases reposition the player directly. |
+| [Torch suite](../tests/torch_art.gd) and local `.godot/torch-review/torch_art.log` | 20 checks, 0 failed | PNG, JSON, atlas, timing, synchronization and controls. Does not itself open the source in Aseprite or rerun export. |
+| Prior editor and CLI work | Godot 4.8 stable, Aseprite 1.3.18.7 x64, 56 cels, seven layers, repeated identical export and visible preview reported. Retained local render log identifies Intel OpenGL Compatibility. | Ignored logs are machine-local. No claim that windows are still open, binaries are on PATH or another machine is ready. |
+
+The checks above were **not rerun here**. Use the [future validation procedure](TECHNICAL_ARCHITECTURE.md#validation-procedure) for implementation work. Capture the revision, untracked dependencies, hardware, test totals and failures on each run.
+
+## Direction and next action
+
+The owner approved an original four-direction dark fantasy action RPG, deliberate combat, extensive builds, editable pixel art and preservation of the prototype. The named setting, region graph, bosses, balancing, technical contracts and release scope are proposals. Nothing in the [roadmap](DEVELOPMENT_ROADMAP.md) beyond the repository baseline is evidence of completion.
+
+**Next, after approval** — establish a repeatable movement and input baseline in isolation. Keep the current Nave and torch tests as controls. Confirm controller ergonomics and vertical movement expectations before committing to room dimensions.

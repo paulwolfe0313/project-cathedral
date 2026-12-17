@@ -1,0 +1,75 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environment/props/gothic_torch.png" id="1_2g8tl"]
+
+[sub_resource type="AtlasTexture" id="Frame_000"]
+atlas = ExtResource("1_2g8tl")
+region = Rect2(0, 0, 32, 48)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Frame_001"]
+atlas = ExtResource("1_2g8tl")
+region = Rect2(32, 0, 32, 48)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Frame_002"]
+atlas = ExtResource("1_2g8tl")
+region = Rect2(64, 0, 32, 48)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Frame_003"]
+atlas = ExtResource("1_2g8tl")
+region = Rect2(96, 0, 32, 48)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Frame_004"]
+atlas = ExtResource("1_2g8tl")
+region = Rect2(128, 0, 32, 48)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Frame_005"]
+atlas = ExtResource("1_2g8tl")
+region = Rect2(160, 0, 32, 48)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Frame_006"]
+atlas = ExtResource("1_2g8tl")
+region = Rect2(192, 0, 32, 48)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Frame_007"]
+atlas = ExtResource("1_2g8tl")
+region = Rect2(224, 0, 32, 48)
+filter_clip = true
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Frame_000")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_001")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_002")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_003")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_004")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_005")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_006")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_007")
+}],
+"loop": 1,
+"name": &"burn",
+"speed": 10.0
+}]

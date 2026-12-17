@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/demo/wall_torch.gd" id="1"]
+[ext_resource type="SpriteFrames" path="res://assets/environment/props/gothic_torch_frames.tres" id="2"]
+
+[node name="WallTorch" type="Node2D"]
+z_index = 1
+script = ExtResource("1")
+
+[node name="Burn" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+sprite_frames = ExtResource("2")
+animation = &"burn"
+autoplay = "burn"
+
+[node name="Firelight" type="PointLight2D" parent="."]
+position = Vector2(0, -9)
+color = Color(1, 0.45, 0.15, 1)
+energy = 0.85
+texture_scale = 0.98

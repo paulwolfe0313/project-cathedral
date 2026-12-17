@@ -84,6 +84,9 @@ func _draw() -> void:
 	box(-11,-2,10,1,GOLD)
 	box(-9,0,5,5,STEEL)
 	box(-9,1,5,1,LIGHT)
+	_weapon(speed,bob,roll,air)
+
+func _weapon(speed: float,bob: float,roll: float,air: bool) -> void:
 	# The hand leads the blade through a short arc.
 	var swing: float = knight.swinging / knight.SWING_TIME
 	var angle := 0.48 - speed * 0.38
