@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/tests/character_studio.gd" id="1"]
+[ext_resource type="Script" path="res://scenes/tests/studio_ui.gd" id="2"]
+
+[node name="CharacterStudio" type="Node"]
+script = ExtResource("1")
+
+[node name="Study" type="CanvasLayer" parent="."]
+layer = 30
+
+[node name="Backdrop" type="Node2D" parent="Study"]
+script = ExtResource("2")
+
+[node name="Stage" type="Node2D" parent="Study"]
+
+[node name="Panel" type="Node2D" parent="Study"]
+texture_filter = 1
+script = ExtResource("2")

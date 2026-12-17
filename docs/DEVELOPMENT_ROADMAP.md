@@ -1,5 +1,7 @@
 # Development roadmap | Earn the next expansion
 
+> **Phase 3A review gate** · The [standing pose and equipment study](CHARACTER_STUDIO.md) covers part of M07. The current scope ends before live integration, movement art or production animation. Artist and scale approval remains pending.
+
 > **Phase 2 implementation** · The playable demo exercises M02 through M06 and selected later features. The scope includes two continuous automated routes. Physical controller checks, human difficulty tuning and production art gates remain open. See the [playtest guide](PLAYTEST.md) for the current build. The original design notes follow.
 
 **Planning proposal.** The owner requested an early playable vertical slice before wider production. The current build is the [prototype and standalone art workflow](PROJECT_STATUS.md). These milestones describe future work and acceptance tests. The documentation package is the only deliverable of this phase. No engineering milestone is marked complete.

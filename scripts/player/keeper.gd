@@ -50,6 +50,22 @@ func swing_angle() -> float:
 func hurtbox() -> Rect2:
 	return Rect2(position-Vector2(9,38),Vector2(18,38))
 
+# Geometry hooks keep the demo's original single-rectangle behavior.
+func receives(zone: Rect2) -> bool:
+	return hurtbox().intersects(zone)
+
+func struck_by_bolt(point: Vector2) -> bool:
+	return hurtbox().grow(3).has_point(point)
+
+func blade_touches(target: Rect2,bounds: Rect2) -> bool:
+	return bounds.intersects(target)
+
+func active_contact() -> bool:
+	if swing_time<=0:
+		return false
+	var progress := 1.0-swing_time/swing_total
+	return progress>=0.30 and progress<=0.63
+
 func hit(amount: int, direction: int) -> void:
 	if invulnerable > 0 or not game.playing():
 		return
@@ -109,13 +125,12 @@ func _attack_step(delta: float) -> void:
 		return
 	swing_time = maxf(0,swing_time-delta)
 	swinging = SWING_TIME*swing_time/swing_total
-	var progress := 1.0-swing_time/swing_total
-	if progress<0.30 or progress>0.63:
+	if not active_contact():
 		return
 	game.break_seal()
 	var area := blade()
 	for foe in game.foes:
-		if foe.hp<=0 or struck.has(foe) or not area.intersects(foe.hurtbox()):
+		if foe.hp<=0 or struck.has(foe) or not blade_touches(foe.hurtbox(),area):
 			continue
 		struck[foe] = true
 		foe.receive(swing_damage,stagger_power*(2.8 if heavy else (1.7 if combo==3 else 1.0)))

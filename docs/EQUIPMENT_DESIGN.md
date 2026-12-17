@@ -1,5 +1,7 @@
 # Equipment and inventory | Discoveries that change a route
 
+> **Phase 3A study** · [Character Studio](CHARACTER_STUDIO.md) tests ten independent slots, whole-component coverage and two rings plus an amulet. This isolated inventory has no live save mapping.
+
 > **Phase 2 implementation** · The playable inventory has a weapon slot, armor slot, relic slot, key and two consumables. Drops equip directly. Crafting and upgrade tiers remain proposals. See the [playtest guide](PLAYTEST.md) for the current build. The original design notes follow.
 
 **Proposal** · The existing sword is drawn and resolved by the knight scripts. It is not an inventory item. Introduce a small number of mechanically distinct items before expanding the catalogue.

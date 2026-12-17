@@ -1,5 +1,7 @@
 # Technical architecture | From one course to connected rooms
 
+> **Phase 3A study** · [Character Studio](CHARACTER_STUDIO.md) adds a modular atlas renderer and a disposable character with pose-based damage and blade checks. The original controller retains its existing contact behavior through overridable methods.
+
 > **Phase 2 implementation** · The demo retains one knight, camera and HUD. Session swaps one room subtree using paired destination names. A versioned local snapshot restores the last font. The original course can still be run directly. See the [playtest guide](PLAYTEST.md) for the current build. The original design notes follow.
 
 **Assessment and proposal** · The audit describes local files at the [status snapshot](PROJECT_STATUS.md). Everything after the audit is a future design unless identified as an existing command. No new classes, resources, autoloads, save files or room scenes have been implemented for this plan.

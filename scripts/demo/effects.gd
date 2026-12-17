@@ -49,7 +49,7 @@ func _physics_process(dt: float) -> void:
 			numbers.erase(n)
 	for a in shots.duplicate():
 		a[0] += a[1]*dt
-		if game.hero.hurtbox().grow(3).has_point(a[0]):
+		if game.hero.struck_by_bolt(a[0]):
 			game.hero.hit(a[2],int(signf(a[1].x)))
 			shots.erase(a)
 		elif not Rect2(Vector2.ZERO,game.room.dim).has_point(a[0]) or a[0].y>game.room.ground:
@@ -60,7 +60,7 @@ func _physics_process(dt: float) -> void:
 			continue
 		t.life -= dt
 		var height := 19 if t.kind!="eruption" else 94
-		if Rect2(t.x-24,game.room.ground-height,48,height+1).intersects(game.hero.hurtbox()):
+		if game.hero.receives(Rect2(t.x-24,game.room.ground-height,48,height+1)):
 			game.hero.hit(t.damage,1 if game.hero.position.x>=t.x else -1)
 		if t.life<=0:
 			traps.erase(t)

@@ -1,0 +1,40 @@
+# Re-export edits only. Creation and gameplay integration are intentionally separate.
+[CmdletBinding()]
+param(
+    [string]$Aseprite = 'C:\Program Files\Aseprite\Aseprite.exe',
+    [string]$Godot = "$env:USERPROFILE\Downloads\Godot_v4.8-stable_win64.exe\Godot_v4.8-stable_win64_console.exe",
+    [switch]$ExportOnly
+)
+$ErrorActionPreference = 'Stop'
+$root = Split-Path -Parent $PSScriptRoot
+$parts = Join-Path $PSScriptRoot 'aseprite\hero\pack_soldier.lua'
+$stage = Join-Path $root ('.godot\hero-export-' + [guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Path $stage | Out-Null
+foreach ($size in 48,56,64) {
+    $asset = "characters/soldier/wanderer_$size"
+    $source = Join-Path $root "art_source/$asset.aseprite"
+    $hash = (Get-FileHash -LiteralPath $source).Hash
+    & $Aseprite -b --script-param "source=$source" --script-param "root=$root" --script-param "size=$size" --script-param "dest=$stage" --script $parts | Out-Host
+    if ($LASTEXITCODE -ne 0) { throw "Layer export failed for $source" }
+    $name = "wanderer_$size"
+    $rig = Get-Content -LiteralPath "$stage\${name}_rig.json" -Raw -Encoding UTF8 | ConvertFrom-Json
+    if ($rig.size -ne $size -or $rig.frames.Count -lt 1 -or $rig.version -ne 1) { throw "Invalid rig for $size" }
+    & "$PSScriptRoot\export_art.ps1" -Aseprite $Aseprite -Asset $asset -Columns 6 -ExportOnly
+    $sheet = Get-Content -LiteralPath "$root\assets\$asset.json" -Raw -Encoding UTF8 | ConvertFrom-Json
+    if ($sheet.frames.Count -ne $rig.frames.Count) { throw "Frame mismatch for $size" }
+    foreach ($suffix in '_rig.json','_parts.png','_vigil.png','_warden.png') {
+        $path = Join-Path $stage "$name$suffix"
+        $out = Join-Path $root "assets/$asset$suffix"
+        if (!(Test-Path -LiteralPath $out) -or (Get-FileHash -LiteralPath $out).Hash -ne (Get-FileHash -LiteralPath $path).Hash) {
+            Copy-Item -LiteralPath $path -Destination $out -Force
+        }
+        Remove-Item -LiteralPath $path
+    }
+    if ((Get-FileHash -LiteralPath $source).Hash -ne $hash) { throw 'Master changed during export' }
+}
+[System.IO.Directory]::Delete($stage)
+if (!$ExportOnly) {
+    $log = Join-Path $root '.godot\hero-import.log'
+    & $Godot --headless --path $root --log-file $log --import | Out-Host
+    if ($LASTEXITCODE -ne 0 -or (Select-String -LiteralPath $log -Pattern 'ERROR:' -Quiet)) { throw "Godot import failed. Check $log" }
+}

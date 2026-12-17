@@ -173,7 +173,7 @@ func _act(delta: float) -> void:
 					caught = true
 					step = 0
 					timer = 0
-			if not caught and not landed and game.hero.hurtbox().intersects(hit_zone()):
+			if not caught and not landed and game.hero.receives(hit_zone()):
 				game.hero.hit(base[4]+(3 if phase==2 else 0),face)
 				landed = true
 		if timer<=0:

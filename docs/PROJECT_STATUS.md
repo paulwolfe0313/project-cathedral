@@ -1,5 +1,18 @@
 # Project Cathedral | Repository status
 
+## Phase 3A · Visual approval pending · 17 December 2026
+
+[Character Studio](../scenes/tests/character_studio.tscn) and the [equipment production guide](CHARACTER_STUDIO.md) are available for review. The working recommendation is the [56 px Wanderer](../art_source/characters/soldier/wanderer_56.aseprite). The editable 48 and 64 px studies remain alternatives. No hero, physical size or final design has been adopted for the live game.
+
+The repository started clean at `5f41b98`. The original startup, character renderer, torch source and exporter, world content, balance values, GL Compatibility, resolution and camera remain in place. Three existing scripts delegate incoming and outgoing contact checks to the player. The original player retains the same rectangle and timing. The studio injects its own actor, test equipment and empty save path. SHA-256 checks of the personal primary and backup matched before and after testing.
+
+- **Artwork** · Three layered Aseprite 1.3.18.7 masters, six idle frames, 19 per-frame markers, three tiers, five mixed examples, ten slots, nine full reference strips, three part atlases and three pose files. The 33 source, export and import files were byte-identical across re-export. The Lua check found no disconnected groups across 4,374 composed armor poses. Review still needs human judgment.
+- **Godot** · Godot 4.8 Stable imported the resources. All ten prior suites passed 183 checks. [Studio QA](../tests/hero_studio.gd) passed 69 more, including reconstruction of all 54 reference cels, timing, slot changes, coverage, jewelry, both facings, planted feet, every doorway at three scales, ladder, drop, ceiling, wall, enemy contact, active blade and lower-leg gaps. Default headless startup passed. No warnings or runtime errors in the final checks. Simulated inputs only.
+- **Visual checks** · Native 640 × 360 GL Compatibility captures in Nave and Market, 4× mixed contacts in both directions for all three scales, and a six-frame 4× idle proof are local under `.godot/hero-review/`. Rebuild the contact sheets via [character_plates.gd](../tools/godot/character_plates.gd). A short uncapped Intel GL sample measured lineup median 2.36 ms, Nave median 12.39 ms, Market first submission 64.5 ms and one live room. These are local measurements.
+- **Limits** · Only standing and breathing art exists. Motion and attacks use the standing pose with a weapon pivot for evaluation. The shield has no new combat behavior. Full-part coverage handles these outfits. Future partial visors, reverse grips and locomotion need fresh masks or poses. Approve a design and native height before replacing the live hero or extending the animation library.
+
+The following Phase 2 record is retained as the playable baseline.
+
 ## Phase 2 · Live development record
 
 Owner authorized a separate eight-room demo and a startup switch after validation. The sections below this record describe the original prototype. Before edits, both existing suites ran under Godot 4.8 with 32 gameplay and 20 torch checks passing. The original Nave, untracked art pipeline and documentation remain reference material. Controller tests are simulated.
