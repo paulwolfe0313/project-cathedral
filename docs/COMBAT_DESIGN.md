@@ -1,6 +1,6 @@
 # Combat design | A hit the player can explain
 
-> **Phase 3B** · The [animated attacks](MOTION.md) use the existing normalized 30–63% contact window and per-target history. A painted blade segment refines the live melee box. Opponent timing and zone rules remain unchanged. K suppresses combat effects for inspection.
+> **Phase 3C** · The Wanderer retains the 30–63% directional strike interval and per-target hit history. Enemy attacks use four marked release frames inside 16-cel actions. The [Vial and combat guide](ENEMY_STUDIO.md) covers the interruptible 700 ms sip, pose-based regions, stagger, coordination and effects. F7 shows geometry. K toggles cosmetic feedback.
 
 > **Phase 2 implementation** · The demo supports a three-hit chain, charged and directional strikes, rolling, stagger, damage, flasks and two bosses. Dedicated guard, parry and perfect block are future work. See the [playtest guide](PLAYTEST.md) for the current build. The original design notes follow.
 

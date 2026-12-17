@@ -9,6 +9,7 @@ const BODY := [Vector2(14,46), Vector2(16,54), Vector2(18,62)]
 static var cache := {}
 var index := 1
 var motion := false
+var vial := false
 var data: Dictionary
 var texture: Texture2D
 # Per actor only. Cached metadata is never modified, including when two
@@ -22,9 +23,12 @@ func _init(size_index:=1,animated:=false) -> void:
 	motion = animated
 	select(size_index)
 
-func select(size_index: int) -> void:
+func select(size_index: int,drink:=false) -> void:
+	vial = drink
 	index = size_index
 	var stem := MOTION if motion and index==1 else PATH % HEIGHTS[index]
+	if vial:
+		stem = "res://assets/characters/soldier/amber_vial"
 	if not cache.has(stem):
 		var document = JSON.parse_string(FileAccess.get_file_as_string(stem+"_rig.json"))
 		assert(document and document.version==1 and int(document.size)==HEIGHTS[index])

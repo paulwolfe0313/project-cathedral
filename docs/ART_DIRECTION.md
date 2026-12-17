@@ -1,6 +1,6 @@
 # Art direction | Iron, glass and an overhead sea
 
-> **Phase 3B** · The 56 px Wanderer is the approved foundation. Use the [motion guide](MOTION.md) for planted strides, depth changes, per-cel blade tips and the Fallen Sentinel, and [Character Studio](CHARACTER_STUDIO.md) for tier and mixed-equipment review.
+> **Phase 3C** · The approved 56 px Wanderer sets the production benchmark for humanoid proportion, moving joints, material ramps, planted feet and grip placement. Compare every new silhouette at native scale in [Enemy Studio](ENEMY_STUDIO.md). Keep editable ground pivots, hidden contact markers and the untrimmed sheet alongside the packed runtime page. [Character Studio](CHARACTER_STUDIO.md) shows the matching Vial action across the equipment tiers.
 
 > **Phase 2 implementation** · The demo reuses the saved eight-frame torch through a shared wall sconce. The knight attachments, enemies, bosses, scenery, effects and HUD use temporary procedural drawing. The layered master and export settings are unchanged. See the [playtest guide](PLAYTEST.md) for the current build. The original design notes follow.
 

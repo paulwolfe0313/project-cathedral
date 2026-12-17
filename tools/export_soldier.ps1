@@ -3,6 +3,7 @@
 param(
     [string]$Aseprite = 'C:\Program Files\Aseprite\Aseprite.exe',
     [string]$Godot = "$env:USERPROFILE\Downloads\Godot_v4.8-stable_win64.exe\Godot_v4.8-stable_win64_console.exe",
+    [switch]$VialOnly,
     [switch]$MotionOnly,
     [switch]$ExportOnly
 )
@@ -11,15 +12,16 @@ $root = Split-Path -Parent $PSScriptRoot
 $parts = Join-Path $PSScriptRoot 'aseprite\hero\pack_soldier.lua'
 $stage = Join-Path $root ('.godot\hero-export-' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $stage | Out-Null
-$names = if ($MotionOnly) { 'motion_56' } else { 'wanderer_48','wanderer_56','wanderer_64','motion_56' }
+$names = if ($VialOnly) { 'amber_vial' } elseif ($MotionOnly) { 'motion_56' } else { 'wanderer_48','wanderer_56','wanderer_64','motion_56','amber_vial' }
 foreach ($name in $names) {
-    $size = [int]$name.Split('_')[1]
-    $motion = [int]($name -eq 'motion_56')
+    $vial = [int]($name -eq 'amber_vial')
+    $size = if ($vial) { 56 } else { [int]$name.Split('_')[1] }
+    $motion = [int]($name -eq 'motion_56' -or $vial)
     $columns = if ($motion) { 16 } else { 6 }
     $asset = "characters/soldier/$name"
     $source = Join-Path $root "art_source/$asset.aseprite"
     $hash = (Get-FileHash -LiteralPath $source).Hash
-    & $Aseprite -b --script-param "source=$source" --script-param "root=$root" --script-param "size=$size" --script-param "dest=$stage" --script-param "motion=$motion" --script $parts | Out-Host
+    & $Aseprite -b --script-param "source=$source" --script-param "root=$root" --script-param "size=$size" --script-param "dest=$stage" --script-param "motion=$motion" --script-param "vial=$vial" --script $parts | Out-Host
     if ($LASTEXITCODE -ne 0) { throw "Layer export failed for $source" }
     $rig = Get-Content -LiteralPath "$stage\${name}_rig.json" -Raw -Encoding UTF8 | ConvertFrom-Json
     if ($rig.size -ne $size -or $rig.frames.Count -lt 1 -or $rig.version -ne 1) { throw "Invalid rig for $size" }

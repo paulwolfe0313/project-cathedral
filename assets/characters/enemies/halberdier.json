@@ -1,0 +1,1427 @@
+{ "frames": [
+   {
+    "filename": "halberdier 0.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 132
+   },
+   {
+    "filename": "halberdier 1.aseprite",
+    "frame": { "x": 272, "y": 0, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 132
+   },
+   {
+    "filename": "halberdier 2.aseprite",
+    "frame": { "x": 544, "y": 0, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 132
+   },
+   {
+    "filename": "halberdier 3.aseprite",
+    "frame": { "x": 816, "y": 0, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 132
+   },
+   {
+    "filename": "halberdier 4.aseprite",
+    "frame": { "x": 1088, "y": 0, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 132
+   },
+   {
+    "filename": "halberdier 5.aseprite",
+    "frame": { "x": 1360, "y": 0, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 132
+   },
+   {
+    "filename": "halberdier 6.aseprite",
+    "frame": { "x": 1632, "y": 0, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 132
+   },
+   {
+    "filename": "halberdier 7.aseprite",
+    "frame": { "x": 1904, "y": 0, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 132
+   },
+   {
+    "filename": "halberdier 8.aseprite",
+    "frame": { "x": 2176, "y": 0, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 132
+   },
+   {
+    "filename": "halberdier 9.aseprite",
+    "frame": { "x": 2448, "y": 0, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 132
+   },
+   {
+    "filename": "halberdier 10.aseprite",
+    "frame": { "x": 2720, "y": 0, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 125
+   },
+   {
+    "filename": "halberdier 11.aseprite",
+    "frame": { "x": 2992, "y": 0, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 125
+   },
+   {
+    "filename": "halberdier 12.aseprite",
+    "frame": { "x": 3264, "y": 0, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 125
+   },
+   {
+    "filename": "halberdier 13.aseprite",
+    "frame": { "x": 3536, "y": 0, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 125
+   },
+   {
+    "filename": "halberdier 14.aseprite",
+    "frame": { "x": 0, "y": 208, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 125
+   },
+   {
+    "filename": "halberdier 15.aseprite",
+    "frame": { "x": 272, "y": 208, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 125
+   },
+   {
+    "filename": "halberdier 16.aseprite",
+    "frame": { "x": 544, "y": 208, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 125
+   },
+   {
+    "filename": "halberdier 17.aseprite",
+    "frame": { "x": 816, "y": 208, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 125
+   },
+   {
+    "filename": "halberdier 18.aseprite",
+    "frame": { "x": 1088, "y": 208, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 53
+   },
+   {
+    "filename": "halberdier 19.aseprite",
+    "frame": { "x": 1360, "y": 208, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 53
+   },
+   {
+    "filename": "halberdier 20.aseprite",
+    "frame": { "x": 1632, "y": 208, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 53
+   },
+   {
+    "filename": "halberdier 21.aseprite",
+    "frame": { "x": 1904, "y": 208, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 53
+   },
+   {
+    "filename": "halberdier 22.aseprite",
+    "frame": { "x": 2176, "y": 208, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 53
+   },
+   {
+    "filename": "halberdier 23.aseprite",
+    "frame": { "x": 2448, "y": 208, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 53
+   },
+   {
+    "filename": "halberdier 24.aseprite",
+    "frame": { "x": 2720, "y": 208, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 53
+   },
+   {
+    "filename": "halberdier 25.aseprite",
+    "frame": { "x": 2992, "y": 208, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 53
+   },
+   {
+    "filename": "halberdier 26.aseprite",
+    "frame": { "x": 3264, "y": 208, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 53
+   },
+   {
+    "filename": "halberdier 27.aseprite",
+    "frame": { "x": 3536, "y": 208, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 53
+   },
+   {
+    "filename": "halberdier 28.aseprite",
+    "frame": { "x": 0, "y": 416, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 53
+   },
+   {
+    "filename": "halberdier 29.aseprite",
+    "frame": { "x": 272, "y": 416, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 53
+   },
+   {
+    "filename": "halberdier 30.aseprite",
+    "frame": { "x": 544, "y": 416, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 53
+   },
+   {
+    "filename": "halberdier 31.aseprite",
+    "frame": { "x": 816, "y": 416, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 53
+   },
+   {
+    "filename": "halberdier 32.aseprite",
+    "frame": { "x": 1088, "y": 416, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 53
+   },
+   {
+    "filename": "halberdier 33.aseprite",
+    "frame": { "x": 1360, "y": 416, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 53
+   },
+   {
+    "filename": "halberdier 34.aseprite",
+    "frame": { "x": 1632, "y": 416, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 40
+   },
+   {
+    "filename": "halberdier 35.aseprite",
+    "frame": { "x": 1904, "y": 416, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 40
+   },
+   {
+    "filename": "halberdier 36.aseprite",
+    "frame": { "x": 2176, "y": 416, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 40
+   },
+   {
+    "filename": "halberdier 37.aseprite",
+    "frame": { "x": 2448, "y": 416, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 40
+   },
+   {
+    "filename": "halberdier 38.aseprite",
+    "frame": { "x": 2720, "y": 416, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 40
+   },
+   {
+    "filename": "halberdier 39.aseprite",
+    "frame": { "x": 2992, "y": 416, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 40
+   },
+   {
+    "filename": "halberdier 40.aseprite",
+    "frame": { "x": 3264, "y": 416, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 40
+   },
+   {
+    "filename": "halberdier 41.aseprite",
+    "frame": { "x": 3536, "y": 416, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 40
+   },
+   {
+    "filename": "halberdier 42.aseprite",
+    "frame": { "x": 0, "y": 624, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 40
+   },
+   {
+    "filename": "halberdier 43.aseprite",
+    "frame": { "x": 272, "y": 624, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 40
+   },
+   {
+    "filename": "halberdier 44.aseprite",
+    "frame": { "x": 544, "y": 624, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 40
+   },
+   {
+    "filename": "halberdier 45.aseprite",
+    "frame": { "x": 816, "y": 624, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 40
+   },
+   {
+    "filename": "halberdier 46.aseprite",
+    "frame": { "x": 1088, "y": 624, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 53
+   },
+   {
+    "filename": "halberdier 47.aseprite",
+    "frame": { "x": 1360, "y": 624, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 53
+   },
+   {
+    "filename": "halberdier 48.aseprite",
+    "frame": { "x": 1632, "y": 624, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 53
+   },
+   {
+    "filename": "halberdier 49.aseprite",
+    "frame": { "x": 1904, "y": 624, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 53
+   },
+   {
+    "filename": "halberdier 50.aseprite",
+    "frame": { "x": 2176, "y": 624, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 53
+   },
+   {
+    "filename": "halberdier 51.aseprite",
+    "frame": { "x": 2448, "y": 624, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 56
+   },
+   {
+    "filename": "halberdier 52.aseprite",
+    "frame": { "x": 2720, "y": 624, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 56
+   },
+   {
+    "filename": "halberdier 53.aseprite",
+    "frame": { "x": 2992, "y": 624, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 56
+   },
+   {
+    "filename": "halberdier 54.aseprite",
+    "frame": { "x": 3264, "y": 624, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 56
+   },
+   {
+    "filename": "halberdier 55.aseprite",
+    "frame": { "x": 3536, "y": 624, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 56
+   },
+   {
+    "filename": "halberdier 56.aseprite",
+    "frame": { "x": 0, "y": 832, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 56
+   },
+   {
+    "filename": "halberdier 57.aseprite",
+    "frame": { "x": 272, "y": 832, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 80
+   },
+   {
+    "filename": "halberdier 58.aseprite",
+    "frame": { "x": 544, "y": 832, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 80
+   },
+   {
+    "filename": "halberdier 59.aseprite",
+    "frame": { "x": 816, "y": 832, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 80
+   },
+   {
+    "filename": "halberdier 60.aseprite",
+    "frame": { "x": 1088, "y": 832, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 80
+   },
+   {
+    "filename": "halberdier 61.aseprite",
+    "frame": { "x": 1360, "y": 832, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 80
+   },
+   {
+    "filename": "halberdier 62.aseprite",
+    "frame": { "x": 1632, "y": 832, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 80
+   },
+   {
+    "filename": "halberdier 63.aseprite",
+    "frame": { "x": 1904, "y": 832, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 80
+   },
+   {
+    "filename": "halberdier 64.aseprite",
+    "frame": { "x": 2176, "y": 832, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 80
+   },
+   {
+    "filename": "halberdier 65.aseprite",
+    "frame": { "x": 2448, "y": 832, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 63
+   },
+   {
+    "filename": "halberdier 66.aseprite",
+    "frame": { "x": 2720, "y": 832, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 63
+   },
+   {
+    "filename": "halberdier 67.aseprite",
+    "frame": { "x": 2992, "y": 832, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 63
+   },
+   {
+    "filename": "halberdier 68.aseprite",
+    "frame": { "x": 3264, "y": 832, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 63
+   },
+   {
+    "filename": "halberdier 69.aseprite",
+    "frame": { "x": 3536, "y": 832, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 57
+   },
+   {
+    "filename": "halberdier 70.aseprite",
+    "frame": { "x": 0, "y": 1040, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 57
+   },
+   {
+    "filename": "halberdier 71.aseprite",
+    "frame": { "x": 272, "y": 1040, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 57
+   },
+   {
+    "filename": "halberdier 72.aseprite",
+    "frame": { "x": 544, "y": 1040, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 57
+   },
+   {
+    "filename": "halberdier 73.aseprite",
+    "frame": { "x": 816, "y": 1040, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 65
+   },
+   {
+    "filename": "halberdier 74.aseprite",
+    "frame": { "x": 1088, "y": 1040, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 65
+   },
+   {
+    "filename": "halberdier 75.aseprite",
+    "frame": { "x": 1360, "y": 1040, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 75
+   },
+   {
+    "filename": "halberdier 76.aseprite",
+    "frame": { "x": 1632, "y": 1040, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 100
+   },
+   {
+    "filename": "halberdier 77.aseprite",
+    "frame": { "x": 1904, "y": 1040, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 118
+   },
+   {
+    "filename": "halberdier 78.aseprite",
+    "frame": { "x": 2176, "y": 1040, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 130
+   },
+   {
+    "filename": "halberdier 79.aseprite",
+    "frame": { "x": 2448, "y": 1040, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 65
+   },
+   {
+    "filename": "halberdier 80.aseprite",
+    "frame": { "x": 2720, "y": 1040, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 53
+   },
+   {
+    "filename": "halberdier 81.aseprite",
+    "frame": { "x": 2992, "y": 1040, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 49
+   },
+   {
+    "filename": "halberdier 82.aseprite",
+    "frame": { "x": 3264, "y": 1040, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 54
+   },
+   {
+    "filename": "halberdier 83.aseprite",
+    "frame": { "x": 3536, "y": 1040, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 64
+   },
+   {
+    "filename": "halberdier 84.aseprite",
+    "frame": { "x": 0, "y": 1248, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 92
+   },
+   {
+    "filename": "halberdier 85.aseprite",
+    "frame": { "x": 272, "y": 1248, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 110
+   },
+   {
+    "filename": "halberdier 86.aseprite",
+    "frame": { "x": 544, "y": 1248, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 128
+   },
+   {
+    "filename": "halberdier 87.aseprite",
+    "frame": { "x": 816, "y": 1248, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 110
+   },
+   {
+    "filename": "halberdier 88.aseprite",
+    "frame": { "x": 1088, "y": 1248, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 90
+   },
+   {
+    "filename": "halberdier 89.aseprite",
+    "frame": { "x": 1360, "y": 1248, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 65
+   },
+   {
+    "filename": "halberdier 90.aseprite",
+    "frame": { "x": 1632, "y": 1248, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 65
+   },
+   {
+    "filename": "halberdier 91.aseprite",
+    "frame": { "x": 1904, "y": 1248, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 75
+   },
+   {
+    "filename": "halberdier 92.aseprite",
+    "frame": { "x": 2176, "y": 1248, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 100
+   },
+   {
+    "filename": "halberdier 93.aseprite",
+    "frame": { "x": 2448, "y": 1248, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 118
+   },
+   {
+    "filename": "halberdier 94.aseprite",
+    "frame": { "x": 2720, "y": 1248, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 130
+   },
+   {
+    "filename": "halberdier 95.aseprite",
+    "frame": { "x": 2992, "y": 1248, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 65
+   },
+   {
+    "filename": "halberdier 96.aseprite",
+    "frame": { "x": 3264, "y": 1248, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 53
+   },
+   {
+    "filename": "halberdier 97.aseprite",
+    "frame": { "x": 3536, "y": 1248, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 49
+   },
+   {
+    "filename": "halberdier 98.aseprite",
+    "frame": { "x": 0, "y": 1456, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 54
+   },
+   {
+    "filename": "halberdier 99.aseprite",
+    "frame": { "x": 272, "y": 1456, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 64
+   },
+   {
+    "filename": "halberdier 100.aseprite",
+    "frame": { "x": 544, "y": 1456, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 92
+   },
+   {
+    "filename": "halberdier 101.aseprite",
+    "frame": { "x": 816, "y": 1456, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 110
+   },
+   {
+    "filename": "halberdier 102.aseprite",
+    "frame": { "x": 1088, "y": 1456, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 128
+   },
+   {
+    "filename": "halberdier 103.aseprite",
+    "frame": { "x": 1360, "y": 1456, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 110
+   },
+   {
+    "filename": "halberdier 104.aseprite",
+    "frame": { "x": 1632, "y": 1456, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 90
+   },
+   {
+    "filename": "halberdier 105.aseprite",
+    "frame": { "x": 1904, "y": 1456, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 65
+   },
+   {
+    "filename": "halberdier 106.aseprite",
+    "frame": { "x": 2176, "y": 1456, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 65
+   },
+   {
+    "filename": "halberdier 107.aseprite",
+    "frame": { "x": 2448, "y": 1456, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 75
+   },
+   {
+    "filename": "halberdier 108.aseprite",
+    "frame": { "x": 2720, "y": 1456, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 100
+   },
+   {
+    "filename": "halberdier 109.aseprite",
+    "frame": { "x": 2992, "y": 1456, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 118
+   },
+   {
+    "filename": "halberdier 110.aseprite",
+    "frame": { "x": 3264, "y": 1456, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 130
+   },
+   {
+    "filename": "halberdier 111.aseprite",
+    "frame": { "x": 3536, "y": 1456, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 65
+   },
+   {
+    "filename": "halberdier 112.aseprite",
+    "frame": { "x": 0, "y": 1664, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 53
+   },
+   {
+    "filename": "halberdier 113.aseprite",
+    "frame": { "x": 272, "y": 1664, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 49
+   },
+   {
+    "filename": "halberdier 114.aseprite",
+    "frame": { "x": 544, "y": 1664, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 54
+   },
+   {
+    "filename": "halberdier 115.aseprite",
+    "frame": { "x": 816, "y": 1664, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 64
+   },
+   {
+    "filename": "halberdier 116.aseprite",
+    "frame": { "x": 1088, "y": 1664, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 92
+   },
+   {
+    "filename": "halberdier 117.aseprite",
+    "frame": { "x": 1360, "y": 1664, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 110
+   },
+   {
+    "filename": "halberdier 118.aseprite",
+    "frame": { "x": 1632, "y": 1664, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 128
+   },
+   {
+    "filename": "halberdier 119.aseprite",
+    "frame": { "x": 1904, "y": 1664, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 110
+   },
+   {
+    "filename": "halberdier 120.aseprite",
+    "frame": { "x": 2176, "y": 1664, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 90
+   },
+   {
+    "filename": "halberdier 121.aseprite",
+    "frame": { "x": 2448, "y": 1664, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 42
+   },
+   {
+    "filename": "halberdier 122.aseprite",
+    "frame": { "x": 2720, "y": 1664, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 42
+   },
+   {
+    "filename": "halberdier 123.aseprite",
+    "frame": { "x": 2992, "y": 1664, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 42
+   },
+   {
+    "filename": "halberdier 124.aseprite",
+    "frame": { "x": 3264, "y": 1664, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 42
+   },
+   {
+    "filename": "halberdier 125.aseprite",
+    "frame": { "x": 3536, "y": 1664, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 42
+   },
+   {
+    "filename": "halberdier 126.aseprite",
+    "frame": { "x": 0, "y": 1872, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 42
+   },
+   {
+    "filename": "halberdier 127.aseprite",
+    "frame": { "x": 272, "y": 1872, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 58
+   },
+   {
+    "filename": "halberdier 128.aseprite",
+    "frame": { "x": 544, "y": 1872, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 58
+   },
+   {
+    "filename": "halberdier 129.aseprite",
+    "frame": { "x": 816, "y": 1872, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 58
+   },
+   {
+    "filename": "halberdier 130.aseprite",
+    "frame": { "x": 1088, "y": 1872, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 58
+   },
+   {
+    "filename": "halberdier 131.aseprite",
+    "frame": { "x": 1360, "y": 1872, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 58
+   },
+   {
+    "filename": "halberdier 132.aseprite",
+    "frame": { "x": 1632, "y": 1872, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 58
+   },
+   {
+    "filename": "halberdier 133.aseprite",
+    "frame": { "x": 1904, "y": 1872, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 58
+   },
+   {
+    "filename": "halberdier 134.aseprite",
+    "frame": { "x": 2176, "y": 1872, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 58
+   },
+   {
+    "filename": "halberdier 135.aseprite",
+    "frame": { "x": 2448, "y": 1872, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 58
+   },
+   {
+    "filename": "halberdier 136.aseprite",
+    "frame": { "x": 2720, "y": 1872, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 58
+   },
+   {
+    "filename": "halberdier 137.aseprite",
+    "frame": { "x": 2992, "y": 1872, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 45
+   },
+   {
+    "filename": "halberdier 138.aseprite",
+    "frame": { "x": 3264, "y": 1872, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 45
+   },
+   {
+    "filename": "halberdier 139.aseprite",
+    "frame": { "x": 3536, "y": 1872, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 45
+   },
+   {
+    "filename": "halberdier 140.aseprite",
+    "frame": { "x": 0, "y": 2080, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 45
+   },
+   {
+    "filename": "halberdier 141.aseprite",
+    "frame": { "x": 272, "y": 2080, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 45
+   },
+   {
+    "filename": "halberdier 142.aseprite",
+    "frame": { "x": 544, "y": 2080, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 45
+   },
+   {
+    "filename": "halberdier 143.aseprite",
+    "frame": { "x": 816, "y": 2080, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 45
+   },
+   {
+    "filename": "halberdier 144.aseprite",
+    "frame": { "x": 1088, "y": 2080, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 45
+   },
+   {
+    "filename": "halberdier 145.aseprite",
+    "frame": { "x": 1360, "y": 2080, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 45
+   },
+   {
+    "filename": "halberdier 146.aseprite",
+    "frame": { "x": 1632, "y": 2080, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 45
+   },
+   {
+    "filename": "halberdier 147.aseprite",
+    "frame": { "x": 1904, "y": 2080, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 45
+   },
+   {
+    "filename": "halberdier 148.aseprite",
+    "frame": { "x": 2176, "y": 2080, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 45
+   },
+   {
+    "filename": "halberdier 149.aseprite",
+    "frame": { "x": 2448, "y": 2080, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 45
+   },
+   {
+    "filename": "halberdier 150.aseprite",
+    "frame": { "x": 2720, "y": 2080, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 45
+   },
+   {
+    "filename": "halberdier 151.aseprite",
+    "frame": { "x": 2992, "y": 2080, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 45
+   },
+   {
+    "filename": "halberdier 152.aseprite",
+    "frame": { "x": 3264, "y": 2080, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 45
+   },
+   {
+    "filename": "halberdier 153.aseprite",
+    "frame": { "x": 3536, "y": 2080, "w": 272, "h": 208 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 272, "h": 208 },
+    "sourceSize": { "w": 272, "h": 208 },
+    "duration": 500
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.7-x64",
+  "image": "halberdier.png",
+  "format": "RGBA8888",
+  "size": { "w": 3808, "h": 2288 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "idle", "from": 0, "to": 9, "direction": "forward", "color": "#000000ff" },
+   { "name": "look", "from": 10, "to": 17, "direction": "forward", "color": "#000000ff" },
+   { "name": "march", "from": 18, "to": 33, "direction": "forward", "color": "#000000ff" },
+   { "name": "run", "from": 34, "to": 45, "direction": "forward", "color": "#000000ff" },
+   { "name": "turn", "from": 46, "to": 50, "direction": "forward", "repeat": "1", "color": "#000000ff" },
+   { "name": "alert", "from": 51, "to": 56, "direction": "forward", "repeat": "1", "color": "#000000ff" },
+   { "name": "guard", "from": 57, "to": 64, "direction": "forward", "color": "#000000ff" },
+   { "name": "fall", "from": 65, "to": 68, "direction": "forward", "repeat": "1", "color": "#000000ff" },
+   { "name": "land", "from": 69, "to": 72, "direction": "forward", "repeat": "1", "color": "#000000ff" },
+   { "name": "thrust", "from": 73, "to": 88, "direction": "forward", "repeat": "1", "color": "#000000ff" },
+   { "name": "low", "from": 89, "to": 104, "direction": "forward", "repeat": "1", "color": "#000000ff" },
+   { "name": "cleave", "from": 105, "to": 120, "direction": "forward", "repeat": "1", "color": "#000000ff" },
+   { "name": "hurt", "from": 121, "to": 126, "direction": "forward", "repeat": "1", "color": "#000000ff" },
+   { "name": "stagger", "from": 127, "to": 136, "direction": "forward", "repeat": "1", "color": "#000000ff" },
+   { "name": "death", "from": 137, "to": 152, "direction": "forward", "repeat": "1", "color": "#000000ff" },
+   { "name": "corpse", "from": 153, "to": 153, "direction": "forward", "repeat": "1", "color": "#000000ff" }
+  ],
+  "layers": [
+   { "name": "Train", "opacity": 255, "blendMode": "normal" },
+   { "name": "Far leg", "opacity": 255, "blendMode": "normal" },
+   { "name": "Near leg", "opacity": 255, "blendMode": "normal" },
+   { "name": "Far arm", "opacity": 255, "blendMode": "normal" },
+   { "name": "Cuirass", "opacity": 255, "blendMode": "normal" },
+   { "name": "Mask", "opacity": 255, "blendMode": "normal" },
+   { "name": "Weapon", "opacity": 255, "blendMode": "normal" },
+   { "name": "Sword arm", "opacity": 255, "blendMode": "normal" },
+   { "name": "Trim", "opacity": 255, "blendMode": "normal" },
+   { "name": "Sparks", "opacity": 255, "blendMode": "normal" }
+  ]
+ }
+}

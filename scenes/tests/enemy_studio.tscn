@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/tests/enemy_studio.gd" id="1"]
+
+[node name="EnemyStudio" type="Node"]
+script = ExtResource("1")
+
+[node name="Guide" type="CanvasLayer" parent="."]
+layer = 30
+
+[node name="Stage" type="Node2D" parent="Guide"]
+texture_filter = 1
+
+[node name="Overlay" type="Node2D" parent="Guide"]
+z_index = 20
+texture_filter = 1

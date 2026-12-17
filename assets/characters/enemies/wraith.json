@@ -1,0 +1,1427 @@
+{ "frames": [
+   {
+    "filename": "wraith 0.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 132
+   },
+   {
+    "filename": "wraith 1.aseprite",
+    "frame": { "x": 208, "y": 0, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 132
+   },
+   {
+    "filename": "wraith 2.aseprite",
+    "frame": { "x": 416, "y": 0, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 132
+   },
+   {
+    "filename": "wraith 3.aseprite",
+    "frame": { "x": 624, "y": 0, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 132
+   },
+   {
+    "filename": "wraith 4.aseprite",
+    "frame": { "x": 832, "y": 0, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 132
+   },
+   {
+    "filename": "wraith 5.aseprite",
+    "frame": { "x": 1040, "y": 0, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 132
+   },
+   {
+    "filename": "wraith 6.aseprite",
+    "frame": { "x": 1248, "y": 0, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 132
+   },
+   {
+    "filename": "wraith 7.aseprite",
+    "frame": { "x": 1456, "y": 0, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 132
+   },
+   {
+    "filename": "wraith 8.aseprite",
+    "frame": { "x": 1664, "y": 0, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 132
+   },
+   {
+    "filename": "wraith 9.aseprite",
+    "frame": { "x": 1872, "y": 0, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 132
+   },
+   {
+    "filename": "wraith 10.aseprite",
+    "frame": { "x": 2080, "y": 0, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 125
+   },
+   {
+    "filename": "wraith 11.aseprite",
+    "frame": { "x": 2288, "y": 0, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 125
+   },
+   {
+    "filename": "wraith 12.aseprite",
+    "frame": { "x": 2496, "y": 0, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 125
+   },
+   {
+    "filename": "wraith 13.aseprite",
+    "frame": { "x": 2704, "y": 0, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 125
+   },
+   {
+    "filename": "wraith 14.aseprite",
+    "frame": { "x": 0, "y": 160, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 125
+   },
+   {
+    "filename": "wraith 15.aseprite",
+    "frame": { "x": 208, "y": 160, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 125
+   },
+   {
+    "filename": "wraith 16.aseprite",
+    "frame": { "x": 416, "y": 160, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 125
+   },
+   {
+    "filename": "wraith 17.aseprite",
+    "frame": { "x": 624, "y": 160, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 125
+   },
+   {
+    "filename": "wraith 18.aseprite",
+    "frame": { "x": 832, "y": 160, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 53
+   },
+   {
+    "filename": "wraith 19.aseprite",
+    "frame": { "x": 1040, "y": 160, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 53
+   },
+   {
+    "filename": "wraith 20.aseprite",
+    "frame": { "x": 1248, "y": 160, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 53
+   },
+   {
+    "filename": "wraith 21.aseprite",
+    "frame": { "x": 1456, "y": 160, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 53
+   },
+   {
+    "filename": "wraith 22.aseprite",
+    "frame": { "x": 1664, "y": 160, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 53
+   },
+   {
+    "filename": "wraith 23.aseprite",
+    "frame": { "x": 1872, "y": 160, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 53
+   },
+   {
+    "filename": "wraith 24.aseprite",
+    "frame": { "x": 2080, "y": 160, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 53
+   },
+   {
+    "filename": "wraith 25.aseprite",
+    "frame": { "x": 2288, "y": 160, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 53
+   },
+   {
+    "filename": "wraith 26.aseprite",
+    "frame": { "x": 2496, "y": 160, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 53
+   },
+   {
+    "filename": "wraith 27.aseprite",
+    "frame": { "x": 2704, "y": 160, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 53
+   },
+   {
+    "filename": "wraith 28.aseprite",
+    "frame": { "x": 0, "y": 320, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 53
+   },
+   {
+    "filename": "wraith 29.aseprite",
+    "frame": { "x": 208, "y": 320, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 53
+   },
+   {
+    "filename": "wraith 30.aseprite",
+    "frame": { "x": 416, "y": 320, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 53
+   },
+   {
+    "filename": "wraith 31.aseprite",
+    "frame": { "x": 624, "y": 320, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 53
+   },
+   {
+    "filename": "wraith 32.aseprite",
+    "frame": { "x": 832, "y": 320, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 53
+   },
+   {
+    "filename": "wraith 33.aseprite",
+    "frame": { "x": 1040, "y": 320, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 53
+   },
+   {
+    "filename": "wraith 34.aseprite",
+    "frame": { "x": 1248, "y": 320, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 40
+   },
+   {
+    "filename": "wraith 35.aseprite",
+    "frame": { "x": 1456, "y": 320, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 40
+   },
+   {
+    "filename": "wraith 36.aseprite",
+    "frame": { "x": 1664, "y": 320, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 40
+   },
+   {
+    "filename": "wraith 37.aseprite",
+    "frame": { "x": 1872, "y": 320, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 40
+   },
+   {
+    "filename": "wraith 38.aseprite",
+    "frame": { "x": 2080, "y": 320, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 40
+   },
+   {
+    "filename": "wraith 39.aseprite",
+    "frame": { "x": 2288, "y": 320, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 40
+   },
+   {
+    "filename": "wraith 40.aseprite",
+    "frame": { "x": 2496, "y": 320, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 40
+   },
+   {
+    "filename": "wraith 41.aseprite",
+    "frame": { "x": 2704, "y": 320, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 40
+   },
+   {
+    "filename": "wraith 42.aseprite",
+    "frame": { "x": 0, "y": 480, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 40
+   },
+   {
+    "filename": "wraith 43.aseprite",
+    "frame": { "x": 208, "y": 480, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 40
+   },
+   {
+    "filename": "wraith 44.aseprite",
+    "frame": { "x": 416, "y": 480, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 40
+   },
+   {
+    "filename": "wraith 45.aseprite",
+    "frame": { "x": 624, "y": 480, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 40
+   },
+   {
+    "filename": "wraith 46.aseprite",
+    "frame": { "x": 832, "y": 480, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 53
+   },
+   {
+    "filename": "wraith 47.aseprite",
+    "frame": { "x": 1040, "y": 480, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 53
+   },
+   {
+    "filename": "wraith 48.aseprite",
+    "frame": { "x": 1248, "y": 480, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 53
+   },
+   {
+    "filename": "wraith 49.aseprite",
+    "frame": { "x": 1456, "y": 480, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 53
+   },
+   {
+    "filename": "wraith 50.aseprite",
+    "frame": { "x": 1664, "y": 480, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 53
+   },
+   {
+    "filename": "wraith 51.aseprite",
+    "frame": { "x": 1872, "y": 480, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 56
+   },
+   {
+    "filename": "wraith 52.aseprite",
+    "frame": { "x": 2080, "y": 480, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 56
+   },
+   {
+    "filename": "wraith 53.aseprite",
+    "frame": { "x": 2288, "y": 480, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 56
+   },
+   {
+    "filename": "wraith 54.aseprite",
+    "frame": { "x": 2496, "y": 480, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 56
+   },
+   {
+    "filename": "wraith 55.aseprite",
+    "frame": { "x": 2704, "y": 480, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 56
+   },
+   {
+    "filename": "wraith 56.aseprite",
+    "frame": { "x": 0, "y": 640, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 56
+   },
+   {
+    "filename": "wraith 57.aseprite",
+    "frame": { "x": 208, "y": 640, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 80
+   },
+   {
+    "filename": "wraith 58.aseprite",
+    "frame": { "x": 416, "y": 640, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 80
+   },
+   {
+    "filename": "wraith 59.aseprite",
+    "frame": { "x": 624, "y": 640, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 80
+   },
+   {
+    "filename": "wraith 60.aseprite",
+    "frame": { "x": 832, "y": 640, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 80
+   },
+   {
+    "filename": "wraith 61.aseprite",
+    "frame": { "x": 1040, "y": 640, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 80
+   },
+   {
+    "filename": "wraith 62.aseprite",
+    "frame": { "x": 1248, "y": 640, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 80
+   },
+   {
+    "filename": "wraith 63.aseprite",
+    "frame": { "x": 1456, "y": 640, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 80
+   },
+   {
+    "filename": "wraith 64.aseprite",
+    "frame": { "x": 1664, "y": 640, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 80
+   },
+   {
+    "filename": "wraith 65.aseprite",
+    "frame": { "x": 1872, "y": 640, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 63
+   },
+   {
+    "filename": "wraith 66.aseprite",
+    "frame": { "x": 2080, "y": 640, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 63
+   },
+   {
+    "filename": "wraith 67.aseprite",
+    "frame": { "x": 2288, "y": 640, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 63
+   },
+   {
+    "filename": "wraith 68.aseprite",
+    "frame": { "x": 2496, "y": 640, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 63
+   },
+   {
+    "filename": "wraith 69.aseprite",
+    "frame": { "x": 2704, "y": 640, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 57
+   },
+   {
+    "filename": "wraith 70.aseprite",
+    "frame": { "x": 0, "y": 800, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 57
+   },
+   {
+    "filename": "wraith 71.aseprite",
+    "frame": { "x": 208, "y": 800, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 57
+   },
+   {
+    "filename": "wraith 72.aseprite",
+    "frame": { "x": 416, "y": 800, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 57
+   },
+   {
+    "filename": "wraith 73.aseprite",
+    "frame": { "x": 624, "y": 800, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 65
+   },
+   {
+    "filename": "wraith 74.aseprite",
+    "frame": { "x": 832, "y": 800, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 65
+   },
+   {
+    "filename": "wraith 75.aseprite",
+    "frame": { "x": 1040, "y": 800, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 75
+   },
+   {
+    "filename": "wraith 76.aseprite",
+    "frame": { "x": 1248, "y": 800, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 100
+   },
+   {
+    "filename": "wraith 77.aseprite",
+    "frame": { "x": 1456, "y": 800, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 118
+   },
+   {
+    "filename": "wraith 78.aseprite",
+    "frame": { "x": 1664, "y": 800, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 130
+   },
+   {
+    "filename": "wraith 79.aseprite",
+    "frame": { "x": 1872, "y": 800, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 65
+   },
+   {
+    "filename": "wraith 80.aseprite",
+    "frame": { "x": 2080, "y": 800, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 53
+   },
+   {
+    "filename": "wraith 81.aseprite",
+    "frame": { "x": 2288, "y": 800, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 49
+   },
+   {
+    "filename": "wraith 82.aseprite",
+    "frame": { "x": 2496, "y": 800, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 54
+   },
+   {
+    "filename": "wraith 83.aseprite",
+    "frame": { "x": 2704, "y": 800, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 64
+   },
+   {
+    "filename": "wraith 84.aseprite",
+    "frame": { "x": 0, "y": 960, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 92
+   },
+   {
+    "filename": "wraith 85.aseprite",
+    "frame": { "x": 208, "y": 960, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 110
+   },
+   {
+    "filename": "wraith 86.aseprite",
+    "frame": { "x": 416, "y": 960, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 128
+   },
+   {
+    "filename": "wraith 87.aseprite",
+    "frame": { "x": 624, "y": 960, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 110
+   },
+   {
+    "filename": "wraith 88.aseprite",
+    "frame": { "x": 832, "y": 960, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 90
+   },
+   {
+    "filename": "wraith 89.aseprite",
+    "frame": { "x": 1040, "y": 960, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 65
+   },
+   {
+    "filename": "wraith 90.aseprite",
+    "frame": { "x": 1248, "y": 960, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 65
+   },
+   {
+    "filename": "wraith 91.aseprite",
+    "frame": { "x": 1456, "y": 960, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 75
+   },
+   {
+    "filename": "wraith 92.aseprite",
+    "frame": { "x": 1664, "y": 960, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 100
+   },
+   {
+    "filename": "wraith 93.aseprite",
+    "frame": { "x": 1872, "y": 960, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 118
+   },
+   {
+    "filename": "wraith 94.aseprite",
+    "frame": { "x": 2080, "y": 960, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 130
+   },
+   {
+    "filename": "wraith 95.aseprite",
+    "frame": { "x": 2288, "y": 960, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 65
+   },
+   {
+    "filename": "wraith 96.aseprite",
+    "frame": { "x": 2496, "y": 960, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 53
+   },
+   {
+    "filename": "wraith 97.aseprite",
+    "frame": { "x": 2704, "y": 960, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 49
+   },
+   {
+    "filename": "wraith 98.aseprite",
+    "frame": { "x": 0, "y": 1120, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 54
+   },
+   {
+    "filename": "wraith 99.aseprite",
+    "frame": { "x": 208, "y": 1120, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 64
+   },
+   {
+    "filename": "wraith 100.aseprite",
+    "frame": { "x": 416, "y": 1120, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 92
+   },
+   {
+    "filename": "wraith 101.aseprite",
+    "frame": { "x": 624, "y": 1120, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 110
+   },
+   {
+    "filename": "wraith 102.aseprite",
+    "frame": { "x": 832, "y": 1120, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 128
+   },
+   {
+    "filename": "wraith 103.aseprite",
+    "frame": { "x": 1040, "y": 1120, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 110
+   },
+   {
+    "filename": "wraith 104.aseprite",
+    "frame": { "x": 1248, "y": 1120, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 90
+   },
+   {
+    "filename": "wraith 105.aseprite",
+    "frame": { "x": 1456, "y": 1120, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 65
+   },
+   {
+    "filename": "wraith 106.aseprite",
+    "frame": { "x": 1664, "y": 1120, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 65
+   },
+   {
+    "filename": "wraith 107.aseprite",
+    "frame": { "x": 1872, "y": 1120, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 75
+   },
+   {
+    "filename": "wraith 108.aseprite",
+    "frame": { "x": 2080, "y": 1120, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 100
+   },
+   {
+    "filename": "wraith 109.aseprite",
+    "frame": { "x": 2288, "y": 1120, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 118
+   },
+   {
+    "filename": "wraith 110.aseprite",
+    "frame": { "x": 2496, "y": 1120, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 130
+   },
+   {
+    "filename": "wraith 111.aseprite",
+    "frame": { "x": 2704, "y": 1120, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 65
+   },
+   {
+    "filename": "wraith 112.aseprite",
+    "frame": { "x": 0, "y": 1280, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 53
+   },
+   {
+    "filename": "wraith 113.aseprite",
+    "frame": { "x": 208, "y": 1280, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 49
+   },
+   {
+    "filename": "wraith 114.aseprite",
+    "frame": { "x": 416, "y": 1280, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 54
+   },
+   {
+    "filename": "wraith 115.aseprite",
+    "frame": { "x": 624, "y": 1280, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 64
+   },
+   {
+    "filename": "wraith 116.aseprite",
+    "frame": { "x": 832, "y": 1280, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 92
+   },
+   {
+    "filename": "wraith 117.aseprite",
+    "frame": { "x": 1040, "y": 1280, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 110
+   },
+   {
+    "filename": "wraith 118.aseprite",
+    "frame": { "x": 1248, "y": 1280, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 128
+   },
+   {
+    "filename": "wraith 119.aseprite",
+    "frame": { "x": 1456, "y": 1280, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 110
+   },
+   {
+    "filename": "wraith 120.aseprite",
+    "frame": { "x": 1664, "y": 1280, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 90
+   },
+   {
+    "filename": "wraith 121.aseprite",
+    "frame": { "x": 1872, "y": 1280, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 42
+   },
+   {
+    "filename": "wraith 122.aseprite",
+    "frame": { "x": 2080, "y": 1280, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 42
+   },
+   {
+    "filename": "wraith 123.aseprite",
+    "frame": { "x": 2288, "y": 1280, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 42
+   },
+   {
+    "filename": "wraith 124.aseprite",
+    "frame": { "x": 2496, "y": 1280, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 42
+   },
+   {
+    "filename": "wraith 125.aseprite",
+    "frame": { "x": 2704, "y": 1280, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 42
+   },
+   {
+    "filename": "wraith 126.aseprite",
+    "frame": { "x": 0, "y": 1440, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 42
+   },
+   {
+    "filename": "wraith 127.aseprite",
+    "frame": { "x": 208, "y": 1440, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 58
+   },
+   {
+    "filename": "wraith 128.aseprite",
+    "frame": { "x": 416, "y": 1440, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 58
+   },
+   {
+    "filename": "wraith 129.aseprite",
+    "frame": { "x": 624, "y": 1440, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 58
+   },
+   {
+    "filename": "wraith 130.aseprite",
+    "frame": { "x": 832, "y": 1440, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 58
+   },
+   {
+    "filename": "wraith 131.aseprite",
+    "frame": { "x": 1040, "y": 1440, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 58
+   },
+   {
+    "filename": "wraith 132.aseprite",
+    "frame": { "x": 1248, "y": 1440, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 58
+   },
+   {
+    "filename": "wraith 133.aseprite",
+    "frame": { "x": 1456, "y": 1440, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 58
+   },
+   {
+    "filename": "wraith 134.aseprite",
+    "frame": { "x": 1664, "y": 1440, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 58
+   },
+   {
+    "filename": "wraith 135.aseprite",
+    "frame": { "x": 1872, "y": 1440, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 58
+   },
+   {
+    "filename": "wraith 136.aseprite",
+    "frame": { "x": 2080, "y": 1440, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 58
+   },
+   {
+    "filename": "wraith 137.aseprite",
+    "frame": { "x": 2288, "y": 1440, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 45
+   },
+   {
+    "filename": "wraith 138.aseprite",
+    "frame": { "x": 2496, "y": 1440, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 45
+   },
+   {
+    "filename": "wraith 139.aseprite",
+    "frame": { "x": 2704, "y": 1440, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 45
+   },
+   {
+    "filename": "wraith 140.aseprite",
+    "frame": { "x": 0, "y": 1600, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 45
+   },
+   {
+    "filename": "wraith 141.aseprite",
+    "frame": { "x": 208, "y": 1600, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 45
+   },
+   {
+    "filename": "wraith 142.aseprite",
+    "frame": { "x": 416, "y": 1600, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 45
+   },
+   {
+    "filename": "wraith 143.aseprite",
+    "frame": { "x": 624, "y": 1600, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 45
+   },
+   {
+    "filename": "wraith 144.aseprite",
+    "frame": { "x": 832, "y": 1600, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 45
+   },
+   {
+    "filename": "wraith 145.aseprite",
+    "frame": { "x": 1040, "y": 1600, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 45
+   },
+   {
+    "filename": "wraith 146.aseprite",
+    "frame": { "x": 1248, "y": 1600, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 45
+   },
+   {
+    "filename": "wraith 147.aseprite",
+    "frame": { "x": 1456, "y": 1600, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 45
+   },
+   {
+    "filename": "wraith 148.aseprite",
+    "frame": { "x": 1664, "y": 1600, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 45
+   },
+   {
+    "filename": "wraith 149.aseprite",
+    "frame": { "x": 1872, "y": 1600, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 45
+   },
+   {
+    "filename": "wraith 150.aseprite",
+    "frame": { "x": 2080, "y": 1600, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 45
+   },
+   {
+    "filename": "wraith 151.aseprite",
+    "frame": { "x": 2288, "y": 1600, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 45
+   },
+   {
+    "filename": "wraith 152.aseprite",
+    "frame": { "x": 2496, "y": 1600, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 45
+   },
+   {
+    "filename": "wraith 153.aseprite",
+    "frame": { "x": 2704, "y": 1600, "w": 208, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 208, "h": 160 },
+    "sourceSize": { "w": 208, "h": 160 },
+    "duration": 500
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.7-x64",
+  "image": "wraith.png",
+  "format": "RGBA8888",
+  "size": { "w": 2912, "h": 1760 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "idle", "from": 0, "to": 9, "direction": "forward", "color": "#000000ff" },
+   { "name": "look", "from": 10, "to": 17, "direction": "forward", "color": "#000000ff" },
+   { "name": "march", "from": 18, "to": 33, "direction": "forward", "color": "#000000ff" },
+   { "name": "run", "from": 34, "to": 45, "direction": "forward", "color": "#000000ff" },
+   { "name": "turn", "from": 46, "to": 50, "direction": "forward", "repeat": "1", "color": "#000000ff" },
+   { "name": "alert", "from": 51, "to": 56, "direction": "forward", "repeat": "1", "color": "#000000ff" },
+   { "name": "guard", "from": 57, "to": 64, "direction": "forward", "color": "#000000ff" },
+   { "name": "fall", "from": 65, "to": 68, "direction": "forward", "repeat": "1", "color": "#000000ff" },
+   { "name": "land", "from": 69, "to": 72, "direction": "forward", "repeat": "1", "color": "#000000ff" },
+   { "name": "chime", "from": 73, "to": 88, "direction": "forward", "repeat": "1", "color": "#000000ff" },
+   { "name": "dash", "from": 89, "to": 104, "direction": "forward", "repeat": "1", "color": "#000000ff" },
+   { "name": "veil", "from": 105, "to": 120, "direction": "forward", "repeat": "1", "color": "#000000ff" },
+   { "name": "hurt", "from": 121, "to": 126, "direction": "forward", "repeat": "1", "color": "#000000ff" },
+   { "name": "stagger", "from": 127, "to": 136, "direction": "forward", "repeat": "1", "color": "#000000ff" },
+   { "name": "death", "from": 137, "to": 152, "direction": "forward", "repeat": "1", "color": "#000000ff" },
+   { "name": "corpse", "from": 153, "to": 153, "direction": "forward", "repeat": "1", "color": "#000000ff" }
+  ],
+  "layers": [
+   { "name": "Train", "opacity": 255, "blendMode": "normal" },
+   { "name": "Far leg", "opacity": 255, "blendMode": "normal" },
+   { "name": "Near leg", "opacity": 255, "blendMode": "normal" },
+   { "name": "Far arm", "opacity": 255, "blendMode": "normal" },
+   { "name": "Cuirass", "opacity": 255, "blendMode": "normal" },
+   { "name": "Mask", "opacity": 255, "blendMode": "normal" },
+   { "name": "Weapon", "opacity": 255, "blendMode": "normal" },
+   { "name": "Sword arm", "opacity": 255, "blendMode": "normal" },
+   { "name": "Trim", "opacity": 255, "blendMode": "normal" },
+   { "name": "Sparks", "opacity": 255, "blendMode": "normal" }
+  ]
+ }
+}

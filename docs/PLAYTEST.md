@@ -1,6 +1,6 @@
 # The Held Sea | Playtest
 
-The approved 56 px soldier and Fallen Sentinel now appear in regular play. K toggles clean combat review. For a save-free run, launch with `-- --trial` or open [Character Studio](CHARACTER_STUDIO.md) and press P. See [motion and capture instructions](MOTION.md).
+Use `-- --trial` for a disposable run. K toggles effects and F7 displays collision and attack guides. Press F or LT once to drink while grounded and injured. The charge is spent 700 ms into the 1.30 s animation. Try [Enemy Studio](ENEMY_STUDIO.md) for single fights or [Character Studio](CHARACTER_STUDIO.md) with `-- --vial` to inspect the flask.
 
 Open the project in Godot 4.8 Stable and press F5. The default [Pilgrimage scene](../scenes/demo/pilgrimage.tscn) opens on the title screen. The [original Nave](../scenes/levels/nave.tscn) and [torch preview](../scenes/tests/torch_preview.tscn) still run separately with F6.
 

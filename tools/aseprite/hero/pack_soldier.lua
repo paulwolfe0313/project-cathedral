@@ -5,7 +5,7 @@ local src=assert(app.params.source)
 local sprite=assert(app.open(src))
 local n=assert(tonumber(app.params.size))
 local motion=app.params.motion=="1"
-local stem=app.params.dest..(motion and "/motion_" or "/wanderer_")..n
+local stem=app.params.dest..(app.params.vial=="1" and "/amber_vial" or (motion and "/motion_" or "/wanderer_")..n)
 assert(sprite.width==P.w and sprite.height==P.h)
 local result={version=1,size=n,origin={P.ox,P.oy},canvas={P.w,P.h},frames={},tags={}}
 for _,tag in ipairs(sprite.tags) do

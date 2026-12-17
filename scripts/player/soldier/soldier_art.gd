@@ -17,6 +17,7 @@ const ATTACKS := ["cross","return","thrust","heavy","rise","plunge","air_cut"]
 var live_edge := false
 var isolate := -1
 var ink_shadow := true
+var glow_enabled := true
 
 var clip := "idle"
 var loop := true
@@ -24,6 +25,8 @@ var first_pose := 0
 var last_pose := 0
 
 func select_clip(id: String,repeat:=true) -> bool:
+	if rig.index==1 and (id=="drink")!=rig.vial:
+		rig.select(1,id=="drink")
 	for tag in rig.data.tags:
 		if tag[0]==id:
 			clip = id
@@ -85,6 +88,22 @@ func _part(part: Dictionary) -> void:
 	if part.slot=="weapon" and stretch!=1.0:
 		draw_set_transform(Vector2.ZERO)
 
+func _amber_light() -> void:
+	var hand := rig.joint(pose,"off_grip")
+	var heart := rig.joint(pose,"sternum")
+	var warmth := smoothstep(.14,.4,phase)*(1.0-smoothstep(.61,.88,phase))
+	for i in range(4,0,-1):
+		draw_circle(hand,i*2.65,Color(1,.58,.09,.095*warmth))
+	var t := clampf((phase-14.0/26.0)*2.65,0,1)
+	if t<=0 or t>=1:
+		return
+	for i in range(6,0,-1):
+		draw_circle(heart,i*(2.0+t),Color(1,.54,.08,.062*sin(t*PI)))
+	for i in 10:
+		var a := t*PI+i*2.4
+		var at := heart+Vector2(cos(a)*(9+i%6),sin(a)*7-t*20+7)
+		draw_rect(Rect2(at.round(),Vector2(1,1+i%2)),Color(1,.8,.32,sin(t*PI)))
+
 func _draw() -> void:
 	if ink_shadow and isolate<0:
 		draw_line(Vector2(-15,-0.5),Vector2(14,-0.5),Color("070512a4"),1)
@@ -98,6 +117,8 @@ func _draw() -> void:
 				placed = true
 			continue
 		_part(part)
+	if clip=="drink" and glow_enabled and isolate<0:
+		_amber_light()
 	if debug:
 		_geometry()
 	if show_joints:

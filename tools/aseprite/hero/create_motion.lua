@@ -1,7 +1,8 @@
 -- Construct a NEW editable set from the approved idle. Never called by export.
 local root=assert(app.params.root)
 local path=root.."/tools/aseprite/hero/"
-local out=assert(app.params.dest).."/motion_56.aseprite"
+local vial=app.params.vial=="1" and dofile(path.."amber.lua")
+local out=assert(app.params.dest)..(vial and "/amber_vial.aseprite" or "/motion_56.aseprite")
 assert(not app.fs.isFile(out),"Refusing to overwrite "..out)
 local D=dofile(path.."pixel.lua")
 local P=dofile(path.."layout.lua")
@@ -281,9 +282,12 @@ local function trunk(q)
  end
  for i,key in ipairs(off) do
   local away=q.back or q.flask or j[6][1]<j[2][1]+1
-  panel(key,{15,18},j[6],q.tuck and q.lean or -turn*12,away and .62 or .94,1,nil,away and "off_"..i.."_far" or key)
+  panel(key,{15,18},vial and at(-8,18) or j[6],q.tuck and q.lean or -turn*12,away and .62 or .94,1,nil,away and "off_"..i.."_far" or key)
  end
- if q.flask then
+ if vial then
+  vial.paint(D,q)
+  save("body_0_flask")
+ elseif q.flask then
   D.clear()
   grid(add(j[6],-2,-6),{"..#E#","..#C#",".#FGD#","#EMLJB#","#DLKIC#",".#CBA#","..###"})
   save("body_0_flask")
@@ -363,8 +367,12 @@ app.transaction(function()
   local x,y=P.point(56,10,i)
   blade({hand={x-96,y-48},deg=17,depth=1},4)
  end
- dofile(path.."poses.lua")(D,emit)
+ if vial then vial.draw(D,emit) else dofile(path.."poses.lua")(D,emit) end
  s:deleteTag(s.tags[1])
+ if vial then
+  for i=1,6 do s:deleteFrame(1) end
+  tags={{"drink",1,#s.frames}}
+ end
  local loops={idle=true,step=true,walk=true,run=true,ladder=true}
  for _,row in ipairs(tags) do
   local tag=s:newTag(row[2],row[3])

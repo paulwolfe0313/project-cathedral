@@ -1,6 +1,6 @@
 # Technical architecture | From one course to connected rooms
 
-> **Phase 3B** · [Motion and contact](MOTION.md) use one controller sample per phase, distance-based support feet, pose-based vulnerability and a painted edge inside the directional attack bounds. Pilgrimage and the disposable fitting actor share this path. The original Nave remains separate.
+> **Phase 3C** · The demo preloads shared compact actor pages. [FoeMotion](../scripts/demo/foe_motion.gd) reads marker positions and variable cel timing for rendering and combat. [Room](../scripts/demo/room.gd) combines baked static vaults with live geometry, sky, light and props. See [runtime assets and measurements](ENEMY_STUDIO.md) for rebuilds, timings and limitations. The original course remains separate.
 
 > **Phase 2 implementation** · The demo retains one knight, camera and HUD. Session swaps one room subtree using paired destination names. A versioned local snapshot restores the last font. The original course can still be run directly. See the [playtest guide](PLAYTEST.md) for the current build. The original design notes follow.
 

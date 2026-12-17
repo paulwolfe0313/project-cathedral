@@ -305,6 +305,7 @@ func _populate() -> void:
 	boss = null
 	foes.clear()
 	fx = Effects.new()
+	hero.art.debug = false
 	fx.game = self
 	fx.z_index = 7
 	room.add_child(fx)
@@ -326,6 +327,7 @@ func defeated(foe) -> void:
 		cleared = foe.kind
 		boss = null
 		fx.traps.clear()
+		fx.shots.clear()
 		award("shears" if cleared=="pell" else "tine")
 		victory_delay = 1.05
 		save_now()
@@ -336,6 +338,9 @@ func _ready() -> void:
 	if "--trial" in OS.get_cmdline_user_args():
 		save_path = ""
 	Controls.install()
+	# The small deduplicated pages are shared by every instance and room.
+	for kind in Opponent.TITLES:
+		Opponent.Motion.read_sheet(kind)
 	hero.game = self
 	enter("nave","font")
 	resume_data = Chronicle.load_slot(save_path)
@@ -344,6 +349,11 @@ func _ready() -> void:
 	get_window().title = "Project Cathedral  |  The Held Sea"+("  |  No saves" if save_path.is_empty() else "")
 
 func _input(event: InputEvent) -> void:
+	if event is InputEventKey and event.keycode==KEY_F7 and event.pressed and not event.echo:
+		fx.geometry = not fx.geometry
+		hero.art.debug = fx.geometry
+		for foe in foes:
+			foe.art.queue_redraw()
 	if event is InputEventKey and event.keycode==KEY_K and event.pressed and not event.echo:
 		clean_view = not clean_view
 		shake = 0.0
@@ -455,6 +465,7 @@ func use(key: String) -> void:
 		else:
 			say(blocked(key))
 	else:
+		hero.healing = 0
 		mode = "travel"
 		destination = key
 		ride = District.rule(current,key)=="lift"
@@ -511,6 +522,7 @@ func _physics_process(delta: float) -> void:
 	_track(delta)
 
 func die() -> void:
+	hero._cancel()
 	mode = "dead"
 	transition = 1.8
 

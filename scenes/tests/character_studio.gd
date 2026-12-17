@@ -95,6 +95,9 @@ func _ready() -> void:
 	stage.add_child(old)
 	_show_room()
 	refresh()
+	if "--vial" in OS.get_cmdline_user_args():
+		focus()
+		choose("drink")
 	get_window().title = "Project Cathedral  |  Character Studio"
 
 func _show_room() -> void:

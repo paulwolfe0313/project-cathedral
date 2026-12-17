@@ -1,6 +1,6 @@
 # Boss design | Five encounters worth returning to
 
-> **Phase 2 implementation** · Pell and the Antler are playable at fixed stats. The current Antler uses a reflected eruption, a delayed charge, a broken ring of spikes and a drainable pier. The overhead needle fan, grapple, mural and crafting drops remain proposals. See the [playtest guide](PLAYTEST.md) for the current build. The original design notes follow.
+> **Phase 3C** · [Both live encounters](ENEMY_STUDIO.md) use layered masters, authored contact and second-phase head ornaments. Pell has closing shears, a chop, wax pools and paired severable wicks. The Antler has a reflected eruption, a delayed rush, an open ring of tines, a six-needle fan and a drainable pier. The grapple, wax-block shield, mural and crafting drops below remain proposals.
 
 **Proposal** · No boss is implemented. The live [ward](../scripts/ward.gd) is a stationary hazard. The first two designs below belong to the proposed slice. The others test what the framework must eventually allow.
 

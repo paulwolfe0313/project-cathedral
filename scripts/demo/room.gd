@@ -6,6 +6,14 @@ const Ornament := preload("ornament.gd")
 const Air := preload("atmosphere.gd")
 var props := preload("interactions.gd").new()
 var game
+static var vaults := {}
+
+static func warm() -> void:
+	if vaults.is_empty():
+		for key in District.ROOMS:
+			vaults[key] = load("res://assets/environment/vaults/"+key+".png")
+
+var baking := false
 var drained := false
 var id: String
 var spec: Dictionary
@@ -15,7 +23,8 @@ var ladders: Array
 var marks: Dictionary
 var pits: Array[Rect2] = []
 
-func build(session, key: String) -> void:
+func build(session, key: String, bake:=false) -> void:
+	baking = bake
 	game = session
 	id = key
 	spec = District.ROOMS[id]
@@ -23,17 +32,29 @@ func build(session, key: String) -> void:
 	ground = int(dim.y)-80
 	marks = spec.marks
 	ladders = spec.ladders
-	var backdrop := Ornament.new()
-	backdrop.z_index = -4
-	add_child(backdrop)
-	add_child(props)
-	var air := Air.new()
-	air.z_index = 2
-	add_child(air)
-	for x in range(50,int(dim.x),BAY):
-		_mount(x,ground-91)
-		if ground>590:
-			_mount(x,ground-396)
+	if baking:
+		var backdrop := Ornament.new()
+		backdrop.z_index = -4
+		add_child(backdrop)
+		props.free()
+	else:
+		warm()
+		var stone := Sprite2D.new()
+		stone.centered = false
+		stone.texture = vaults[id]
+		stone.texture_filter = TEXTURE_FILTER_NEAREST
+		var blend := CanvasItemMaterial.new()
+		blend.blend_mode = CanvasItemMaterial.BLEND_MODE_PREMULT_ALPHA
+		stone.material = blend
+		add_child(stone)
+		add_child(props)
+		var air := Air.new()
+		air.z_index = 2
+		add_child(air)
+		for x in range(50,int(dim.x),BAY):
+			_mount(x,ground-91)
+			if ground>590:
+				_mount(x,ground-396)
 	var start := 0
 	for gap in spec.gaps:
 		_stone(Rect2(start,ground,gap[0]-start,118))
@@ -79,6 +100,8 @@ func near(p: Vector2) -> String:
 	return result
 
 func _draw() -> void:
+	if not baking:
+		return
 	rng.seed = hash(id)
 	box(0,-200,dim.x,dim.y+400,Color(Color(spec.tint).darkened(0.8),0.21))
 	for x in range(50-BAY,int(dim.x)+BAY,BAY):

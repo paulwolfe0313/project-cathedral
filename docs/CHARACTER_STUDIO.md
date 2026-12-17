@@ -1,5 +1,7 @@
 # The Wanderer | Character Studio
 
+> **Phase 3C** · Pass `-- --vial` to open the focused drinking action, or cycle to `drink`. The 56 px rig switches to [the separate Vial master](../art_source/characters/soldier/amber_vial.aseprite) for this action. Use N and Shift N around cel 15 to inspect contact. For enemy clips and disposable bouts, see [Enemy Studio](ENEMY_STUDIO.md).
+
 The approved 56 px Wanderer appears in [The Held Sea](../scenes/demo/pilgrimage.tscn) with F5. Run the [studio](../scenes/tests/character_studio.tscn) with F6 for a disposable session. The [motion guide](MOTION.md) covers current animation, captures, contact timing and the Fallen Sentinel.
 
 ## Review at native scale first

@@ -29,7 +29,12 @@ var heavy := false
 var airborne := false
 var struck := {}
 var charge := 0.0
+@export_range(0.6,2.5,0.05) var drink_duration := 1.30
+const SIP := 14.0/26.0
 var healing := 0.0
+var consumed := false
+var amber := 0.0
+var inspect_safe := false
 var last_roll := 0.0
 var landed := 0.0
 
@@ -57,7 +62,7 @@ func active_contact() -> bool:
 	return progress>=0.30 and progress<=0.63
 
 func hit(amount: int, direction: int) -> void:
-	if invulnerable > 0 or not game.playing():
+	if inspect_safe or invulnerable > 0 or not game.playing():
 		return
 	var taken := maxi(2,amount-defense)
 	health = maxi(0,health-taken)
@@ -121,7 +126,7 @@ func _attack_step(delta: float) -> void:
 	game.break_seal()
 	var area := blade()
 	for foe in game.foes:
-		if foe.hp<=0 or struck.has(foe) or not blade_touches(foe.hurtbox(),area):
+		if foe.hp<=0 or struck.has(foe) or not foe.touched_by(self,area):
 			continue
 		struck[foe] = true
 		foe.receive(swing_damage,stagger_power*(2.8 if heavy else (1.7 if combo==3 else 1.0)))
@@ -129,11 +134,10 @@ func _attack_step(delta: float) -> void:
 
 func _combat(delta: float, floor_now: bool) -> void:
 	if floor_now and Input.is_action_just_pressed("drink") and flasks>0 and health<max_hp:
-		flasks -= 1
-		health = mini(max_hp,health+flask_value)
-		healing = 0.45
+		healing = drink_duration
+		consumed = false
 		charge = 0
-		game.fx.burst(position-Vector2(0,20),Color("8cffbe"))
+		attack_buffer = 0
 	elif charge>0:
 		charge = minf(0.77,charge+delta)
 		if not Input.is_action_pressed("power") or charge>=0.77:
@@ -143,7 +147,20 @@ func _combat(delta: float, floor_now: bool) -> void:
 	elif attack_buffer>0:
 		_strike(0.0)
 
+func sip(delta: float) -> void:
+	amber = maxf(0,amber-delta)
+	if healing<=0:
+		return
+	healing = maxf(0,healing-delta)
+	if not consumed and 1.0-healing/drink_duration+0.00001>=SIP:
+		consumed = true
+		if health>0 and health<max_hp and flasks>0:
+			flasks -= 1
+			health = mini(max_hp,health+flask_value)
+			amber = 0.54
+
 func place(at: Vector2) -> void:
+	amber = 0
 	_cancel()
 	position = at
 	velocity = Vector2.ZERO
@@ -170,10 +187,11 @@ func _physics_process(delta: float) -> void:
 		return
 	var axis := Input.get_axis("move_left","move_right")
 	var vertical := Input.get_axis("north","south")
-	for field in ["rolling","invulnerable","hurt","recovery","dropping","jump_buffer","grace","combo_window","attack_buffer","healing","last_roll","landed"]:
+	for field in ["rolling","invulnerable","hurt","recovery","dropping","jump_buffer","grace","combo_window","attack_buffer","last_roll","landed"]:
 		set(field,maxf(0,get(field)-delta))
+	sip(delta)
 	var jump := Input.is_action_just_pressed("jump")
-	if Input.is_action_just_pressed("attack"):
+	if healing<=0 and Input.is_action_just_pressed("attack"):
 		attack_buffer = 0.22
 	_attack_step(delta)
 	var floor_now := is_on_floor() and dropping == 0
@@ -214,12 +232,14 @@ func _physics_process(delta: float) -> void:
 	elif rolling > 0:
 		velocity.x = facing * (235+144*rolling/ROLL_TIME)
 	else:
-		var sprint := Input.is_action_pressed("stride") and not exhausted and absf(axis)>0.1
+		var sprint := healing<=0 and Input.is_action_pressed("stride") and not exhausted and absf(axis)>0.1
 		if sprint and floor_now:
 			_spend(21*delta)
 		var speed := RUN if sprint else (73.0 if Input.is_action_pressed("step") else WALK)
 		speed *= move_factor
-		if swinging>0 or charge>0 or healing>0:
+		if healing>0:
+			speed = 0
+		elif swinging>0 or charge>0:
 			speed *= 0.28
 		var accel := 1860 if axis == 0 else 1450
 		velocity.x = move_toward(velocity.x,speed*axis,accel*delta)

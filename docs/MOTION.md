@@ -1,5 +1,7 @@
 # Motion review | The Held Sea
 
+> **Phase 3C** · [Enemy Studio and the Amber Vial](ENEMY_STUDIO.md) supersede the earlier drinking, enemy and timing notes. The original 56 px movement and sword masters remain the production reference.
+
 ## Play and inspect
 
 F5 starts [Pilgrimage](../scenes/demo/pilgrimage.tscn). Enter or Xbox A selects the highlighted option. **New Game in an ordinary launch can replace the active slot.** For a disposable run, pass `-- --trial` after the engine arguments. This sets the save path to an empty string before the title loads. Check the window title for “No saves”. The [controls guide](PLAYTEST.md) lists the existing bindings. Use K to suppress impact particles, damage numbers, hit tints, charge glow and camera shake. Combat hit-stop, dangerous projectiles and enemy warnings stay readable. The former generic arc has been removed.
@@ -17,7 +19,7 @@ The [editable motion set](../art_source/characters/soldier/motion_56.aseprite) b
 | Ground travel | Alt step at 73 px/s, ordinary walk at 143, Shift sprint at 230. Actual horizontal displacement after collision advances a 40, 56 or 80 px stride. The nearest of 20 samples supplies both legs. Correct only the support leg for the remaining pixel rounding during stance. Reverse the phase on a turn. Zero motion at a wall selects idle. |
 | Air and ladder | Vertical velocity selects jump, apex and fall. Ground contact adds up to 150 ms of compression, shorter while moving. Signed vertical displacement advances ladder poses in either direction and holds still on a rung. |
 | Roll, hit, death | Roll follows the 320 ms timer. A valid hit cancels the edge and selects hurt. Death follows the session transition and holds its last frame until respawn. |
-| Charge and flask | Use the controller’s 770 ms and 450 ms timers. When moving, the sampled step replaces the lower body and its sockets together. No visual root motion is added. |
+| Charge and flask | The 770 ms charge can use traveling support feet. The 56 px Vial action plants the feet for 1.30 s by default. Cel 15 restores health and consumes one charge. |
 | Light chain | Cross-cut, return cut, thrust. Nominal actions last 276, 276 and 370 ms divided by attack speed. |
 | Heavy, up and aerial | The heavy release lasts 510 ms before speed modifiers. Up selects rise. Down in air selects plunge. Neutral airborne strikes share the air cut. The same directional rules apply to heavy variants. |
 
@@ -25,9 +27,9 @@ On each strike tick the controller decrements its timer, samples the pose **befo
 
 [SoldierRig](../scripts/player/soldier/soldier_rig.gd) keeps the 16 × 54 movement body fixed. Incoming areas follow anatomy and exclude cosmetic extensions. A turned torso replaces the breastplate with the back surface. The rear depth group carries far equipment, and the foreground glove covers the grip. Hidden socket planes preserve all 19 markers even if two coincide. Each moving blade has a dedicated tip guide. The inventory uses the Wanderer, Vigil and Warden for unarmored, coat and plate. Keeper's Blade uses the levy sword, Wick Shears the steel silhouette, Sluice Greatsword and Mirror Tine the Vesper silhouette. Tally Knife has a shorter fourth blade. Reach differences adjust the grip-relative horizontal projection and contact tip together. The ten-slot fitting inventory, jewelry bonuses and two shields remain local to Studio. Shields have no guard action.
 
-## First enemy pass
+## Archived Phase 3B enemy pass
 
-The [Fallen Sentinel](../art_source/characters/enemies/fallen_sentinel.aseprite) appears twice in Wax Market, once in Rope Loft, twice in Sump Stairs and once in Countercourt. The narrow ember slit, folded wine mantle and broad cleaver distinguish it from the hero. Its [58 saved poses](../tools/aseprite/create_sentinel.lua) cover idle, march, tell, strike, recovery, hurt and defeat. A 40 px travel cycle serves patrol and pursuit. [OpponentArt](../scripts/demo/opponent_art.gd) uses the [generated SpriteFrames](../assets/characters/enemies/fallen_sentinel_frames.tres) with duration-weighted samples. The first 53 ms of the cut overlap the end of the warning to bring the blade forward by the first damage check. The AI still owns its rectangular hit zone, 490 ms tell, 250 ms strike, 730 ms recovery, 290 ms stagger and 550 ms defeat.
+The [original Sentinel](../art_source/characters/enemies/fallen_sentinel.aseprite) remains available for the Phase 3B plates. The [live Sentinel](../art_source/characters/enemies/watch/sentinel.aseprite) builds on its saved idle and march cels. The [shared motion cursor](../scripts/demo/foe_motion.gd) now supplies the animated weapon segment and posed hurt regions for regulars and bosses.
 
 Proposed order for the next work is Wick Archer for the draw and release cue, Hollow Guardian for shield and heavy recovery, Pell for the mandatory boss cuts and wax tells, then Antler for the quadruped rush and root attack. Follow with distinct reward weapon silhouettes, interaction hands, cloth and room props.
 

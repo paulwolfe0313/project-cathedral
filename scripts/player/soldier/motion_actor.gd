@@ -143,6 +143,7 @@ func _animate(delta: float,travel: Vector2) -> void:
 	landing = maxf(0.0,landing-delta)
 	art.stretch = 1
 	art.ink_shadow = floor_now
+	art.glow_enabled = not game.clean_view
 	art.scale.x = facing
 	art.modulate = Color(1.75,1.1,1.1) if hurt>0 and not game.clean_view else Color.WHITE
 	if art.rig.index!=1:
@@ -157,8 +158,8 @@ func _animate(delta: float,travel: Vector2) -> void:
 		if charge>0:
 			art.sample("charge",charge/0.77)
 		else:
-			art.sample("drink",1.0-healing/0.45)
-		if floor_now and absf(travel.x)>0.015:
+			art.sample("drink",1.0-healing/drink_duration)
+		if charge>0 and floor_now and absf(travel.x)>0.015:
 			_travel_pose(travel.x,"step",true)
 	elif not ladder.is_empty():
 		climbing = fposmod(climbing-travel.y/40.0,1.0)

@@ -12,9 +12,15 @@ const RED := Color("842e3c")
 const TABS := ["Inventory","Character","Rose Window","Map","Controls"]
 @onready var game := get_parent().get_parent()
 var clock := 0.0
+var displayed_health := 0.0
 
 func _process(delta: float) -> void:
 	clock += delta
+	var hero = game.hero
+	if hero.amber>0 and displayed_health<hero.health:
+		displayed_health = move_toward(displayed_health,hero.health,delta*hero.max_hp*2.8)
+	else:
+		displayed_health = hero.health
 	position = ((get_viewport_rect().size-Vector2(640,360))*0.5).floor()
 	queue_redraw()
 
@@ -81,7 +87,7 @@ func _bar(x: int,y: int,w: int,h: int,ratio: float,c: Color) -> void:
 
 func _play() -> void:
 	var p = game.hero
-	_bar(37,14,129,8,float(p.health)/p.max_hp,Color("cc3446"))
+	_bar(37,14,129,8,displayed_health/p.max_hp,Color("cc3446").lerp(OCHRE,p.amber))
 	_bar(37,27,110,5,p.stamina/p.max_sp,Color("36af8f"))
 	gem(23,23,15,BACK)
 	gem(23,23,13,OCHRE)

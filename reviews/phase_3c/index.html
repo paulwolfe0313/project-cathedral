@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project Cathedral · The Watch</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#f2c080;--sea:#8bd1c4;--low:#adb6c7;--fine:#313848}
+body{margin:0;background:#10131c;color:#f2eddf;font:16px/1.55 'Segoe UI',sans-serif}
+main{max-width:1420px;margin:auto;padding:28px 4vw 70px}
+h1,h2,h3,p{margin:0}h1,h2{font:normal clamp(32px,4.5vw,62px)/1.15 Georgia,serif}
+h2{font-size:clamp(24px,2.8vw,42px);margin:12px 0 20px}
+header,footer,.links,.counts{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+header{border-bottom:1px solid var(--fine);padding-bottom:21px;margin-bottom:23px}
+small,figcaption,.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:.15em;font:600 12px/1.7 'Segoe UI',sans-serif;letter-spacing:.14em}
+p{color:var(--low);max-width:82ch}a{color:var(--sea);text-underline-offset:4px}
+img{display:block;width:100%;image-rendering:pixelated}figure{margin:0}
+figcaption{margin-top:8px}section{margin-top:48px}
+#actors{margin:18px 0;display:flex;gap:7px;flex-wrap:wrap}
+button{cursor:pointer;color:#dae0ea;background:#191f2c;border:1px solid var(--fine);border-radius:3px;padding:7px 13px;font:inherit;font-size:14px}
+button:hover,button:focus-visible{border-color:var(--gold)}button[aria-pressed=true]{color:#1d1411;background:var(--gold)}
+#study{background:#181d29;display:grid;grid-template-columns:1.65fr 1fr;align-items:center;gap:0}
+article{padding:22px 30px}#study h2{font-size:34px}#study p{font-size:15px}
+.counts{justify-content:flex-start;gap:16px;border-top:1px solid var(--fine);border-bottom:1px solid var(--fine);padding:12px 0;margin:20px 0;color:var(--low);font-size:13px}
+.counts b{font:22px Georgia;color:var(--gold)}.links{justify-content:flex-start;gap:14px;font-size:14px}
+.rooms{display:grid;grid-template-columns:1fr 1fr;gap:24px 16px}
+#sheet{display:block;max-width:800px;margin:20px auto 0}
+summary{cursor:pointer;color:var(--gold);padding:12px 0}
+details{border-bottom:1px solid var(--fine)}
+footer{margin-top:44px;border-top:1px solid var(--fine);padding-top:20px;color:var(--low);font-size:13px}
+@media(max-width:830px){.rooms,#study{grid-template-columns:1fr}article{padding:20px}main{padding:20px}}
+</style>
+<main>
+<header><small>PROJECT CATHEDRAL &nbsp; / &nbsp; PHASE 3C</small><div class="links"><a href="#motion">Motion</a><a href="#rooms">Rooms</a><a href="#tools">Inspection</a></div></header>
+<h1>The Cathedral Watch</h1>
+<p>Eight enemies, two bosses and the 56-pixel Wanderer on a shared ground line. Open any image to see it at full resolution.</p>
+<figure style="margin-top:22px"><a href="lineup.png"><img src="lineup.png" alt="Wanderer and ten opponents on a two-times height chart"></a>
+<figcaption>2× scale &nbsp; / &nbsp; Distinct frames and tags under each opponent</figcaption></figure>
+<section id="motion">
+<small>01 &nbsp; / &nbsp; Motion study</small>
+<nav id="actors" aria-label="Choose a character"></nav>
+<div id="study"><a id="play"><img id="movie" alt=""></a><article>
+<small id="area"></small><h2 id="name"></h2><p id="desc"></p>
+<div class="counts" id="counts"></div>
+<div class="links"><a id="gif">Recording</a><a id="slow" href="drink_slow.gif">Quarter speed</a><a id="plate">Pose sheet</a><a id="master">Aseprite master</a></div>
+</article></div>
+<details><summary>Expand the selected pose sheet</summary><a id="sheet"><img id="poses" alt=""></a></details>
+<p style="margin-top:14px;font-size:14px">Godot gameplay at 640 × 360. The combat reels use isolated encounters, simulated input and an invulnerable player. The boss reels join excerpts from both phases. GIF playback uses a reduced color palette. The pose sheets retain the source pixels.</p>
+</section>
+<section id="rooms"><small>02 &nbsp; / &nbsp; World</small><h2>Populated rooms</h2><div class="rooms">
+<figure><a href="room_market.png"><img src="room_market.png" alt="Wax Market"></a><figcaption>Wax Market</figcaption></figure>
+<figure><a href="room_court.png"><img src="room_court.png" alt="Countercourt"></a><figcaption>Countercourt</figcaption></figure>
+<figure><a href="room_sump.png"><img src="room_sump.png" alt="Sump Stairs"></a><figcaption>Sump Stairs</figcaption></figure>
+<figure><a href="room_loft.png"><img src="room_loft.png" alt="Rope Loft"></a><figcaption>Rope Loft</figcaption></figure>
+<figure><a href="room_cell.png"><img src="room_cell.png" alt="Saintless Cell"></a><figcaption>Saintless Cell</figcaption></figure>
+<figure><a href="room_nave.png"><img src="room_nave.png" alt="Hollow Nave"></a><figcaption>Hollow Nave</figcaption></figure>
+</div></section>
+<section id="tools"><small>03 &nbsp; / &nbsp; Inspection</small><h2>Enemy Studio</h2>
+<div class="rooms"><figure><a href="studio.png"><img src="studio.png" alt="Enemy Studio comparison"></a><figcaption>Shared scale</figcaption></figure><figure><a href="geometry.png"><img src="geometry.png" alt="Thrust contact and vulnerability overlay"></a><figcaption>Active reach</figcaption></figure></div></section>
+<footer><a href="../../docs/ENEMY_STUDIO.md">Controls, production notes and tests</a><span>Project Cathedral &nbsp; / &nbsp; Godot 4.8 · GL Compatibility</span></footer>
+</main>
+<script>
+const data=[["drink","The Amber Vial",26,26,1,"The Wanderer","Watch the off hand move from belt to mouth. Frame 15 restores health and spends the charge."],["sentinel","Fallen Sentinel",121,150,16,"Wax Market","A cautious guard raises its damaged sword before a cut and a return stroke."],["archer","Wick Archer",135,154,16,"Wax Market","The sight line locks before the string snaps forward. Close in to force a bow strike."],["guardian","Hollow Guardian",139,154,16,"Saintless Cell","Watch the mace head on the downswing. Jump the ground wave and punish the recovery from behind."],["penitent","Drowned Penitent",161,178,18,"Sump Stairs","A submerged figure rises into a hook slash, a lunge or a grab that pulls inward."],["halberdier","Cathedral Halberdier",139,154,16,"Countercourt","Slip inside the head of the polearm. Close hits build stagger faster."],["sister","Veiled Sister",116,170,17,"Saintless Cell","A raised hand announces a spell. Get close to provoke a blink, then strike on reappearance."],["hound","Carrion Hound",117,154,16,"Sump Stairs","The shoulders drop before the leap. Pack members wait for each other’s attack windows."],["wraith","Bell Wraith",111,154,16,"Rope Loft","The bell mask floats above its hem. A sonic bolt precedes a committed dash and a brief disappearance."],["pell","Pell, Keeper of Wicks",181,196,19,"Kiln Chapel","Look for the low closing cut, overhead chop and burning crown. Normal attacks can sever the trailing wicks."],["antler","The Antler Below",164,212,20,"Mirror Weir","Read the water before the eruption and the lowered tines before the rush. The brass pin can stop a charge at the pier."]]
+const el=id=>document.getElementById(id)
+function show(i){
+ const [id,title,unique,n,tags,room,about]=data[i]
+ el('area').textContent=room
+ el('name').textContent=title
+ el('desc').textContent=about
+ el('counts').innerHTML='<span><b>'+unique+'</b> distinct</span><span><b>'+n+'</b> frames</span><span><b>'+tags+'</b> tags</span>'
+ el('play').href=el('gif').href=el('movie').src=id+'.gif'
+ el('movie').alt=title+' gameplay recording'
+ el('slow').hidden=i!==0
+ el('sheet').href=el('plate').href=el('poses').src='poses_'+id+'.png'
+ el('poses').alt=title+' pose sheet'
+ el('master').href='../../art_source/characters/'+(i?'enemies/watch/'+id:'soldier/amber_vial')+'.aseprite'
+ Array.from(el('actors').children).forEach((node,j)=>node.setAttribute('aria-pressed',String(i===j)))
+}
+data.forEach(([key,name],i)=>{
+ const button=document.createElement('button')
+ button.textContent=name.split(',')[0]
+ button.onclick=()=>show(i)
+ el('actors').appendChild(button)
+})
+show(0)
+</script>
+</html>

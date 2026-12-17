@@ -35,6 +35,7 @@ func run() -> void:
 	check(p.health==62 and p.velocity.x>0,"damage and recoil")
 	await wait_ticks(26)
 	await tap("drink")
+	await wait_ticks(ceilf(p.drink_duration*p.SIP*60))
 	check(p.health==100 and p.flasks==2,"flask recovery")
 	g.enter("market","nave")
 	var foe = g.foes[0]

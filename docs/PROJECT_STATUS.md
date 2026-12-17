@@ -1,5 +1,15 @@
 # Project Cathedral | Repository status
 
+## Phase 3C · Enemy population and healing · 17 December 2026
+
+The approved 56 px Wanderer sets the production standard for new humanoids. The [review gallery](../reviews/phase_3c/index.html) covers all eight regular enemies, both bosses and the Amber Vial. [Enemy Studio](ENEMY_STUDIO.md) lists the active editable masters, controls, contact sheets, publishing workflow, profiling data and open issues. Work began from clean revision `90f031a`. Startup, renderer, room geometry, player movement artwork and the v1 save schema are unchanged.
+
+- [The Held Sea](../scenes/demo/pilgrimage.tscn) has 28 placements across eight rooms, including ambushes along the Sump approach to Mirror Weir. The player drinks with F or LT. Restoration and consumption happen on cel 15 of 26. Character Studio accepts `-- --vial`.
+- In [Enemy Studio](../scenes/tests/enemy_studio.tscn), use arrows to select the enemy and animation, G for geometry and P for an isolated fight. The ten active enemy masters live under [enemies/watch](../art_source/characters/enemies/watch/). Earlier unversioned drafts are preserved separately.
+- Godot 4.8 Stable passed 400 checks in 14 suites including the 287 earlier checks. Import and trial startup completed without warnings. Aseprite re-export preserved all 170 compared character-file hashes. The progression tests use a private disposable slot.
+- The capped GL run averaged approximately 60 FPS per room, with a 45.3 ms Sump spike. The uncapped Market first frame measured 20.45 ms after atlas packing and static stone baking. Preserve the editable artwork and rebuild the vault textures after geometry changes.
+- Next review priorities are controller feel, attack readability and foot placement at native scale, remaining shared spell poses and intermittent frame spikes. The notes below record earlier milestones.
+
 ## Phase 3B · Live character motion · 17 December 2026
 
 The owner approved the 56 px soldier. [The Held Sea](../scenes/demo/pilgrimage.tscn) and [Character Studio](../scenes/tests/character_studio.tscn) now share [the animated actor](../scripts/player/soldier/motion_actor.gd). The starting scene path, 640 × 360 viewport, GL Compatibility, save format and reference course remain unchanged. This pass began at clean revision `f86c050`. The earlier approval notes below record prior decisions.
