@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/tests/environment_studio.gd" id="1_walk"]
+
+[node name="EnvironmentStudio" type="Node"]
+script = ExtResource("1_walk")
+
+[node name="Guide" type="CanvasLayer" parent="."]
+layer = 61
+
+[node name="Overlay" type="Control" parent="Guide"]
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2

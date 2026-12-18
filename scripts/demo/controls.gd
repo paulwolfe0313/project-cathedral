@@ -7,6 +7,7 @@ static func install() -> void:
 		["south", KEY_S, JOY_BUTTON_DPAD_DOWN, JOY_AXIS_LEFT_Y, 1.0],
 		["stride", KEY_SHIFT, JOY_BUTTON_LEFT_SHOULDER],
 		["step", KEY_ALT, JOY_BUTTON_LEFT_STICK],
+		["grip", KEY_V, -1],
 		["use", KEY_E, JOY_BUTTON_Y],
 		["critical", KEY_Q, JOY_BUTTON_RIGHT_STICK],
 		["power", KEY_R, -1, JOY_AXIS_TRIGGER_RIGHT, 1.0],

@@ -1,0 +1,27 @@
+{ "frames": [
+   {
+    "filename": "weir.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 1076, "h": 402 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 1076, "h": 402 },
+    "sourceSize": { "w": 1076, "h": 402 },
+    "duration": 100
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.7-x64",
+  "image": "weir.png",
+  "format": "RGBA8888",
+  "size": { "w": 1076, "h": 402 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "weir", "from": 0, "to": 0, "direction": "forward", "color": "#000000ff" }
+  ],
+  "layers": [
+   { "name": "Sunken crossing", "opacity": 255, "blendMode": "normal" },
+   { "name": "The antler trees", "opacity": 255, "blendMode": "normal" }
+  ]
+ }
+}

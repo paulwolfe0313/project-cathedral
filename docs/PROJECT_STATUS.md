@@ -1,5 +1,15 @@
 # Project Cathedral | Repository status
 
+## The Held Sea · World and audio pass · 17 December 2026
+
+Read the [world review](HELD_SEA.md) and [audio pipeline](AUDIO_PIPELINE.md). The workstation has a private gallery at `reviews/held_sea/index.html`. The project still starts at Pilgrimage in GL Compatibility at 640 × 360. The original prototype, character and enemy masters, room links, attack timing and save format are intact. The work began on `b210dfb`. A pre-overhaul copy outside the checkout verified 576 files.
+
+- Eight playable locations now use 26 new layered Aseprite masters with synchronized texture and JSON exports. Regional wind, rain, shelter, moving water, lighting, surface reactions and an optional V grip in Countercourt are active. Both studios are independent trial scenes.
+- The private library contains 313 effects and 21 music files. All 334 imported MP3s decoded in Godot. The game has local playback only. Keep the generated audio, private review media and credentials outside Git distribution.
+- The pass reserves 45,543 of 50,000 credits including the integration allowance. Successful effects reported 5,036 billing units. Music and rejected attempts returned no billing figure. Generation is closed for this pass.
+- 499 existing headless checks, 85 new headless checks, 56 graphical and mouse checks and seven real-time mixer checks passed. The final 60 FPS profile averaged 60.07–60.10 FPS across eight rooms on Intel Graphics, with a 22.83 ms slowest warm frame. A physical gamepad and native 1440p remain unverified.
+- Next review the mix by ear, both boss joins, the shelter transition, movement across the shallow and deep water and the revised environmental art at native scale. Prioritize remaining cold entry hitches. See the field guide for performance, reproduction steps, reuse of props and audio, and limitations.
+
 ## Phase 3D and 4A · Combat and interface · 17 December 2026
 
 Start with the [combat and interface field guide](VESPER.md), [playtest controls](PLAYTEST.md) and [native gallery](../reviews/phase_4a/index.html). Work started from clean `a9aeb80`. A verified recovery copy outside Git contains all 376 project files in the preservation set. The existing Pilgrimage startup path, original prototype, renderer and 640 × 360 game resolution remain intact.

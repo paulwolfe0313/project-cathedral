@@ -80,9 +80,9 @@ func place(at: Vector2) -> void:
 	art.sample("idle",0)
 	sync_equipment()
 
-func hit(amount: int,direction: int) -> void:
+func hit(amount: int,direction: int,source: String="strike",at:=Vector2.INF,speed:=220.0) -> void:
 	var previous := health
-	super.hit(amount,direction)
+	super.hit(amount,direction,source,at,speed)
 	if health<previous:
 		art.stretch = 1
 		art.sample("death" if health<=0 else "hurt",0)
@@ -125,6 +125,7 @@ func _travel_pose(dx: float,gait: String,carry:=false) -> void:
 	if last_face!=facing:
 		stride_phase = fposmod(0.5-stride_phase,1.0)
 	last_face = facing
+	var old_foot := floori(stride_phase*2)
 	var distance: float = CYCLES[gait]
 	stride_phase = fposmod(stride_phase+dx*facing/distance,1.0)
 	# Sample at the nearest of the 20 authored steps, preserving the true
@@ -135,6 +136,8 @@ func _travel_pose(dx: float,gait: String,carry:=false) -> void:
 	else:
 		art.sample(gait,nearest)
 	art.rig.plant(art.pose,gait,stride_phase,distance)
+	if is_on_floor() and old_foot!=floori(stride_phase*2) and dx*facing>0:
+		game.foley.step(self,gait)
 
 func _animate(delta: float,travel: Vector2) -> void:
 	var floor_now := is_on_floor() and ladder.is_empty() and dropping<=0
@@ -194,6 +197,10 @@ func _physics_process(delta: float) -> void:
 	sync_equipment()
 	if not game.playing():
 		return
+	if game.room.world and game.room.world.rope and game.room.world.rope.move_rider(self,delta):
+		art.sample("ladder",fposmod(game.room.world.clock*.38,1))
+		return
 	var before := position
 	super._physics_process(delta)
 	_animate(delta,position-before)
+	game.foley.motion(self,delta)

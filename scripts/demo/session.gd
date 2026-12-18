@@ -6,6 +6,11 @@ const Controls = preload("controls.gd")
 @onready var hero := $Knight
 @onready var camera: Camera2D = $Camera
 @onready var hud := $HUD/Display
+# Studio fixtures can replace the session script before it enters the tree.
+@onready var sound := preload("res://scripts/audio/sound_stage.gd").new()
+var foley := preload("res://scripts/audio/foley.gd").new()
+var approach := preload("res://scripts/world/approach.gd").new()
+@onready var orchestra := preload("res://scripts/audio/orchestra.gd").new()
 var room
 var current := ""
 var flags := {}
@@ -112,6 +117,8 @@ func award(key: String) -> void:
 		items.append(key)
 	say("Found   /   "+Gear.ITEMS[key][1])
 	found = key
+	sound.one("take")
+	if key in ["plate","tine","shears","great"] and not victory_delay: orchestra.sting("relic")
 
 func equip(key: String) -> void:
 	if not items.has(key):
@@ -136,6 +143,8 @@ func equip(key: String) -> void:
 		cursor = maxi(0,cursor-1)
 		say("Used   /   "+entry[1])
 	else:
+		if slot=="weapon": sound.one("draw_sword",null,-3 if gear[slot]==key else 0,.78 if gear[slot]==key else 1.05)
+		else: sound.one("plate" if key=="plate" else "mail")
 		gear[slot] = "" if gear[slot]==key else key
 		say(("Removed" if gear[slot]=="" else "Equipped")+"   /   "+entry[1])
 	Gear.apply_build(self)
@@ -149,6 +158,7 @@ func increase(i: int) -> void:
 	else:
 		brass -= price()
 		attributes[i] += 1
+		orchestra.sting("level")
 		Gear.apply_build(self)
 		hero.rest()
 		say("LEVEL %d   /   %s +1    •    +1 point" % [level(),Gear.ATTRIBUTES[i]])
@@ -161,6 +171,8 @@ func invest(key: String) -> void:
 		say("Earn points by leveling at a font")
 	else:
 		skills.append(key)
+		sound.one("rose")
+		orchestra.sting("skill")
 		Gear.apply_build(self)
 		save_now()
 		say("Lit   /   "+Gear.NODES[key][0])
@@ -236,6 +248,7 @@ func _populate() -> void:
 func defeated(foe) -> void:
 	fallen[foe.uid] = true
 	brass += foe.base[7]
+	sound.one("coin",foe.global_position,-6)
 	if foe.boss:
 		flags["boss."+foe.uid] = true
 		cleared = foe.kind
@@ -251,6 +264,10 @@ func defeated(foe) -> void:
 func _ready() -> void:
 	if save_path==Chronicle.SAVE and (Chronicle.review_run() or get_tree().current_scene!=self):
 		save_path = ""
+	add_child(sound)
+	add_child(orchestra)
+	orchestra.bind(self)
+	foley.game = self
 	Controls.install()
 	# The small deduplicated pages are shared by every instance and room.
 	for kind in Opponent.TITLES:
@@ -282,8 +299,13 @@ func _input(event: InputEvent) -> void:
 	elif event is InputEventKey or event is InputEventMouseButton or event is InputEventMouseMotion:
 		use_pad = false
 
+func _exit_tree() -> void:
+	approach.release()
+
 func _process(_dt: float) -> void:
+	approach.update()
 	hero.visible = mode not in ["title","confirm"] and not (mode=="settings" and previous=="title")
+	orchestra.follow(visible and hero.visible and mode!="credits")
 
 func playing() -> bool:
 	return mode == "play" and freeze<=0 and not closing_menu
@@ -296,6 +318,8 @@ func say(message: String) -> void:
 func enter(place: String, anchor: String) -> bool:
 	if not District.ROOMS.has(place) or not District.ROOMS[place].marks.has(anchor):
 		return false
+	sound.stop_spots()
+	foley.reset()
 	if room:
 		remove_child(room)
 		room.queue_free()
@@ -305,6 +329,7 @@ func enter(place: String, anchor: String) -> bool:
 	room.name = "Room"
 	room.build(self,place)
 	add_child(room)
+	if hud.prefs: hud.prefs.apply_region(room.world)
 	_populate()
 	hero.place(room.marks[anchor]-Vector2(0,0.25))
 	hero.facing = 1 if hero.position.x < room.dim.x*0.55 else -1
@@ -318,6 +343,7 @@ func enter(place: String, anchor: String) -> bool:
 	intro = 2.1
 	notice_time = 0
 	_track(0,true)
+	approach.plan(self)
 	return true
 
 func blocked(key: String) -> String:
@@ -361,6 +387,8 @@ func use(key: String) -> void:
 		return
 	if key == "font":
 		bound = current
+		sound.one("font")
+		orchestra.sting("rest")
 		fallen.clear()
 		enter(current,"font")
 		hero.rest()
@@ -369,26 +397,32 @@ func use(key: String) -> void:
 		book(1,true)
 		say("Font bound   /   Health and flasks restored")
 	elif key == "bell":
+		sound.one("bell")
 		high = not high
 		say("HIGH   /   Lower culvert clear" if high else "LOW   /   Upper walk clear")
 	elif not District.ROOMS.has(key):
+		sound.one("chest",hero.global_position)
 		flags["loot."+key] = true
 		award(key)
 	elif blocked(key) != "":
 		var rule := District.rule(current,key)
 		if rule=="gate" and flags.has("loot.key"):
+			sound.one("lock")
+			sound.one("gate")
 			flags.gate = true
 			say("East gate unlocked")
 		elif rule=="lift" and current=="court":
 			flags.lift = true
 			say("Brake released   /   Loft lift available")
 		else:
+			sound.one("lock")
 			say(blocked(key))
 	else:
 		hero._cancel()
 		mode = "travel"
 		destination = key
 		ride = District.rule(current,key)=="lift"
+		sound.one("gear" if ride else "door")
 		transition = 1.25 if ride else 0.24
 		foot = hero.position
 	if mode!="travel":
@@ -397,6 +431,8 @@ func use(key: String) -> void:
 
 func break_seal() -> void:
 	if current=="loft" and not flags.has("seal") and hero.position.distance_to(room.marks.cell)<69:
+		sound.one("stonefall")
+		orchestra.sting("secret")
 		flags.seal = true
 		save_now()
 		room.props.queue_redraw()
@@ -419,7 +455,9 @@ func _physics_process(delta: float) -> void:
 				hero.rest()
 				enter(bound,"font")
 			else:
+				var first_visit := not seen.has(destination)
 				enter(destination,current)
+				if first_visit: orchestra.sting("region")
 				fade = 0.16
 				save_now()
 		return

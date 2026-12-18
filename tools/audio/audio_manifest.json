@@ -1,0 +1,52 @@
+{
+  "phase": "phase_5a1",
+  "model_id": "eleven_text_to_sound_v3",
+  "output_format": "mp3_44100_192",
+  "prompt_influence": 0.3,
+  "credits_per_second": 40,
+  "max_requests": 4,
+  "max_seconds": 10,
+  "max_credits": 400,
+  "sounds": [
+    {
+      "id": "sword_light_swing_01",
+      "event": "weapon.sword.light.swing",
+      "description": "Light longsword swing",
+      "category": "weapons/swords",
+      "duration_seconds": 1,
+      "prompt": "A realistic forged medieval steel longsword performing one fast horizontal slash through the air. Sharp controlled blade movement, subtle metallic resonance, convincing physical weight. Isolated professional video game sound effect. No impact, no music, no voices, no background ambience, no reverb.",
+      "loop": false,
+      "variations": 1
+    },
+    {
+      "id": "sword_impact_plate_01",
+      "event": "weapon.sword.impact.metal",
+      "description": "Sword against plate armor",
+      "category": "impacts/metal",
+      "duration_seconds": 1.5,
+      "prompt": "A powerful medieval steel sword striking a heavy steel knight's breastplate. Sharp metallic collision followed by a deep armored impact and short natural steel resonance. Realistic physical weight, cinematic medieval combat sound design. Single isolated impact. No voices, no music, no background ambience.",
+      "loop": false,
+      "variations": 1
+    },
+    {
+      "id": "arrow_impact_stone_01",
+      "event": "projectile.arrow.impact.stone",
+      "description": "Arrow striking stone",
+      "category": "impacts/stone",
+      "duration_seconds": 1.5,
+      "prompt": "A medieval arrow with an iron arrowhead violently striking a solid stone cathedral wall. Sharp stone impact, brief metallic deflection, wooden shaft vibration and a few small stone fragments falling. Single realistic isolated impact. No voices, no music, no background ambience.",
+      "loop": false,
+      "variations": 1
+    },
+    {
+      "id": "hollow_nave_ambience_01",
+      "event": "ambience.hollow_nave",
+      "description": "Hollow Nave ambience",
+      "category": "ambience",
+      "duration_seconds": 6,
+      "prompt": "Atmospheric interior of an enormous abandoned medieval gothic cathedral at midnight. Cold wind gently passing through distant broken stained-glass windows, subtle cavernous air movement, faint architectural creaking and distant natural reverberation. Dark, mysterious, beautiful and haunting. Continuous environmental ambience. No music, no voices, no footsteps, no sudden events.",
+      "loop": true,
+      "variations": 1
+    }
+  ]
+}

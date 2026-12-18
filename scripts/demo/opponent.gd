@@ -204,6 +204,7 @@ func _clear(a: Vector2,b: Vector2) -> bool:
 	return Trace.clear(game.room,a,b)
 
 func change_state(next: String, seconds: float) -> void:
+	if game and is_inside_tree() and state!=next: game.foley.enemy(self,next)
 	state = next
 	timer = seconds
 	duration = maxf(seconds,0.001)
@@ -239,13 +240,16 @@ func _pose() -> void:
 			else:
 				motion.seek("idle",fposmod(time/1.32,1.0))
 
+func armored() -> bool:
+	return kind in ["guardian","sentinel","halberdier","pell"]
+
 func receive(amount: int, force: float, execution:=false) -> void:
 	if hp<=0 or intangible():
 		return
 	if boss and not active:
 		_engage()
 	var back: bool = (game.hero.position.x-position.x)*face<0
-	var armor := kind in ["guardian","sentinel","halberdier","pell"]
+	var armor := armored()
 	if not execution and kind=="guardian" and amount<maximum:
 		amount = roundi(amount*(1.35 if back else .68))
 	if kind=="halberdier" and absf(position.x-game.hero.position.x)<48:
@@ -253,6 +257,7 @@ func receive(amount: int, force: float, execution:=false) -> void:
 	if kind=="sister" and state=="recover":
 		amount = roundi(amount*1.3)
 	hp = maxi(0,hp-amount)
+	if hp>0: game.sound.one(kind+"_pain",global_position)
 	blink = 0.115 if game.fx.options.reaction else 0.0
 	var where := position-Vector2(0,size_px.y*.61)
 	game.fx.impact(where,Color("ffe9b4") if execution else Color("ffcb70"),amount,2 if execution else int(force>=2.0))
@@ -412,16 +417,21 @@ func _strike() -> float:
 		if _clear(position-Vector2(0,15),Vector2(tx,position.y-15)) and _floor(tx):
 			position.x = tx
 			game.fx.emit("magic",position-Vector2(0,30),face)
+			game.sound.one("magic",position,-4,1.18,.15)
 	if move in ["slam","crush"] and timer<duration*.69 and not volley:
 		volley = true
 		var at: Vector2 = world_at(motion.tip)
 		at.y = home_y
 		game.fx.emit("debris",at,face)
-		if _clear(position-Vector2(0,25),at-Vector2(0,5)): game.fx.wave(at,face,17)
+		if _clear(position-Vector2(0,25),at-Vector2(0,5)):
+			game.foley.impact(kind,"stone",at,base[4],330.0,true)
+			if game.room.world: game.room.world.ripple(at,1.8,true)
+			game.fx.wave(at,face,17)
 	if not landed and move not in SHOTS and move not in SPELLS:
 		for zone in game.hero.regions():
 			if has_contact(zone):
-				game.hero.hit(base[4]+(3 if phase==2 else 0)+(5 if blessed>0 else 0),-face if move=="grab" else face)
+				game.hero.hit(base[4]+(3 if phase==2 else 0)+(5 if blessed>0 else 0),-face if move=="grab" else face,
+					kind,zone.get_center(),absf(speed)+attack_edge()[0].distance_to(attack_edge()[1])/maxf(.1,duration))
 				landed = true
 				break
 	if timer<=0:
@@ -503,6 +513,7 @@ func _pursue(dx: float,dy: float) -> float:
 		memory = .98
 		point = game.hero.position.x
 	if memory>0:
+		if state!="investigate": game.foley.enemy(self,"investigate")
 		state = "investigate"
 		var tx := clampf(point,patrol.x,patrol.y)-position.x
 		if absf(tx)<5:
@@ -636,7 +647,9 @@ func _physics_process(delta: float) -> void:
 	if dx>0:
 		var length := (60.0 if absf(speed)>79 else 44.0)*size_px.y/56.0
 		if kind=="hound": length = 60 if absf(speed)>79 else 40
+		var previous_foot := int(gait*2)
 		gait = fposmod(gait+dx/length,1.0)
+		if is_on_floor() and previous_foot!=int(gait*2): game.foley.enemy_step(self)
 		step_clock += dx
 		if kind in HEAVIES and step_clock>length*.5:
 			step_clock = 0

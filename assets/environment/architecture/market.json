@@ -1,0 +1,29 @@
+{ "frames": [
+   {
+    "filename": "market.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 1810, "h": 560 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 1810, "h": 560 },
+    "sourceSize": { "w": 1810, "h": 560 },
+    "duration": 100
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.7-x64",
+  "image": "market.png",
+  "format": "RGBA8888",
+  "size": { "w": 1810, "h": 560 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "market", "from": 0, "to": 0, "direction": "forward", "color": "#000000ff" }
+  ],
+  "layers": [
+   { "name": "Apothecary and timber frames", "opacity": 255, "blendMode": "normal" },
+   { "name": "Canopies", "opacity": 255, "blendMode": "normal" },
+   { "name": "Bridges and ropes", "opacity": 255, "blendMode": "normal" },
+   { "name": "Last wares", "opacity": 255, "blendMode": "normal" }
+  ]
+ }
+}

@@ -6,6 +6,8 @@ const PAUSE := ["Resume","Inventory","Character","Rose Window","World map","Sett
 @onready var prefs = $Preferences
 @onready var strip: HBoxContainer = $Strip
 var command := ""
+var mixer := false
+var mix_row := 0
 var return_to := ""
 var hint := ""
 var prompt_ids := []
@@ -147,7 +149,7 @@ func navigate() -> void:
 							g.mode = "confirm"
 							g.cursor = 0
 					2,3,4: subpage(["settings","controls","credits"][g.cursor-2])
-					5: get_tree().quit()
+					5: preload("res://scripts/audio/sound_stage.gd").close_session(get_tree())
 		"confirm":
 			g.cursor = posmod(g.cursor+x+y,2)
 			if back or (ok and not g.cursor):
@@ -169,6 +171,17 @@ func navigate() -> void:
 		"credits":
 			if back or ok: leave_subpage()
 		"settings":
+			if pressed("next_tab") or pressed("prev_tab") or key=="details":
+				mixer = not mixer
+				return
+			if mixer:
+				if back: mixer = false
+				elif key.begins_with("mix"):
+					mix_row = int(key.substr(3))
+					prefs.adjust_advanced(mix_row,1)
+				elif x or ok: prefs.adjust_advanced(mix_row,-1 if x<0 else 1)
+				else: mix_row = posmod(mix_row+y, prefs.advanced.size())
+				return
 			g.cursor = posmod(g.cursor+y,prefs.ROWS.size())
 			if back or (g.cursor==11 and ok): leave_subpage()
 			elif x or ok or key in ["less","more"]:
@@ -327,7 +340,7 @@ func _process(dt: float) -> void:
 	if not prefs.values[4]: clock += dt
 	if not g.boss: boss_name = ""
 	var title: bool = g.mode in ["title","confirm","credits"] or (g.mode=="settings" and g.previous=="title") or return_to=="title"
-	if prefs.song.is_inside_tree():
+	if prefs.song.is_inside_tree() and not g.sound.library.available("score.menu"):
 		if title and not prefs.song.playing: prefs.song.play()
 		if not title and prefs.song.playing: prefs.song.stop()
 	var page_id: String = g.mode+str(g.page)
@@ -459,7 +472,22 @@ func title_art() -> void:
 
 func settings() -> void:
 	panel(116,8,408,311)
-	heading("Settings",320,36,18)
+	heading("Sound & world" if mixer else "Settings",320,36,18)
+	text_at("Q   /   "+("General" if mixer else "Mixer"),500,33,11,GOLD,1)
+	hit("details",412,12,95,32)
+	if mixer:
+		rule(320,45,335)
+		for i in prefs.advanced.size():
+			var x := 131+194*int(i/9)
+			var y: int = 68+25*(i%9)
+			var label: String = prefs.advanced.keys()[i]
+			var amount: int = prefs.advanced[label]
+			if i==mix_row: panel(x-4,y-14,188,27,3)
+			text_at(label,x+13,y+4,11,IV,-1,114)
+			text_at(("On" if amount else "Off") if i in [12,13,14] else "%d%%"%(amount*10),x+164,y+4,11,TEAL,1)
+			hit("mix"+str(i),x,y-10,180,21)
+		text_at("Up / Down   Select      Left / Right   Adjust      Esc   General",320,298,11,GOLD)
+		return
 	rule(320,45,315)
 	for i in prefs.ROWS.size():
 		var id := "choice"+str(i)

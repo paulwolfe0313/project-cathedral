@@ -1,0 +1,2114 @@
+{
+  "rain": {
+    "title": "Rain",
+    "category": "Weather",
+    "bus": "Weather",
+    "files": [
+      "environment/weather/rain_01.mp3"
+    ],
+    "gain": -13,
+    "loop": true,
+    "priority": 1,
+    "seconds": 8
+  },
+  "roof": {
+    "title": "Roof",
+    "category": "Weather",
+    "bus": "Weather",
+    "files": [
+      "environment/weather/roof_01.mp3"
+    ],
+    "gain": -14,
+    "loop": true,
+    "priority": 1,
+    "seconds": 6
+  },
+  "gust": {
+    "title": "Gust",
+    "category": "Weather",
+    "bus": "Weather",
+    "files": [
+      "environment/weather/gust_01.mp3",
+      "environment/weather/gust_02.mp3"
+    ],
+    "gain": -13,
+    "loop": false,
+    "priority": 1,
+    "seconds": 3
+  },
+  "wind": {
+    "title": "Wind",
+    "category": "Weather",
+    "bus": "Weather",
+    "files": [
+      "environment/weather/wind_01.mp3"
+    ],
+    "gain": -15,
+    "loop": true,
+    "priority": 1,
+    "seconds": 7
+  },
+  "thunder": {
+    "title": "Thunder",
+    "category": "Weather",
+    "bus": "Weather",
+    "files": [
+      "environment/weather/thunder_01.mp3",
+      "environment/weather/thunder_02.mp3"
+    ],
+    "gain": -8,
+    "loop": false,
+    "priority": 1,
+    "seconds": 5
+  },
+  "canvas": {
+    "title": "Canvas",
+    "category": "Environmental Effects",
+    "bus": "Environmental Effects",
+    "files": [
+      "environment/architecture/canvas_01.mp3",
+      "environment/architecture/canvas_02.mp3"
+    ],
+    "gain": -14,
+    "loop": false,
+    "priority": 1,
+    "seconds": 1.5
+  },
+  "shutter": {
+    "title": "Shutter",
+    "category": "Environmental Effects",
+    "bus": "Environmental Effects",
+    "files": [
+      "environment/architecture/shutter_01.mp3",
+      "environment/architecture/shutter_02.mp3"
+    ],
+    "gain": -13,
+    "loop": false,
+    "priority": 1,
+    "seconds": 1.4
+  },
+  "drain": {
+    "title": "Drain",
+    "category": "Environmental Effects",
+    "bus": "Environmental Effects",
+    "files": [
+      "environment/architecture/drain_01.mp3"
+    ],
+    "gain": -14,
+    "loop": true,
+    "priority": 1,
+    "seconds": 5
+  },
+  "rat": {
+    "title": "Rat",
+    "category": "Environmental Effects",
+    "bus": "Environmental Effects",
+    "files": [
+      "environment/architecture/rat_01.mp3"
+    ],
+    "gain": -15,
+    "loop": false,
+    "priority": 1,
+    "seconds": 1
+  },
+  "wings": {
+    "title": "Wings",
+    "category": "Environmental Effects",
+    "bus": "Environmental Effects",
+    "files": [
+      "environment/architecture/wings_01.mp3",
+      "environment/architecture/wings_02.mp3"
+    ],
+    "gain": -12,
+    "loop": false,
+    "priority": 1,
+    "seconds": 1.6
+  },
+  "wet": {
+    "title": "Wet",
+    "category": "Player",
+    "bus": "Player",
+    "files": [
+      "player/footsteps/wet_01.mp3",
+      "player/footsteps/wet_02.mp3",
+      "player/footsteps/wet_03.mp3",
+      "player/footsteps/wet_04.mp3",
+      "player/footsteps/wet_05.mp3"
+    ],
+    "gain": -9,
+    "loop": false,
+    "priority": 2,
+    "seconds": 0.75
+  },
+  "stone": {
+    "title": "Stone",
+    "category": "Player",
+    "bus": "Player",
+    "files": [
+      "player/footsteps/stone_01.mp3",
+      "player/footsteps/stone_02.mp3",
+      "player/footsteps/stone_03.mp3",
+      "player/footsteps/stone_04.mp3",
+      "player/footsteps/stone_05.mp3"
+    ],
+    "gain": -10,
+    "loop": false,
+    "priority": 2,
+    "seconds": 0.65
+  },
+  "wood": {
+    "title": "Wood",
+    "category": "Player",
+    "bus": "Player",
+    "files": [
+      "player/footsteps/wood_01.mp3",
+      "player/footsteps/wood_02.mp3",
+      "player/footsteps/wood_03.mp3",
+      "player/footsteps/wood_04.mp3"
+    ],
+    "gain": -10,
+    "loop": false,
+    "priority": 2,
+    "seconds": 0.72
+  },
+  "roll": {
+    "title": "Roll",
+    "category": "Player",
+    "bus": "Player",
+    "files": [
+      "player/movement/roll_01.mp3",
+      "player/movement/roll_02.mp3",
+      "player/movement/roll_03.mp3"
+    ],
+    "gain": -8,
+    "loop": false,
+    "priority": 2,
+    "seconds": 0.8
+  },
+  "jump": {
+    "title": "Jump",
+    "category": "Player",
+    "bus": "Player",
+    "files": [
+      "player/movement/jump_01.mp3",
+      "player/movement/jump_02.mp3"
+    ],
+    "gain": -10,
+    "loop": false,
+    "priority": 2,
+    "seconds": 0.55
+  },
+  "land": {
+    "title": "Land",
+    "category": "Player",
+    "bus": "Player",
+    "files": [
+      "player/movement/land_01.mp3",
+      "player/movement/land_02.mp3",
+      "player/movement/land_03.mp3"
+    ],
+    "gain": -8,
+    "loop": false,
+    "priority": 2,
+    "seconds": 0.72
+  },
+  "climb": {
+    "title": "Climb",
+    "category": "Player",
+    "bus": "Player",
+    "files": [
+      "player/movement/climb_01.mp3",
+      "player/movement/climb_02.mp3"
+    ],
+    "gain": -11,
+    "loop": false,
+    "priority": 2,
+    "seconds": 0.64
+  },
+  "cloth": {
+    "title": "Cloth",
+    "category": "Equipment",
+    "bus": "Equipment",
+    "files": [
+      "player/movement/cloth_01.mp3",
+      "player/movement/cloth_02.mp3",
+      "player/movement/cloth_03.mp3"
+    ],
+    "gain": -15,
+    "loop": false,
+    "priority": 1,
+    "seconds": 0.6
+  },
+  "mail": {
+    "title": "Mail",
+    "category": "Equipment",
+    "bus": "Equipment",
+    "files": [
+      "player/movement/mail_01.mp3",
+      "player/movement/mail_02.mp3",
+      "player/movement/mail_03.mp3"
+    ],
+    "gain": -15,
+    "loop": false,
+    "priority": 1,
+    "seconds": 0.62
+  },
+  "plate": {
+    "title": "Plate",
+    "category": "Equipment",
+    "bus": "Equipment",
+    "files": [
+      "player/movement/plate_01.mp3",
+      "player/movement/plate_02.mp3",
+      "player/movement/plate_03.mp3"
+    ],
+    "gain": -14,
+    "loop": false,
+    "priority": 1,
+    "seconds": 0.68
+  },
+  "leather": {
+    "title": "Leather",
+    "category": "Equipment",
+    "bus": "Equipment",
+    "files": [
+      "player/movement/leather_01.mp3",
+      "player/movement/leather_02.mp3"
+    ],
+    "gain": -15,
+    "loop": false,
+    "priority": 1,
+    "seconds": 0.64
+  },
+  "slash": {
+    "title": "Slash",
+    "category": "Weapons",
+    "bus": "Weapons",
+    "files": [
+      "weapons/swords/slash_01.mp3",
+      "weapons/swords/slash_02.mp3",
+      "weapons/swords/slash_03.mp3"
+    ],
+    "gain": -7,
+    "loop": false,
+    "priority": 2,
+    "seconds": 0.7
+  },
+  "heavy": {
+    "title": "Heavy",
+    "category": "Weapons",
+    "bus": "Weapons",
+    "files": [
+      "weapons/swords/heavy_01.mp3",
+      "weapons/swords/heavy_02.mp3",
+      "weapons/swords/heavy_03.mp3"
+    ],
+    "gain": -5,
+    "loop": false,
+    "priority": 2,
+    "seconds": 1
+  },
+  "thrust": {
+    "title": "Thrust",
+    "category": "Weapons",
+    "bus": "Weapons",
+    "files": [
+      "weapons/swords/thrust_01.mp3",
+      "weapons/swords/thrust_02.mp3"
+    ],
+    "gain": -7,
+    "loop": false,
+    "priority": 2,
+    "seconds": 0.72
+  },
+  "bow": {
+    "title": "Bow",
+    "category": "Weapons",
+    "bus": "Weapons",
+    "files": [
+      "weapons/swords/bow_01.mp3",
+      "weapons/swords/bow_02.mp3"
+    ],
+    "gain": -7,
+    "loop": false,
+    "priority": 2,
+    "seconds": 0.8
+  },
+  "flight": {
+    "title": "Flight",
+    "category": "Weapons",
+    "bus": "Weapons",
+    "files": [
+      "weapons/swords/flight_01.mp3",
+      "weapons/swords/flight_02.mp3"
+    ],
+    "gain": -13,
+    "loop": false,
+    "priority": 2,
+    "seconds": 0.64
+  },
+  "steel": {
+    "title": "Steel",
+    "category": "Impacts",
+    "bus": "Impacts",
+    "files": [
+      "impacts/metal/steel_01.mp3",
+      "impacts/metal/steel_02.mp3",
+      "impacts/metal/steel_03.mp3"
+    ],
+    "gain": -6,
+    "loop": false,
+    "priority": 2,
+    "seconds": 0.98
+  },
+  "flesh": {
+    "title": "Flesh",
+    "category": "Impacts",
+    "bus": "Impacts",
+    "files": [
+      "impacts/metal/flesh_01.mp3",
+      "impacts/metal/flesh_02.mp3",
+      "impacts/metal/flesh_03.mp3"
+    ],
+    "gain": -7,
+    "loop": false,
+    "priority": 2,
+    "seconds": 0.64
+  },
+  "block": {
+    "title": "Block",
+    "category": "Impacts",
+    "bus": "Impacts",
+    "files": [
+      "impacts/metal/block_01.mp3",
+      "impacts/metal/block_02.mp3"
+    ],
+    "gain": -5,
+    "loop": false,
+    "priority": 2,
+    "seconds": 1.1
+  },
+  "blade_rock": {
+    "title": "Blade rock",
+    "category": "Impacts",
+    "bus": "Impacts",
+    "files": [
+      "impacts/metal/blade_rock_01.mp3",
+      "impacts/metal/blade_rock_02.mp3",
+      "impacts/metal/blade_rock_03.mp3"
+    ],
+    "gain": -8,
+    "loop": false,
+    "priority": 2,
+    "seconds": 0.76
+  },
+  "hurt": {
+    "title": "Hurt",
+    "category": "Player vocals",
+    "bus": "Player vocals",
+    "files": [
+      "player/injury/hurt_01.mp3",
+      "player/injury/hurt_02.mp3",
+      "player/injury/hurt_03.mp3"
+    ],
+    "gain": -7,
+    "loop": false,
+    "priority": 5,
+    "seconds": 0.85
+  },
+  "effort": {
+    "title": "Effort",
+    "category": "Player vocals",
+    "bus": "Player vocals",
+    "files": [
+      "player/injury/effort_01.mp3",
+      "player/injury/effort_02.mp3",
+      "player/injury/effort_03.mp3"
+    ],
+    "gain": -9,
+    "loop": false,
+    "priority": 5,
+    "seconds": 0.65
+  },
+  "fall": {
+    "title": "Fall",
+    "category": "Player vocals",
+    "bus": "Player vocals",
+    "files": [
+      "player/injury/fall_01.mp3",
+      "player/injury/fall_02.mp3"
+    ],
+    "gain": -6,
+    "loop": false,
+    "priority": 5,
+    "seconds": 2.2
+  },
+  "draw": {
+    "title": "Draw",
+    "category": "Enemies",
+    "bus": "Enemies",
+    "files": [
+      "enemies/draw_01.mp3",
+      "enemies/draw_02.mp3"
+    ],
+    "gain": -12,
+    "loop": false,
+    "priority": 2,
+    "seconds": 1.2
+  },
+  "iron": {
+    "title": "Iron",
+    "category": "Enemies",
+    "bus": "Enemies",
+    "files": [
+      "enemies/iron_01.mp3",
+      "enemies/iron_02.mp3",
+      "enemies/iron_03.mp3"
+    ],
+    "gain": -10,
+    "loop": false,
+    "priority": 2,
+    "seconds": 0.82
+  },
+  "crash": {
+    "title": "Crash",
+    "category": "Enemies",
+    "bus": "Enemies",
+    "files": [
+      "enemies/crash_01.mp3",
+      "enemies/crash_02.mp3"
+    ],
+    "gain": -7,
+    "loop": false,
+    "priority": 2,
+    "seconds": 1.3
+  },
+  "market": {
+    "title": "Market",
+    "category": "Ambience",
+    "bus": "Ambience",
+    "files": [
+      "ambience/market_01.mp3"
+    ],
+    "gain": -10,
+    "loop": true,
+    "priority": 1,
+    "seconds": 8
+  },
+  "loft": {
+    "title": "Loft",
+    "category": "Ambience",
+    "bus": "Ambience",
+    "files": [
+      "ambience/loft_01.mp3"
+    ],
+    "gain": -9,
+    "loop": true,
+    "priority": 1,
+    "seconds": 9
+  },
+  "cell": {
+    "title": "Cell",
+    "category": "Ambience",
+    "bus": "Ambience",
+    "files": [
+      "ambience/cell_01.mp3"
+    ],
+    "gain": -8,
+    "loop": true,
+    "priority": 1,
+    "seconds": 8
+  },
+  "sump": {
+    "title": "Sump",
+    "category": "Ambience",
+    "bus": "Ambience",
+    "files": [
+      "ambience/sump_01.mp3"
+    ],
+    "gain": -10,
+    "loop": true,
+    "priority": 1,
+    "seconds": 8
+  },
+  "court": {
+    "title": "Court",
+    "category": "Ambience",
+    "bus": "Ambience",
+    "files": [
+      "ambience/court_01.mp3"
+    ],
+    "gain": -10,
+    "loop": true,
+    "priority": 1,
+    "seconds": 8
+  },
+  "kiln": {
+    "title": "Kiln",
+    "category": "Ambience",
+    "bus": "Ambience",
+    "files": [
+      "ambience/kiln_01.mp3"
+    ],
+    "gain": -11,
+    "loop": true,
+    "priority": 1,
+    "seconds": 8
+  },
+  "weir": {
+    "title": "Weir",
+    "category": "Ambience",
+    "bus": "Ambience",
+    "files": [
+      "ambience/weir_01.mp3"
+    ],
+    "gain": -8,
+    "loop": true,
+    "priority": 1,
+    "seconds": 9
+  },
+  "bell": {
+    "title": "Bell",
+    "category": "Environmental Effects",
+    "bus": "Environmental Effects",
+    "files": [
+      "environment/architecture/bell_01.mp3",
+      "environment/architecture/bell_02.mp3"
+    ],
+    "gain": -12,
+    "loop": false,
+    "priority": 1,
+    "seconds": 4.5
+  },
+  "rope": {
+    "title": "Rope",
+    "category": "Environmental Effects",
+    "bus": "Environmental Effects",
+    "files": [
+      "environment/architecture/rope_01.mp3",
+      "environment/architecture/rope_02.mp3"
+    ],
+    "gain": -12,
+    "loop": false,
+    "priority": 1,
+    "seconds": 1.1
+  },
+  "gear": {
+    "title": "Gear",
+    "category": "Environmental Effects",
+    "bus": "Environmental Effects",
+    "files": [
+      "environment/architecture/gear_01.mp3",
+      "environment/architecture/gear_02.mp3"
+    ],
+    "gain": -13,
+    "loop": false,
+    "priority": 1,
+    "seconds": 2.4
+  },
+  "chain": {
+    "title": "Chain",
+    "category": "Environmental Effects",
+    "bus": "Environmental Effects",
+    "files": [
+      "environment/architecture/chain_01.mp3",
+      "environment/architecture/chain_02.mp3"
+    ],
+    "gain": -12,
+    "loop": false,
+    "priority": 1,
+    "seconds": 1.3
+  },
+  "gate": {
+    "title": "Gate",
+    "category": "Environmental Effects",
+    "bus": "Environmental Effects",
+    "files": [
+      "environment/architecture/gate_01.mp3"
+    ],
+    "gain": -8,
+    "loop": false,
+    "priority": 1,
+    "seconds": 1.8
+  },
+  "door": {
+    "title": "Door",
+    "category": "Environmental Effects",
+    "bus": "Environmental Effects",
+    "files": [
+      "environment/architecture/door_01.mp3",
+      "environment/architecture/door_02.mp3"
+    ],
+    "gain": -11,
+    "loop": false,
+    "priority": 1,
+    "seconds": 1.3
+  },
+  "lock": {
+    "title": "Lock",
+    "category": "Environmental Effects",
+    "bus": "Environmental Effects",
+    "files": [
+      "environment/architecture/lock_01.mp3",
+      "environment/architecture/lock_02.mp3"
+    ],
+    "gain": -10,
+    "loop": false,
+    "priority": 1,
+    "seconds": 0.75
+  },
+  "stonefall": {
+    "title": "Stonefall",
+    "category": "Environmental Effects",
+    "bus": "Environmental Effects",
+    "files": [
+      "environment/architecture/stonefall_01.mp3",
+      "environment/architecture/stonefall_02.mp3"
+    ],
+    "gain": -10,
+    "loop": false,
+    "priority": 1,
+    "seconds": 1.5
+  },
+  "small": {
+    "title": "Small",
+    "category": "Environmental Effects",
+    "bus": "Environmental Effects",
+    "files": [
+      "environment/architecture/small_01.mp3",
+      "environment/architecture/small_02.mp3",
+      "environment/architecture/small_03.mp3"
+    ],
+    "gain": -13,
+    "loop": false,
+    "priority": 1,
+    "seconds": 0.72
+  },
+  "fire": {
+    "title": "Fire",
+    "category": "Environmental Effects",
+    "bus": "Environmental Effects",
+    "files": [
+      "environment/architecture/fire_01.mp3"
+    ],
+    "gain": -16,
+    "loop": true,
+    "priority": 1,
+    "seconds": 4
+  },
+  "wax": {
+    "title": "Wax",
+    "category": "Environmental Effects",
+    "bus": "Environmental Effects",
+    "files": [
+      "environment/architecture/wax_01.mp3",
+      "environment/architecture/wax_02.mp3"
+    ],
+    "gain": -11,
+    "loop": false,
+    "priority": 1,
+    "seconds": 2.6
+  },
+  "leaf": {
+    "title": "Leaf",
+    "category": "Environmental Effects",
+    "bus": "Environmental Effects",
+    "files": [
+      "environment/architecture/leaf_01.mp3",
+      "environment/architecture/leaf_02.mp3",
+      "environment/architecture/leaf_03.mp3"
+    ],
+    "gain": -13,
+    "loop": false,
+    "priority": 1,
+    "seconds": 1.1
+  },
+  "tree": {
+    "title": "Tree",
+    "category": "Environmental Effects",
+    "bus": "Environmental Effects",
+    "files": [
+      "environment/architecture/tree_01.mp3",
+      "environment/architecture/tree_02.mp3"
+    ],
+    "gain": -13,
+    "loop": false,
+    "priority": 1,
+    "seconds": 2.4
+  },
+  "bird": {
+    "title": "Bird",
+    "category": "Environmental Effects",
+    "bus": "Environmental Effects",
+    "files": [
+      "environment/architecture/bird_01.mp3",
+      "environment/architecture/bird_02.mp3"
+    ],
+    "gain": -14,
+    "loop": false,
+    "priority": 1,
+    "seconds": 2.2
+  },
+  "insect": {
+    "title": "Insect",
+    "category": "Environmental Effects",
+    "bus": "Environmental Effects",
+    "files": [
+      "environment/architecture/insect_01.mp3"
+    ],
+    "gain": -18,
+    "loop": false,
+    "priority": 1,
+    "seconds": 3.5
+  },
+  "drop": {
+    "title": "Drop",
+    "category": "Environmental Effects",
+    "bus": "Environmental Effects",
+    "files": [
+      "environment/water/drop_01.mp3",
+      "environment/water/drop_02.mp3",
+      "environment/water/drop_03.mp3"
+    ],
+    "gain": -13,
+    "loop": false,
+    "priority": 1,
+    "seconds": 1
+  },
+  "falls": {
+    "title": "Falls",
+    "category": "Environmental Effects",
+    "bus": "Environmental Effects",
+    "files": [
+      "environment/water/falls_01.mp3"
+    ],
+    "gain": -11,
+    "loop": true,
+    "priority": 1,
+    "seconds": 5
+  },
+  "deep": {
+    "title": "Deep",
+    "category": "Environmental Effects",
+    "bus": "Environmental Effects",
+    "files": [
+      "environment/water/deep_01.mp3"
+    ],
+    "gain": -14,
+    "loop": true,
+    "priority": 1,
+    "seconds": 4
+  },
+  "splash": {
+    "title": "Splash",
+    "category": "Environmental Effects",
+    "bus": "Environmental Effects",
+    "files": [
+      "environment/water/splash_01.mp3",
+      "environment/water/splash_02.mp3",
+      "environment/water/splash_03.mp3"
+    ],
+    "gain": -9,
+    "loop": false,
+    "priority": 1,
+    "seconds": 0.85
+  },
+  "plunge": {
+    "title": "Plunge",
+    "category": "Environmental Effects",
+    "bus": "Environmental Effects",
+    "files": [
+      "environment/water/plunge_01.mp3",
+      "environment/water/plunge_02.mp3",
+      "environment/water/plunge_03.mp3"
+    ],
+    "gain": -7,
+    "loop": false,
+    "priority": 1,
+    "seconds": 1.6
+  },
+  "metal": {
+    "title": "Metal",
+    "category": "Player",
+    "bus": "Player",
+    "files": [
+      "player/footsteps/metal_01.mp3",
+      "player/footsteps/metal_02.mp3",
+      "player/footsteps/metal_03.mp3",
+      "player/footsteps/metal_04.mp3"
+    ],
+    "gain": -10,
+    "loop": false,
+    "priority": 2,
+    "seconds": 0.64
+  },
+  "grass": {
+    "title": "Grass",
+    "category": "Player",
+    "bus": "Player",
+    "files": [
+      "player/footsteps/grass_01.mp3",
+      "player/footsteps/grass_02.mp3",
+      "player/footsteps/grass_03.mp3",
+      "player/footsteps/grass_04.mp3"
+    ],
+    "gain": -10,
+    "loop": false,
+    "priority": 2,
+    "seconds": 0.62
+  },
+  "dirt": {
+    "title": "Dirt",
+    "category": "Player",
+    "bus": "Player",
+    "files": [
+      "player/footsteps/dirt_01.mp3",
+      "player/footsteps/dirt_02.mp3",
+      "player/footsteps/dirt_03.mp3",
+      "player/footsteps/dirt_04.mp3"
+    ],
+    "gain": -10,
+    "loop": false,
+    "priority": 2,
+    "seconds": 0.62
+  },
+  "gravel": {
+    "title": "Gravel",
+    "category": "Player",
+    "bus": "Player",
+    "files": [
+      "player/footsteps/gravel_01.mp3",
+      "player/footsteps/gravel_02.mp3",
+      "player/footsteps/gravel_03.mp3",
+      "player/footsteps/gravel_04.mp3"
+    ],
+    "gain": -10,
+    "loop": false,
+    "priority": 2,
+    "seconds": 0.67
+  },
+  "water": {
+    "title": "Water",
+    "category": "Player",
+    "bus": "Player",
+    "files": [
+      "player/footsteps/water_01.mp3",
+      "player/footsteps/water_02.mp3",
+      "player/footsteps/water_03.mp3",
+      "player/footsteps/water_04.mp3"
+    ],
+    "gain": -10,
+    "loop": false,
+    "priority": 2,
+    "seconds": 0.66
+  },
+  "debris": {
+    "title": "Debris",
+    "category": "Player",
+    "bus": "Player",
+    "files": [
+      "player/footsteps/debris_01.mp3",
+      "player/footsteps/debris_02.mp3",
+      "player/footsteps/debris_03.mp3",
+      "player/footsteps/debris_04.mp3"
+    ],
+    "gain": -10,
+    "loop": false,
+    "priority": 2,
+    "seconds": 0.69
+  },
+  "ash": {
+    "title": "Ash",
+    "category": "Player",
+    "bus": "Player",
+    "files": [
+      "player/footsteps/ash_01.mp3",
+      "player/footsteps/ash_02.mp3",
+      "player/footsteps/ash_03.mp3",
+      "player/footsteps/ash_04.mp3"
+    ],
+    "gain": -10,
+    "loop": false,
+    "priority": 2,
+    "seconds": 0.6
+  },
+  "breath": {
+    "title": "Breath",
+    "category": "Player vocals",
+    "bus": "Player vocals",
+    "files": [
+      "player/injury/breath_01.mp3",
+      "player/injury/breath_02.mp3"
+    ],
+    "gain": -16,
+    "loop": false,
+    "priority": 5,
+    "seconds": 1.9
+  },
+  "tired": {
+    "title": "Tired",
+    "category": "Player vocals",
+    "bus": "Player vocals",
+    "files": [
+      "player/injury/tired_01.mp3",
+      "player/injury/tired_02.mp3",
+      "player/injury/tired_03.mp3"
+    ],
+    "gain": -11,
+    "loop": false,
+    "priority": 5,
+    "seconds": 2
+  },
+  "jump_vo": {
+    "title": "Jump vo",
+    "category": "Player vocals",
+    "bus": "Player vocals",
+    "files": [
+      "player/injury/jump_vo_01.mp3",
+      "player/injury/jump_vo_02.mp3",
+      "player/injury/jump_vo_03.mp3"
+    ],
+    "gain": -12,
+    "loop": false,
+    "priority": 5,
+    "seconds": 0.7
+  },
+  "power": {
+    "title": "Power",
+    "category": "Player vocals",
+    "bus": "Player vocals",
+    "files": [
+      "player/injury/power_01.mp3",
+      "player/injury/power_02.mp3",
+      "player/injury/power_03.mp3"
+    ],
+    "gain": -8,
+    "loop": false,
+    "priority": 5,
+    "seconds": 0.92
+  },
+  "agony": {
+    "title": "Agony",
+    "category": "Player vocals",
+    "bus": "Player vocals",
+    "files": [
+      "player/injury/agony_01.mp3",
+      "player/injury/agony_02.mp3",
+      "player/injury/agony_03.mp3"
+    ],
+    "gain": -7,
+    "loop": false,
+    "priority": 5,
+    "seconds": 1.15
+  },
+  "drink": {
+    "title": "Drink",
+    "category": "Player vocals",
+    "bus": "Player vocals",
+    "files": [
+      "player/injury/drink_01.mp3",
+      "player/injury/drink_02.mp3"
+    ],
+    "gain": -9,
+    "loop": false,
+    "priority": 5,
+    "seconds": 0.6
+  },
+  "relief": {
+    "title": "Relief",
+    "category": "Player vocals",
+    "bus": "Player vocals",
+    "files": [
+      "player/injury/relief_01.mp3",
+      "player/injury/relief_02.mp3"
+    ],
+    "gain": -12,
+    "loop": false,
+    "priority": 5,
+    "seconds": 1
+  },
+  "pouch": {
+    "title": "Pouch",
+    "category": "Player",
+    "bus": "Player",
+    "files": [
+      "player/healing/pouch_01.mp3",
+      "player/healing/pouch_02.mp3"
+    ],
+    "gain": -11,
+    "loop": false,
+    "priority": 2,
+    "seconds": 0.5
+  },
+  "cork": {
+    "title": "Cork",
+    "category": "Player",
+    "bus": "Player",
+    "files": [
+      "player/healing/cork_01.mp3",
+      "player/healing/cork_02.mp3"
+    ],
+    "gain": -12,
+    "loop": false,
+    "priority": 2,
+    "seconds": 0.5
+  },
+  "heal": {
+    "title": "Heal",
+    "category": "Player",
+    "bus": "Player",
+    "files": [
+      "player/healing/heal_01.mp3"
+    ],
+    "gain": -10,
+    "loop": false,
+    "priority": 2,
+    "seconds": 1.6
+  },
+  "knife": {
+    "title": "Knife",
+    "category": "Weapons",
+    "bus": "Weapons",
+    "files": [
+      "weapons/swords/knife_01.mp3",
+      "weapons/swords/knife_02.mp3",
+      "weapons/swords/knife_03.mp3"
+    ],
+    "gain": -8,
+    "loop": false,
+    "priority": 2,
+    "seconds": 0.5
+  },
+  "draw_sword": {
+    "title": "Draw sword",
+    "category": "Weapons",
+    "bus": "Weapons",
+    "files": [
+      "weapons/swords/draw_sword_01.mp3",
+      "weapons/swords/draw_sword_02.mp3"
+    ],
+    "gain": -12,
+    "loop": false,
+    "priority": 2,
+    "seconds": 0.8
+  },
+  "mace": {
+    "title": "Mace",
+    "category": "Weapons",
+    "bus": "Weapons",
+    "files": [
+      "weapons/swords/mace_01.mp3",
+      "weapons/swords/mace_02.mp3"
+    ],
+    "gain": -5,
+    "loop": false,
+    "priority": 2,
+    "seconds": 1
+  },
+  "claw": {
+    "title": "Claw",
+    "category": "Weapons",
+    "bus": "Weapons",
+    "files": [
+      "weapons/swords/claw_01.mp3",
+      "weapons/swords/claw_02.mp3"
+    ],
+    "gain": -7,
+    "loop": false,
+    "priority": 2,
+    "seconds": 0.66
+  },
+  "magic": {
+    "title": "Magic",
+    "category": "Weapons",
+    "bus": "Weapons",
+    "files": [
+      "weapons/swords/magic_01.mp3",
+      "weapons/swords/magic_02.mp3"
+    ],
+    "gain": -8,
+    "loop": false,
+    "priority": 2,
+    "seconds": 1.2
+  },
+  "spell": {
+    "title": "Spell",
+    "category": "Weapons",
+    "bus": "Weapons",
+    "files": [
+      "weapons/swords/spell_01.mp3",
+      "weapons/swords/spell_02.mp3"
+    ],
+    "gain": -11,
+    "loop": false,
+    "priority": 2,
+    "seconds": 1.8
+  },
+  "tear": {
+    "title": "Tear",
+    "category": "Impacts",
+    "bus": "Impacts",
+    "files": [
+      "impacts/tear_01.mp3",
+      "impacts/tear_02.mp3",
+      "impacts/tear_03.mp3"
+    ],
+    "gain": -10,
+    "loop": false,
+    "priority": 2,
+    "seconds": 0.65
+  },
+  "ring": {
+    "title": "Ring",
+    "category": "Impacts",
+    "bus": "Impacts",
+    "files": [
+      "impacts/ring_01.mp3",
+      "impacts/ring_02.mp3",
+      "impacts/ring_03.mp3"
+    ],
+    "gain": -8,
+    "loop": false,
+    "priority": 2,
+    "seconds": 0.78
+  },
+  "stick": {
+    "title": "Stick",
+    "category": "Impacts",
+    "bus": "Impacts",
+    "files": [
+      "impacts/stick_01.mp3",
+      "impacts/stick_02.mp3",
+      "impacts/stick_03.mp3"
+    ],
+    "gain": -8,
+    "loop": false,
+    "priority": 2,
+    "seconds": 0.86
+  },
+  "pierce": {
+    "title": "Pierce",
+    "category": "Impacts",
+    "bus": "Impacts",
+    "files": [
+      "impacts/pierce_01.mp3",
+      "impacts/pierce_02.mp3"
+    ],
+    "gain": -8,
+    "loop": false,
+    "priority": 2,
+    "seconds": 0.65
+  },
+  "critical": {
+    "title": "Critical",
+    "category": "Impacts",
+    "bus": "Impacts",
+    "files": [
+      "impacts/critical_01.mp3",
+      "impacts/critical_02.mp3"
+    ],
+    "gain": -5,
+    "loop": false,
+    "priority": 2,
+    "seconds": 1.2
+  },
+  "coin": {
+    "title": "Coin",
+    "category": "Interface",
+    "bus": "Interface",
+    "files": [
+      "interface/coin_01.mp3",
+      "interface/coin_02.mp3"
+    ],
+    "gain": -14,
+    "loop": false,
+    "priority": 1,
+    "seconds": 0.6
+  },
+  "chest": {
+    "title": "Chest",
+    "category": "Interface",
+    "bus": "Interface",
+    "files": [
+      "interface/chest_01.mp3"
+    ],
+    "gain": -11,
+    "loop": false,
+    "priority": 1,
+    "seconds": 0.9
+  },
+  "take": {
+    "title": "Take",
+    "category": "Interface",
+    "bus": "Interface",
+    "files": [
+      "interface/take_01.mp3",
+      "interface/take_02.mp3"
+    ],
+    "gain": -13,
+    "loop": false,
+    "priority": 1,
+    "seconds": 0.7
+  },
+  "font": {
+    "title": "Font",
+    "category": "Interface",
+    "bus": "Interface",
+    "files": [
+      "interface/font_01.mp3"
+    ],
+    "gain": -12,
+    "loop": false,
+    "priority": 1,
+    "seconds": 1.5
+  },
+  "rose": {
+    "title": "Rose",
+    "category": "Interface",
+    "bus": "Interface",
+    "files": [
+      "interface/rose_01.mp3",
+      "interface/rose_02.mp3"
+    ],
+    "gain": -13,
+    "loop": false,
+    "priority": 1,
+    "seconds": 1
+  },
+  "sentinel_warn": {
+    "title": "Sentinel warn",
+    "category": "Enemy vocals",
+    "bus": "Enemy vocals",
+    "files": [
+      "enemies/sentinel/sentinel_warn_01.mp3",
+      "enemies/sentinel/sentinel_warn_02.mp3"
+    ],
+    "gain": -9,
+    "loop": false,
+    "priority": 2,
+    "seconds": 0.98
+  },
+  "sentinel_pain": {
+    "title": "Sentinel pain",
+    "category": "Enemy vocals",
+    "bus": "Enemy vocals",
+    "files": [
+      "enemies/sentinel/sentinel_pain_01.mp3",
+      "enemies/sentinel/sentinel_pain_02.mp3"
+    ],
+    "gain": -9,
+    "loop": false,
+    "priority": 2,
+    "seconds": 0.76
+  },
+  "sentinel_death": {
+    "title": "Sentinel death",
+    "category": "Enemy vocals",
+    "bus": "Enemy vocals",
+    "files": [
+      "enemies/sentinel/sentinel_death_01.mp3",
+      "enemies/sentinel/sentinel_death_02.mp3"
+    ],
+    "gain": -9,
+    "loop": false,
+    "priority": 2,
+    "seconds": 1.65
+  },
+  "sentinel_idle": {
+    "title": "Sentinel idle",
+    "category": "Enemy vocals",
+    "bus": "Enemy vocals",
+    "files": [
+      "enemies/sentinel/sentinel_idle_01.mp3",
+      "enemies/sentinel/sentinel_idle_02.mp3"
+    ],
+    "gain": -15,
+    "loop": false,
+    "priority": 2,
+    "seconds": 1.7
+  },
+  "archer_warn": {
+    "title": "Archer warn",
+    "category": "Enemy vocals",
+    "bus": "Enemy vocals",
+    "files": [
+      "enemies/archer/archer_warn_01.mp3",
+      "enemies/archer/archer_warn_02.mp3"
+    ],
+    "gain": -9,
+    "loop": false,
+    "priority": 2,
+    "seconds": 0.98
+  },
+  "archer_pain": {
+    "title": "Archer pain",
+    "category": "Enemy vocals",
+    "bus": "Enemy vocals",
+    "files": [
+      "enemies/archer/archer_pain_01.mp3",
+      "enemies/archer/archer_pain_02.mp3"
+    ],
+    "gain": -9,
+    "loop": false,
+    "priority": 2,
+    "seconds": 0.76
+  },
+  "archer_death": {
+    "title": "Archer death",
+    "category": "Enemy vocals",
+    "bus": "Enemy vocals",
+    "files": [
+      "enemies/archer/archer_death_01.mp3",
+      "enemies/archer/archer_death_02.mp3"
+    ],
+    "gain": -9,
+    "loop": false,
+    "priority": 2,
+    "seconds": 1.65
+  },
+  "archer_idle": {
+    "title": "Archer idle",
+    "category": "Enemy vocals",
+    "bus": "Enemy vocals",
+    "files": [
+      "enemies/archer/archer_idle_01.mp3",
+      "enemies/archer/archer_idle_02.mp3"
+    ],
+    "gain": -15,
+    "loop": false,
+    "priority": 2,
+    "seconds": 1.7
+  },
+  "halberdier_warn": {
+    "title": "Halberdier warn",
+    "category": "Enemy vocals",
+    "bus": "Enemy vocals",
+    "files": [
+      "enemies/halberdier/halberdier_warn_01.mp3",
+      "enemies/halberdier/halberdier_warn_02.mp3"
+    ],
+    "gain": -9,
+    "loop": false,
+    "priority": 2,
+    "seconds": 0.98
+  },
+  "halberdier_pain": {
+    "title": "Halberdier pain",
+    "category": "Enemy vocals",
+    "bus": "Enemy vocals",
+    "files": [
+      "enemies/halberdier/halberdier_pain_01.mp3",
+      "enemies/halberdier/halberdier_pain_02.mp3"
+    ],
+    "gain": -9,
+    "loop": false,
+    "priority": 2,
+    "seconds": 0.76
+  },
+  "halberdier_death": {
+    "title": "Halberdier death",
+    "category": "Enemy vocals",
+    "bus": "Enemy vocals",
+    "files": [
+      "enemies/halberdier/halberdier_death_01.mp3",
+      "enemies/halberdier/halberdier_death_02.mp3"
+    ],
+    "gain": -9,
+    "loop": false,
+    "priority": 2,
+    "seconds": 1.65
+  },
+  "halberdier_idle": {
+    "title": "Halberdier idle",
+    "category": "Enemy vocals",
+    "bus": "Enemy vocals",
+    "files": [
+      "enemies/halberdier/halberdier_idle_01.mp3",
+      "enemies/halberdier/halberdier_idle_02.mp3"
+    ],
+    "gain": -15,
+    "loop": false,
+    "priority": 2,
+    "seconds": 1.7
+  },
+  "hound_warn": {
+    "title": "Hound warn",
+    "category": "Enemy vocals",
+    "bus": "Enemy vocals",
+    "files": [
+      "enemies/hound/hound_warn_01.mp3",
+      "enemies/hound/hound_warn_02.mp3"
+    ],
+    "gain": -9,
+    "loop": false,
+    "priority": 2,
+    "seconds": 0.98
+  },
+  "hound_pain": {
+    "title": "Hound pain",
+    "category": "Enemy vocals",
+    "bus": "Enemy vocals",
+    "files": [
+      "enemies/hound/hound_pain_01.mp3",
+      "enemies/hound/hound_pain_02.mp3"
+    ],
+    "gain": -9,
+    "loop": false,
+    "priority": 2,
+    "seconds": 0.76
+  },
+  "hound_death": {
+    "title": "Hound death",
+    "category": "Enemy vocals",
+    "bus": "Enemy vocals",
+    "files": [
+      "enemies/hound/hound_death_01.mp3",
+      "enemies/hound/hound_death_02.mp3"
+    ],
+    "gain": -9,
+    "loop": false,
+    "priority": 2,
+    "seconds": 1.65
+  },
+  "hound_idle": {
+    "title": "Hound idle",
+    "category": "Enemy vocals",
+    "bus": "Enemy vocals",
+    "files": [
+      "enemies/hound/hound_idle_01.mp3",
+      "enemies/hound/hound_idle_02.mp3"
+    ],
+    "gain": -15,
+    "loop": false,
+    "priority": 2,
+    "seconds": 1.7
+  },
+  "guardian_warn": {
+    "title": "Guardian warn",
+    "category": "Enemy vocals",
+    "bus": "Enemy vocals",
+    "files": [
+      "enemies/guardian/guardian_warn_01.mp3",
+      "enemies/guardian/guardian_warn_02.mp3"
+    ],
+    "gain": -9,
+    "loop": false,
+    "priority": 2,
+    "seconds": 0.98
+  },
+  "guardian_pain": {
+    "title": "Guardian pain",
+    "category": "Enemy vocals",
+    "bus": "Enemy vocals",
+    "files": [
+      "enemies/guardian/guardian_pain_01.mp3",
+      "enemies/guardian/guardian_pain_02.mp3"
+    ],
+    "gain": -9,
+    "loop": false,
+    "priority": 2,
+    "seconds": 0.76
+  },
+  "guardian_death": {
+    "title": "Guardian death",
+    "category": "Enemy vocals",
+    "bus": "Enemy vocals",
+    "files": [
+      "enemies/guardian/guardian_death_01.mp3",
+      "enemies/guardian/guardian_death_02.mp3"
+    ],
+    "gain": -9,
+    "loop": false,
+    "priority": 2,
+    "seconds": 1.65
+  },
+  "guardian_idle": {
+    "title": "Guardian idle",
+    "category": "Enemy vocals",
+    "bus": "Enemy vocals",
+    "files": [
+      "enemies/guardian/guardian_idle_01.mp3",
+      "enemies/guardian/guardian_idle_02.mp3"
+    ],
+    "gain": -15,
+    "loop": false,
+    "priority": 2,
+    "seconds": 1.7
+  },
+  "penitent_warn": {
+    "title": "Penitent warn",
+    "category": "Enemy vocals",
+    "bus": "Enemy vocals",
+    "files": [
+      "enemies/penitent/penitent_warn_01.mp3",
+      "enemies/penitent/penitent_warn_02.mp3"
+    ],
+    "gain": -9,
+    "loop": false,
+    "priority": 2,
+    "seconds": 0.98
+  },
+  "penitent_pain": {
+    "title": "Penitent pain",
+    "category": "Enemy vocals",
+    "bus": "Enemy vocals",
+    "files": [
+      "enemies/penitent/penitent_pain_01.mp3",
+      "enemies/penitent/penitent_pain_02.mp3"
+    ],
+    "gain": -9,
+    "loop": false,
+    "priority": 2,
+    "seconds": 0.76
+  },
+  "penitent_death": {
+    "title": "Penitent death",
+    "category": "Enemy vocals",
+    "bus": "Enemy vocals",
+    "files": [
+      "enemies/penitent/penitent_death_01.mp3",
+      "enemies/penitent/penitent_death_02.mp3"
+    ],
+    "gain": -9,
+    "loop": false,
+    "priority": 2,
+    "seconds": 1.65
+  },
+  "penitent_idle": {
+    "title": "Penitent idle",
+    "category": "Enemy vocals",
+    "bus": "Enemy vocals",
+    "files": [
+      "enemies/penitent/penitent_idle_01.mp3",
+      "enemies/penitent/penitent_idle_02.mp3"
+    ],
+    "gain": -15,
+    "loop": false,
+    "priority": 2,
+    "seconds": 1.7
+  },
+  "sister_warn": {
+    "title": "Sister warn",
+    "category": "Enemy vocals",
+    "bus": "Enemy vocals",
+    "files": [
+      "enemies/sister/sister_warn_01.mp3",
+      "enemies/sister/sister_warn_02.mp3"
+    ],
+    "gain": -9,
+    "loop": false,
+    "priority": 2,
+    "seconds": 0.98
+  },
+  "sister_pain": {
+    "title": "Sister pain",
+    "category": "Enemy vocals",
+    "bus": "Enemy vocals",
+    "files": [
+      "enemies/sister/sister_pain_01.mp3",
+      "enemies/sister/sister_pain_02.mp3"
+    ],
+    "gain": -9,
+    "loop": false,
+    "priority": 2,
+    "seconds": 0.76
+  },
+  "sister_death": {
+    "title": "Sister death",
+    "category": "Enemy vocals",
+    "bus": "Enemy vocals",
+    "files": [
+      "enemies/sister/sister_death_01.mp3",
+      "enemies/sister/sister_death_02.mp3"
+    ],
+    "gain": -9,
+    "loop": false,
+    "priority": 2,
+    "seconds": 1.65
+  },
+  "sister_idle": {
+    "title": "Sister idle",
+    "category": "Enemy vocals",
+    "bus": "Enemy vocals",
+    "files": [
+      "enemies/sister/sister_idle_01.mp3",
+      "enemies/sister/sister_idle_02.mp3"
+    ],
+    "gain": -15,
+    "loop": false,
+    "priority": 2,
+    "seconds": 1.7
+  },
+  "wraith_warn": {
+    "title": "Wraith warn",
+    "category": "Enemy vocals",
+    "bus": "Enemy vocals",
+    "files": [
+      "enemies/wraith/wraith_warn_01.mp3",
+      "enemies/wraith/wraith_warn_02.mp3"
+    ],
+    "gain": -9,
+    "loop": false,
+    "priority": 2,
+    "seconds": 0.98
+  },
+  "wraith_pain": {
+    "title": "Wraith pain",
+    "category": "Enemy vocals",
+    "bus": "Enemy vocals",
+    "files": [
+      "enemies/wraith/wraith_pain_01.mp3",
+      "enemies/wraith/wraith_pain_02.mp3"
+    ],
+    "gain": -9,
+    "loop": false,
+    "priority": 2,
+    "seconds": 0.76
+  },
+  "wraith_death": {
+    "title": "Wraith death",
+    "category": "Enemy vocals",
+    "bus": "Enemy vocals",
+    "files": [
+      "enemies/wraith/wraith_death_01.mp3",
+      "enemies/wraith/wraith_death_02.mp3"
+    ],
+    "gain": -9,
+    "loop": false,
+    "priority": 2,
+    "seconds": 1.65
+  },
+  "wraith_idle": {
+    "title": "Wraith idle",
+    "category": "Enemy vocals",
+    "bus": "Enemy vocals",
+    "files": [
+      "enemies/wraith/wraith_idle_01.mp3",
+      "enemies/wraith/wraith_idle_02.mp3"
+    ],
+    "gain": -15,
+    "loop": false,
+    "priority": 2,
+    "seconds": 1.7
+  },
+  "pell_warn": {
+    "title": "Pell warn",
+    "category": "Bosses",
+    "bus": "Bosses",
+    "files": [
+      "bosses/pell/pell_warn_01.mp3",
+      "bosses/pell/pell_warn_02.mp3"
+    ],
+    "gain": -5,
+    "loop": false,
+    "priority": 5,
+    "seconds": 1.47
+  },
+  "pell_pain": {
+    "title": "Pell pain",
+    "category": "Bosses",
+    "bus": "Bosses",
+    "files": [
+      "bosses/pell/pell_pain_01.mp3",
+      "bosses/pell/pell_pain_02.mp3"
+    ],
+    "gain": -5,
+    "loop": false,
+    "priority": 5,
+    "seconds": 1.14
+  },
+  "pell_death": {
+    "title": "Pell death",
+    "category": "Bosses",
+    "bus": "Bosses",
+    "files": [
+      "bosses/pell/pell_death_01.mp3",
+      "bosses/pell/pell_death_02.mp3"
+    ],
+    "gain": -5,
+    "loop": false,
+    "priority": 5,
+    "seconds": 2.47
+  },
+  "pell_idle": {
+    "title": "Pell idle",
+    "category": "Bosses",
+    "bus": "Bosses",
+    "files": [
+      "bosses/pell/pell_idle_01.mp3",
+      "bosses/pell/pell_idle_02.mp3"
+    ],
+    "gain": -15,
+    "loop": false,
+    "priority": 5,
+    "seconds": 2.55
+  },
+  "antler_warn": {
+    "title": "Antler warn",
+    "category": "Bosses",
+    "bus": "Bosses",
+    "files": [
+      "bosses/antler/antler_warn_01.mp3",
+      "bosses/antler/antler_warn_02.mp3"
+    ],
+    "gain": -5,
+    "loop": false,
+    "priority": 5,
+    "seconds": 1.47
+  },
+  "antler_pain": {
+    "title": "Antler pain",
+    "category": "Bosses",
+    "bus": "Bosses",
+    "files": [
+      "bosses/antler/antler_pain_01.mp3",
+      "bosses/antler/antler_pain_02.mp3"
+    ],
+    "gain": -5,
+    "loop": false,
+    "priority": 5,
+    "seconds": 1.14
+  },
+  "antler_death": {
+    "title": "Antler death",
+    "category": "Bosses",
+    "bus": "Bosses",
+    "files": [
+      "bosses/antler/antler_death_01.mp3",
+      "bosses/antler/antler_death_02.mp3"
+    ],
+    "gain": -5,
+    "loop": false,
+    "priority": 5,
+    "seconds": 2.47
+  },
+  "antler_idle": {
+    "title": "Antler idle",
+    "category": "Bosses",
+    "bus": "Bosses",
+    "files": [
+      "bosses/antler/antler_idle_01.mp3",
+      "bosses/antler/antler_idle_02.mp3"
+    ],
+    "gain": -15,
+    "loop": false,
+    "priority": 5,
+    "seconds": 2.55
+  },
+  "shears": {
+    "title": "Shears",
+    "category": "Bosses",
+    "bus": "Bosses",
+    "files": [
+      "bosses/shears_01.mp3",
+      "bosses/shears_02.mp3",
+      "bosses/shears_03.mp3"
+    ],
+    "gain": -6,
+    "loop": false,
+    "priority": 5,
+    "seconds": 1.4
+  },
+  "transform": {
+    "title": "Transform",
+    "category": "Bosses",
+    "bus": "Bosses",
+    "files": [
+      "bosses/transform_01.mp3"
+    ],
+    "gain": -6,
+    "loop": false,
+    "priority": 5,
+    "seconds": 3.5
+  },
+  "roots": {
+    "title": "Roots",
+    "category": "Bosses",
+    "bus": "Bosses",
+    "files": [
+      "bosses/roots_01.mp3",
+      "bosses/roots_02.mp3"
+    ],
+    "gain": -8,
+    "loop": false,
+    "priority": 5,
+    "seconds": 1.35
+  },
+  "emerge": {
+    "title": "Emerge",
+    "category": "Bosses",
+    "bus": "Bosses",
+    "files": [
+      "bosses/emerge_01.mp3",
+      "bosses/emerge_02.mp3"
+    ],
+    "gain": -6,
+    "loop": false,
+    "priority": 5,
+    "seconds": 2.8
+  },
+  "crown": {
+    "title": "Crown",
+    "category": "Bosses",
+    "bus": "Bosses",
+    "files": [
+      "bosses/crown_01.mp3"
+    ],
+    "gain": -6,
+    "loop": false,
+    "priority": 5,
+    "seconds": 3.5
+  },
+  "score.menu": {
+    "title": "The Sea Above",
+    "category": "Music",
+    "bus": "Music",
+    "files": [
+      "music/the_sea_above_01.mp3"
+    ],
+    "gain": -14.0,
+    "loop": true,
+    "priority": 1,
+    "seconds": 120
+  },
+  "score.nave": {
+    "title": "Sanctuary of the Forgotten",
+    "category": "Music",
+    "bus": "Music",
+    "files": [
+      "music/sanctuary_of_the_forgotten_01.mp3"
+    ],
+    "gain": -14.0,
+    "loop": true,
+    "priority": 1,
+    "seconds": 120
+  },
+  "score.market": {
+    "title": "The Last Merchant",
+    "category": "Music",
+    "bus": "Music",
+    "files": [
+      "music/the_last_merchant_01.mp3"
+    ],
+    "gain": -14.0,
+    "loop": true,
+    "priority": 1,
+    "seconds": 120
+  },
+  "score.loft": {
+    "title": "Among the Broken Bells",
+    "category": "Music",
+    "bus": "Music",
+    "files": [
+      "music/among_the_broken_bells_01.mp3"
+    ],
+    "gain": -14.0,
+    "loop": true,
+    "priority": 1,
+    "seconds": 120
+  },
+  "score.cell": {
+    "title": "The Unremembered",
+    "category": "Music",
+    "bus": "Music",
+    "files": [
+      "music/the_unremembered_01.mp3"
+    ],
+    "gain": -14.0,
+    "loop": true,
+    "priority": 1,
+    "seconds": 92
+  },
+  "score.sump": {
+    "title": "Beneath the Faithful",
+    "category": "Music",
+    "bus": "Music",
+    "files": [
+      "music/beneath_the_faithful_01.mp3"
+    ],
+    "gain": -14.0,
+    "loop": true,
+    "priority": 1,
+    "seconds": 120
+  },
+  "score.court": {
+    "title": "The Silent Procession",
+    "category": "Music",
+    "bus": "Music",
+    "files": [
+      "music/the_silent_procession_01.mp3"
+    ],
+    "gain": -14.0,
+    "loop": true,
+    "priority": 1,
+    "seconds": 120
+  },
+  "score.kiln": {
+    "title": "The Burning Sacrament",
+    "category": "Music",
+    "bus": "Music",
+    "files": [
+      "music/the_burning_sacrament_01.mp3"
+    ],
+    "gain": -14.0,
+    "loop": true,
+    "priority": 1,
+    "seconds": 96
+  },
+  "score.weir": {
+    "title": "What Sleeps Below",
+    "category": "Music",
+    "bus": "Music",
+    "files": [
+      "music/what_sleeps_below_01.mp3"
+    ],
+    "gain": -14.0,
+    "loop": true,
+    "priority": 1,
+    "seconds": 120
+  },
+  "score.pell": {
+    "title": "The Executioner's Liturgy",
+    "category": "Music",
+    "bus": "Music",
+    "files": [
+      "music/the_executioners_liturgy_01.mp3"
+    ],
+    "gain": -14.0,
+    "loop": true,
+    "priority": 1,
+    "seconds": 198
+  },
+  "score.antler": {
+    "title": "A Crown Beneath the Water",
+    "category": "Music",
+    "bus": "Music",
+    "files": [
+      "music/a_crown_beneath_the_water_01.mp3"
+    ],
+    "gain": -14.0,
+    "loop": true,
+    "priority": 1,
+    "seconds": 198
+  },
+  "score.rest": {
+    "title": "Ashen Rest",
+    "category": "Music",
+    "bus": "Music",
+    "files": [
+      "music/ashen_rest_01.mp3"
+    ],
+    "gain": -14.0,
+    "loop": false,
+    "priority": 1,
+    "seconds": 6
+  },
+  "score.secret": {
+    "title": "The Hidden Aperture",
+    "category": "Music",
+    "bus": "Music",
+    "files": [
+      "music/the_hidden_aperture_01.mp3"
+    ],
+    "gain": -14.0,
+    "loop": false,
+    "priority": 1,
+    "seconds": 6
+  },
+  "score.relic": {
+    "title": "Gold in the Flood",
+    "category": "Music",
+    "bus": "Music",
+    "files": [
+      "music/gold_in_the_flood_01.mp3"
+    ],
+    "gain": -14.0,
+    "loop": false,
+    "priority": 1,
+    "seconds": 6
+  },
+  "score.skill": {
+    "title": "The Rose Opens",
+    "category": "Music",
+    "bus": "Music",
+    "files": [
+      "music/the_rose_opens_01.mp3"
+    ],
+    "gain": -14.0,
+    "loop": false,
+    "priority": 1,
+    "seconds": 6
+  },
+  "score.level": {
+    "title": "Another Vigil",
+    "category": "Music",
+    "bus": "Music",
+    "files": [
+      "music/another_vigil_01.mp3"
+    ],
+    "gain": -14.0,
+    "loop": false,
+    "priority": 1,
+    "seconds": 6
+  },
+  "score.death": {
+    "title": "An Unanswered Bell",
+    "category": "Music",
+    "bus": "Music",
+    "files": [
+      "music/an_unanswered_bell_01.mp3"
+    ],
+    "gain": -14.0,
+    "loop": false,
+    "priority": 1,
+    "seconds": 9
+  },
+  "score.intro": {
+    "title": "Threshold of Judgment",
+    "category": "Music",
+    "bus": "Music",
+    "files": [
+      "music/threshold_of_judgment_01.mp3"
+    ],
+    "gain": -14.0,
+    "loop": false,
+    "priority": 1,
+    "seconds": 6
+  },
+  "score.victory": {
+    "title": "The Broken Seal",
+    "category": "Music",
+    "bus": "Music",
+    "files": [
+      "music/the_broken_seal_01.mp3"
+    ],
+    "gain": -14.0,
+    "loop": false,
+    "priority": 1,
+    "seconds": 12
+  },
+  "score.region": {
+    "title": "Beyond the Arch",
+    "category": "Music",
+    "bus": "Music",
+    "files": [
+      "music/beyond_the_arch_01.mp3"
+    ],
+    "gain": -14.0,
+    "loop": false,
+    "priority": 1,
+    "seconds": 6
+  },
+  "score.end": {
+    "title": "The Sea Remembers",
+    "category": "Music",
+    "bus": "Music",
+    "files": [
+      "music/the_sea_remembers_01.mp3"
+    ],
+    "gain": -14.0,
+    "loop": false,
+    "priority": 1,
+    "seconds": 18
+  }
+}

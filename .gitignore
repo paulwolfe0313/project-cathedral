@@ -1,3 +1,20 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+# Private audio, isolated samples, imports and workstation metadata.
+/assets/audio/
+*.mp3
+*.ogg
+*.flac
+*.wav
+*.mp3.import
+*.wav.import
+*.ogg.import
+*.flac.import
+*.dpapi
+/tools/audio/__pycache__/
+/reviews/held_sea/
+*.avi
+*.mp4
+*.webm

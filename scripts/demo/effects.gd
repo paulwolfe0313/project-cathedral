@@ -39,6 +39,7 @@ func impact(p: Vector2, color: Color, amount: int,weight:=0) -> void:
 
 func launch(at: Vector2,speed: Vector2,damage: int,kind: String,friendly:=false,life:=3.3) -> void:
 	shots.append([at,speed,damage,kind,life,friendly])
+	if kind in ["arrow","fire"]: game.sound.one("flight",at)
 
 func surface(hit: Dictionary,kind: String,direction: Vector2) -> void:
 	var magic := kind in ["chime","star","needle","spell"]
@@ -54,6 +55,7 @@ func surface(hit: Dictionary,kind: String,direction: Vector2) -> void:
 		hit.body.absorb(kind)
 
 func advance(a: Array,dt: float) -> bool:
+	if a[4]<=0: return false
 	var from: Vector2 = a[0]
 	var to: Vector2 = from+a[1]*minf(dt,a[4])
 	var ally: bool = a.size()>5 and a[5]
@@ -62,12 +64,22 @@ func advance(a: Array,dt: float) -> bool:
 	a[0] = hit.get("at",to)
 	if hit.is_empty():
 		return a[4]>0 and Rect2(Vector2.ZERO,game.room.dim).has_point(to)
+	a[4] = 0.0 # Consume before dispatch so a repeated callback cannot replay the collision.
+	var point := to_global(hit.at)
+	var speed: float = a[1].length()
 	if hit.has("actor"):
 		emit("magic" if a[3] in ["chime","star","needle"] else "projectile",hit.at,1)
-		if ally: hit.actor.receive(a[2],1)
-		else: game.hero.hit(a[2],int(signf(a[1].x)))
+		if ally:
+			var prior: int = hit.actor.hp
+			hit.actor.receive(a[2],1)
+			if hit.actor.hp<prior:
+				game.foley.impact(a[3],game.foley.armor_of(hit.actor),point,prior-hit.actor.hp,speed)
+		else:
+			game.hero.hit(a[2],int(signf(a[1].x)),a[3],point,speed)
 	else:
 		surface(hit,a[3],a[1])
+		game.foley.impact(a[3],hit.surface,point,0,speed)
+		if game.room.world: game.room.world.ripple(hit.at,.8,true)
 	return false
 
 func arrow(at: Vector2,target: Vector2,damage: int,kind: String="arrow") -> void:
@@ -126,11 +138,14 @@ func _physics_process(dt: float) -> void:
 		t.delay -= dt
 		if t.delay>0:
 			continue
+		if t.delay+dt>0 and game.room.world:
+			if t.kind=="eruption": game.room.world.ripple(Vector2(t.x,game.room.ground),2.1,true)
+			else: game.sound.one("wax",Vector2(t.x,game.room.ground),-3,1,.26)
 		t.life -= dt
 		var height := 19 if t.kind!="eruption" else 94
 		if not t.landed and game.hero.invulnerable<=0 and game.hero.receives(Rect2(t.x-24,game.room.ground-height,48,height+1)):
 			t.landed = true
-			game.hero.hit(t.damage,1 if game.hero.position.x>=t.x else -1)
+			game.hero.hit(t.damage,1 if game.hero.position.x>=t.x else -1,t.kind)
 		if t.life<=0:
 			traps.remove_at(i)
 

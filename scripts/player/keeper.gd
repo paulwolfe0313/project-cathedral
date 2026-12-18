@@ -12,6 +12,7 @@ var low_stamina := 0.0
 var recovering := 0.0
 var missed := false
 var hit_stone := false
+var swing_heard := false
 var game
 var ladder: Array = []
 var dropping := 0.0
@@ -76,11 +77,12 @@ func active_contact() -> bool:
 	var progress := 1.0-swing_time/swing_total
 	return progress>=0.30 and progress<=0.63
 
-func hit(amount: int, direction: int) -> void:
+func hit(amount: int, direction: int, source: String="strike", at:=Vector2.INF, speed:=220.0) -> void:
 	if inspect_safe or invulnerable > 0 or not game.playing():
 		return
 	var taken := maxi(2,amount-defense)
 	health = maxi(0,health-taken)
+	game.foley.hurt(self,taken,source,at,speed)
 	invulnerable = 0.85
 	hurt = 0.21
 	_cancel()
@@ -151,6 +153,7 @@ func _strike(force: float) -> void:
 	recovery = Forms.RECOVERY
 	if stamina<Forms.DATA.cross[1]: exhausted = true
 	form = next
+	swing_heard = false
 	last_roll = 0
 	combo = 1 if not heavy else 0
 	if form=="return": combo = 2
@@ -199,10 +202,15 @@ func _attack_step(delta: float) -> void:
 	swinging = SWING_TIME*swing_time/swing_total
 	if swing_time<=0:
 		critical = null
+		if heavy: game.sound.one("draw_sword",global_position,-7,.85)
 		if missed and (queued=="" or form not in Forms.FOLLOW):
 			recovering = maxf(recovering,float(Forms.DATA[form][6])/speed_factor)
 		return
 	sample_strike()
+	# The rig accelerates from commit (.14) into contact (.30). Sample once per paid swing.
+	if not swing_heard and 1.0-swing_time/swing_total>=.16:
+		swing_heard = true
+		game.foley.cut(self)
 	if not active_contact():
 		missed = swing_time<swing_total*.36 and struck.is_empty()
 		return
@@ -214,7 +222,10 @@ func _attack_step(delta: float) -> void:
 		struck[foe] = true
 		var damage := swing_damage
 		if form=="plunge" and foe.is_on_floor(): damage = roundi(damage*1.22)
+		var previous_hp: int = foe.hp
 		foe.receive(damage,poise_force,form=="mercy")
+		if foe.hp<previous_hp:
+			game.foley.contact(self,foe,previous_hp-foe.hp)
 	if not hit_stone and struck.is_empty():
 		var edge: PackedVector2Array = self.edge()
 		if edge.size()>1:
@@ -222,6 +233,7 @@ func _attack_step(delta: float) -> void:
 			if not hit.is_empty():
 				hit_stone = true
 				game.fx.surface(hit,"blade",Vector2(facing,0))
+				game.foley.impact(game.gear.weapon,hit.surface,hit.at,0,reach/maxf(.1,swing_total*.62),heavy)
 	game.fx.cut(area)
 
 func _combat(delta: float, floor_now: bool) -> void:
@@ -232,6 +244,7 @@ func _combat(delta: float, floor_now: bool) -> void:
 			return
 	if floor_now and Input.is_action_just_pressed("drink") and flasks>0 and health<max_hp:
 		healing = drink_duration
+		game.sound.one("pouch",global_position)
 		consumed = false
 		clear_intent()
 	elif charge>0:
@@ -254,13 +267,19 @@ func sip(delta: float) -> void:
 	amber = maxf(0,amber-delta)
 	if healing<=0:
 		return
+	var prior := (1.0-healing/drink_duration)*26
 	healing = maxf(0,healing-delta)
+	var frame := (1.0-healing/drink_duration)*26
+	for beat in [5,10,18,23]:
+		if prior<beat and frame>=beat:
+			game.sound.one({5:"cork",10:"drink",18:"relief",23:"pouch"}[beat],global_position)
 	if not consumed and 1.0-healing/drink_duration+0.00001>=SIP:
 		consumed = true
 		if health>0 and health<max_hp and flasks>0:
 			flasks -= 1
 			health = mini(max_hp,health+flask_value)
 			amber = 0.54
+			game.sound.one("heal",global_position)
 
 func place(at: Vector2) -> void:
 	quiet_steps = 0

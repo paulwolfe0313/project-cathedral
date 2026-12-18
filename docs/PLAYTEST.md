@@ -1,5 +1,7 @@
 # The Held Sea | Playtest
 
+> **The Held Sea** · See [world and studio controls](HELD_SEA.md) and [Audio Studio](AUDIO_PIPELINE.md). Hold V at the Countercourt grip and steer with A/D. Release V or jump to let go. This optional route unlocks nothing. Press Q in Settings for the expanded mix, lighting and weather controls.
+
 See [combat, drills, settings and equipment](VESPER.md) and the [local comparison gallery](../reviews/phase_4a/index.html).
 
 Use `-- --trial` for a disposable run. K toggles effects and F7 displays collision and attack guides. Press F or LT once to drink while grounded and injured. The charge is spent 700 ms into the 1.30 s animation. Try [Enemy Studio](ENEMY_STUDIO.md) for single fights or [Character Studio](CHARACTER_STUDIO.md) with `-- --vial` to inspect the flask.

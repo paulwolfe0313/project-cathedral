@@ -9,6 +9,25 @@ var path := ""
 var note := AudioStreamPlayer.new()
 var song := AudioStreamPlayer.new()
 var limit := 0
+var advanced := {"Ambience":10,"Environmental Effects":10,"Weather":10,"Player":10,"Player vocals":10,
+	"Equipment":10,"Weapons":10,"Impacts":10,"Enemies":10,"Enemy vocals":10,"Bosses":10,"Interface":10,
+	"Reduced lightning":0,"Reflections":1,"Dynamic shadows":1,"Particle density":10,"Lighting":10,"Weather detail":10}
+
+func adjust_advanced(index: int, direction: int) -> void:
+	var label: String = advanced.keys()[index]
+	var toggle := label in ["Reduced lightning","Reflections","Dynamic shadows"]
+	advanced[label] = posmod(advanced[label]+direction,2 if toggle else 11)
+	apply()
+	save_options()
+
+func apply_region(world) -> void:
+	if not world: return
+	world.calm = bool(advanced["Reduced lightning"])
+	world.reflections = bool(advanced.Reflections)
+	world.shadows = bool(advanced["Dynamic shadows"])
+	world.density = advanced["Particle density"]*.1
+	world.light = advanced.Lighting*.1
+	world.rain_scale = advanced["Weather detail"]*.1
 
 func bind(session) -> void:
 	g = session
@@ -18,6 +37,8 @@ func bind(session) -> void:
 		var desk := DisplayServer.screen_get_size()
 		for i in SIZES.size():
 			if desk.x>=SIZES[i].x and desk.y>=SIZES[i].y: limit = i
+		note.bus = "Interface"
+		song.bus = "Music"
 		add_child(note)
 		add_child(song)
 		tone()
@@ -56,10 +77,15 @@ func load_options() -> void:
 		var v = cfg.get_value("vesper",ROWS[i],values[i])
 		if v is int: values[i] = clampi(v,0,maximum(i))
 
+	for label in advanced:
+		var v = cfg.get_value("soundscape",label,advanced[label])
+		if v is int: advanced[label] = clampi(v,0,1 if label in ["Reduced lightning","Reflections","Dynamic shadows"] else 10)
+
 func save_options() -> void:
 	if path.is_empty() or (path==FILE and g.Chronicle.review_run()): return
 	var cfg := ConfigFile.new()
 	for i in values.size(): cfg.set_value("vesper",ROWS[i],values[i])
+	for label in advanced: cfg.set_value("soundscape",label,advanced[label])
 	if cfg.save(path)!=OK: g.say("Could not store display preferences")
 
 func maximum(i: int) -> int:
@@ -84,9 +110,10 @@ func adjust(i: int,d: int) -> void:
 func apply(display:=false) -> void:
 	for i in 3: g.settings[i] = bool(values[i])
 	g.clean_view = not values[3]
-	if note.is_inside_tree():
-		note.volume_db = linear_to_db(maxf(.00001,values[6]*values[8]*.01))
-		song.volume_db = linear_to_db(maxf(.00001,values[6]*values[7]*.01))
+	for bus in g.sound.BUSES:
+		if advanced.has(bus): g.sound.trims[bus] = advanced[bus]*.1
+	if g.room: apply_region(g.room.world)
+	g.sound.mix_levels(values[6]*.1,values[7]*.1,values[8]*.1)
 	if display:
 		var w := get_window()
 		w.mode = Window.MODE_FULLSCREEN if values[9] else Window.MODE_WINDOWED

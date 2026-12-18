@@ -13,6 +13,7 @@ static func warm() -> void:
 		for key in District.ROOMS:
 			vaults[key] = load("res://assets/environment/vaults/"+key+".png")
 
+var world
 var baking := false
 var drained := false
 var id: String
@@ -40,6 +41,16 @@ func build(session, key: String, bake:=false) -> void:
 		backdrop.z_index = -4
 		add_child(backdrop)
 		props.free()
+	elif ResourceLoader.exists("res://assets/environment/architecture/"+id+".png"):
+		world = preload("res://scenes/world/region.tscn").instantiate()
+		add_child(world)
+		add_child(props)
+		props.z_index = 0
+		# Retain the hand-animated burn and mount it on the new posts.
+		var mounts: Array = {"loft":[[36,644],[432,636],[828,498],[1026,386],[234,203],[630,186]],
+			"nave":[[408,402],[916,402]],"cell":[[145,221]],"sump":[[364,563],[910,397],[1456,563]],
+			"kiln":[[165,209],[827,209]]}.get(id,[])
+		for mount in mounts: _mount(mount[0],mount[1])
 	else:
 		warm()
 		var stone := Sprite2D.new()

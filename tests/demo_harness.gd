@@ -31,6 +31,12 @@ func start() -> void:
 
 func finish() -> void:
 	print(checks," checks, ",failed," failed")
+	# The dummy audio thread advances on wall time even under --fixed-fps.
+	# Release the fixture, then let the mixer retire the last playback references.
+	for child in root.get_children(): child.queue_free()
+	for i in 8:
+		await process_frame
+		if DisplayServer.get_name()=="headless": OS.delay_msec(12)
 	quit(1 if failed else 0)
 
 func duel(target, ticks: int) -> void:
