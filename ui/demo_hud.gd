@@ -5,6 +5,8 @@ const PAUSE := ["Resume","Inventory","Character","Rose Window","World map","Sett
 @onready var book = $Journal
 @onready var prefs = $Preferences
 @onready var strip: HBoxContainer = $Strip
+var press_flash := 0.0
+var parent_row := 0
 var command := ""
 var mixer := false
 var mix_row := 0
@@ -49,6 +51,7 @@ func arm(action: String,title: String) -> void:
 
 func confirm() -> void:
 	match modal:
+		"witness": g.intake.rest()
 		"skill":
 			if Gear.eligible(g.selected,g.skills) and g.points()>=Gear.cost(g.selected):
 				g.invest(g.selected)
@@ -92,6 +95,7 @@ func _input(e: InputEvent) -> void:
 	hover = key
 	book.hover = key
 	if e is InputEventMouseMotion:
+		if e.relative.is_zero_approx(): return
 		if key.begins_with("choice") and modal=="" and g.mode in ["title","confirm","pause","settings"]:
 			g.cursor = key.trim_prefix("choice").to_int()
 		if dragging and e.button_mask&MOUSE_BUTTON_MASK_LEFT:
@@ -125,12 +129,14 @@ func navigate() -> void:
 	var back := pressed("cancel") or pressed("quit_game") or key=="back"
 	var x := int(pressed("move_right") or pressed("ui_right"))-int(pressed("move_left") or pressed("ui_left"))
 	var y := int(pressed("south") or pressed("ui_down") or key=="down")-int(pressed("north") or pressed("ui_up") or key=="up")
-	if x or y or key!="" or ok or back: prefs.sound(ok)
+	if ok or key.begins_with("choice"): press_flash = .13
+	if x or y or key!="" or ok or back: prefs.sound(ok or key.begins_with("choice"))
 	if modal!="":
-		if back: modal = ""
+		if back or key=="no" or (ok and answer==0):
+			if modal=="witness": g.mode = "play"
+			modal = ""
 		elif x or y: answer = 1-answer
 		elif key=="yes" or (ok and answer==1): confirm()
-		elif ok or key=="no": modal = ""
 		return
 	if key.begins_with("choice"):
 		g.cursor = key.trim_prefix("choice").to_int()
@@ -144,7 +150,8 @@ func navigate() -> void:
 					0:
 						if not g.resume_data.is_empty(): g.begin(true)
 					1:
-						if g.resume_data.is_empty(): g.begin(false)
+						if g.protected_slot: return
+						if not g.occupied: g.begin(false)
 						else:
 							g.mode = "confirm"
 							g.cursor = 0
@@ -192,6 +199,7 @@ func navigate() -> void:
 
 func subpage(kind: String) -> void:
 	g.previous = g.mode
+	parent_row = g.cursor
 	g.cursor = 0
 	if kind=="controls":
 		return_to = g.previous
@@ -200,14 +208,14 @@ func subpage(kind: String) -> void:
 
 func leave_subpage() -> void:
 	g.mode = g.previous
-	g.cursor = 1 if g.mode=="title" and g.resume_data.is_empty() else 0
+	g.cursor = parent_row
 
 func journal_input(key: String,x: int,y: int,ok: bool,back: bool) -> void:
 	var tab := int(pressed("pages") or pressed("next_tab") or key=="next")-int(pressed("prev_tab") or key=="prev")
 	if back or (g.page<4 and pressed(["pack","stats","rose","atlas"][g.page])):
 		g.from_font = false
 		g.mode = return_to if return_to!="" else "play"
-		g.cursor = 1 if g.mode=="title" and g.resume_data.is_empty() else 0
+		g.cursor = parent_row if return_to!="" else 0
 		return_to = ""
 		return
 	if return_to!="": return
@@ -242,7 +250,12 @@ func journal_input(key: String,x: int,y: int,ok: bool,back: bool) -> void:
 			if ok:
 				if not g.from_font or g.brass<g.price(): g.increase(g.cursor)
 				else: arm("level","Raise %s for %d brass?" % [Gear.ATTRIBUTES[g.cursor],g.price()])
-		2,3: chart_input(key,x,y,ok)
+		2,3:
+			if g.page==3 and (pressed("recall") or key=="record") and g.physical:
+				book.recording = not book.recording
+				book.sheet = 0
+			elif book.recording: book.sheet = max(0,book.sheet+y)
+			else: chart_input(key,x,y,ok)
 
 func chart_input(key: String,x: int,y: int,ok: bool) -> void:
 	var rose: bool = g.page==2
@@ -263,7 +276,9 @@ func chart_input(key: String,x: int,y: int,ok: bool) -> void:
 		if dir==Vector2.ZERO: g.pan -= Vector2(x,y)*8
 	elif x or y: g._move_glass(Vector2(x,y))
 	var bounds: Vector2 = Vector2(215,134)*g.zoom
-	g.pan = g.pan.clamp(-bounds,bounds)
+	var lower := -bounds
+	if not rose and g.physical and g.seen.has("intake"): lower = Vector2(-652,-311)*g.zoom
+	g.pan = g.pan.clamp(lower,bounds)
 	if rose:
 		if (key=="refund" or pressed("reset_tree")) and not g.skills.is_empty():
 			if g.from_font: arm("refund","Return all Rose points?")
@@ -284,21 +299,23 @@ func button_glyph(code: String) -> Texture2D:
 	return glyphs[code]
 
 func prompts() -> void:
-	strip.visible = not overlay.visible and g.mode in ["title","pause","confirm","book","credits","settings","victory"]
+	strip.visible = not g.has_meta("veyr_unlettered") and not overlay.visible and g.mode in ["title","pause","confirm","book","credits","settings","victory"]
 	if not strip.visible: return
-	var signature := str([g.mode,g.page,g.use_pad,return_to,g.from_font])
+	var signature := str([g.mode,g.page,g.use_pad,return_to,g.from_font,book.recording])
 	if signature==hint: return
 	hint = signature
 	var entries := []
 	if g.mode=="book" and return_to=="":
 		entries.append(["next","Z / Q","LB RB","Pages"])
 		if g.page==0: entries.append(["sort","X","X","Sort"])
-		if g.page in [2,3]:
+		if g.page==3 and book.recording:
+			entries.append(["","W / S","D-pad","Older / newer"])
+		elif g.page in [2,3]:
 			entries.append(["center","Home","R3","Focus"])
 			entries.append(["plus","F / R","LT RT","Zoom"])
 			entries.append(["","Shift + WASD","RS","Pan"])
 	elif g.mode in ["settings","title","pause","confirm"]: entries.append(["down","W / S","D-pad","Select"])
-	if g.mode!="book" or (return_to=="" and g.page<4): entries.append(["apply","Enter","A","Confirm"])
+	if g.mode!="book" or (return_to=="" and g.page<4 and not book.recording): entries.append(["apply","Enter","A","Confirm"])
 	if g.mode!="title": entries.append(["back","Esc","B","Back"])
 	for child in strip.get_children():
 		strip.remove_child(child)
@@ -337,10 +354,11 @@ func prompts() -> void:
 func _process(dt: float) -> void:
 	if not g or not is_visible_in_tree(): return
 	position = ((get_viewport_rect().size-Vector2(640,360))/2).round()
+	press_flash = maxf(0,press_flash-dt)
 	if not prefs.values[4]: clock += dt
 	if not g.boss: boss_name = ""
 	var title: bool = g.mode in ["title","confirm","credits"] or (g.mode=="settings" and g.previous=="title") or return_to=="title"
-	if prefs.song.is_inside_tree() and not g.sound.library.available("score.menu"):
+	if prefs.song.is_inside_tree() and not g.sound.library.available("score.court"):
 		if title and not prefs.song.playing: prefs.song.play()
 		if not title and prefs.song.playing: prefs.song.stop()
 	var page_id: String = g.mode+str(g.page)
@@ -355,7 +373,7 @@ func _process(dt: float) -> void:
 		fade = maxf(0,fade-dt)
 		book.modulate.a = 1-fade*2.5
 		book.animate(dt)
-	overlay.visible = modal!="" or (g.mode=="book" and g.notice_time>1.1 and g.notice!="" and g.notice!="Explore west for the Foundry Key")
+	overlay.visible = modal!="" or (g.mode=="book" and g.found.is_empty() and g.notice_time>1.1 and g.notice!="" and g.notice!="Explore west for the Foundry Key")
 	if overlay.visible: overlay.queue_redraw()
 	prompts()
 	var p = g.hero
@@ -374,14 +392,16 @@ func _draw() -> void:
 	if g.mode=="book": return
 	if g.mode in ["title","confirm","credits"] or (g.mode=="settings" and g.previous=="title"):
 		title_art()
+	if g.mode=="cinema":
+		preload("res://scripts/count/records.gd").ceremony(self,g.second)
+		return
 	if g.mode in ["play","travel","dead"]:
 		vitals()
-		if g.mode=="dead":
-			box(-700,-480,2048,1280,Color("110511b0"))
-			panel(135,126,370,106,1)
-			heading("The flame gutters",320,169,25,IV)
-			rule(320,183,267)
-			text_at("Returning to "+District.ROOMS[g.bound].name,320,207,12,GOLD)
+		if g.mode=="dead" and g.transition<1.32:
+			var y := 86 if g.hero.position.y-g.track.y>0 else 276
+			panel(146,y-34,348,68,1)
+			heading("The flame gutters",320,y-5,18,IV)
+			text_at("Returning to "+g.checkpoint_name(),320,y+15,12,GOLD)
 		elif g.mode=="travel":
 			box(-700,-480,2048,1280,Color(0,0,.04,.46))
 			heading("Passage to "+District.ROOMS[g.destination].name,320,181,19)
@@ -390,8 +410,7 @@ func _draw() -> void:
 	if g.mode!="title": box(-700,-480,2048,1280,Color("02030cb5"))
 	match g.mode:
 		"title":
-			for i in TITLE.size():
-				choice("choice"+str(i),TITLE[i],161,151+i*26,190,g.cursor==i,i==0 and g.resume_data.is_empty(),26)
+			pass
 		"pause":
 			panel(181,33,278,283)
 			heading("Pilgrimage paused",320,69,20)
@@ -401,16 +420,16 @@ func _draw() -> void:
 		"confirm":
 			panel(117,104,406,149,1)
 			heading("Replace saved journey?",320,141,20)
-			text_at("A new pilgrimage will replace the current slot.",320,165,12,FAINT)
+			text_at("Replace   /   "+preload("res://ui/veyr.gd").location(self),320,165,12,FAINT,0,350)
 			for i in 2: choice("choice"+str(i),["Keep my save","Begin anew"][i],320,193+i*29,208,g.cursor==i)
 		"settings": settings()
 		"credits":
 			panel(126,69,388,218)
 			heading("Project Cathedral",320,118,26)
 			rule(320,133,253)
-			text_at("T H E   H E L D   S E A",320,160,12,GOLD)
-			text_at("An original journey through the drowned district",320,187,12,IV)
-			text_at("Built with Godot 4.8 and Aseprite",320,209,12,FAINT)
+			text_at("P R O D U C T I O N",320,160,12,GOLD)
+			text_at("Original art and design   ·   Project Cathedral",320,187,12,IV)
+			text_at("Godot 4.8    ·    Aseprite    ·    ElevenLabs",320,209,12,FAINT)
 			choice("back","Return",320,254,176,true)
 		"victory":
 			panel(93,66,454,222)
@@ -423,52 +442,7 @@ func _draw() -> void:
 			choice("apply","Continue exploring",320,255,222,true)
 
 func title_art() -> void:
-	box(-700,-480,2048,1280,BG)
-	draw_texture(CITY,Vector2.ZERO)
-	var shift := roundf(sin(clock*.37)*2)
-	# Brass window reflections move only below the waterline.
-	for i in 17:
-		var ref_y := 251+i*4
-		var drift := roundf(3.0*sin(i*1.65+clock*1.15))
-		part(CITY,302+drift,ref_y,302,ref_y,254,2)
-	for i in 37:
-		var x := 254+fmod(i*97.2+clock*(4+i%5),369)
-		var y := 220+i%9*5+sin(clock*.44+i)*3
-		box(x,y,12+i%6*7,1,Color("bfdfed19"))
-	for i in 64:
-		var x := 40+fmod(i*67+clock*3.4,600)
-		var y := fposmod(317+i*47-clock*(4+i%4),341)
-		box(x,y,1,1,Color(1,.76,.39,.33+.24*sin(i+clock*1.4)))
-	for side in [-1,1]:
-		var edge := 4 if side<0 else 631
-		box(edge,0,5,360,BG)
-		box(edge,0,1,360,LINE)
-		for i in 5: draw_arc(Vector2(edge+side*35,131),122+i*3,-PI,0,70,Color("1a1822"))
-		for i in 4:
-			var x: float = edge-side*(14+i*13)+shift
-			var y := 294+(i*19)%26
-			box(x-3,y+29,12,57,BG)
-			part(ART,x-5,y,202,57,12,36)
-			halo(Vector2(x+1,y),24+sin(clock*3+i)*3,Color("ff712f46"))
-			jewel(x+1,y-2,3,Color("ffc558"))
-			box(x,y-6+sin(i+clock*8),2,6,IV)
-	for i in 40:
-		var x := 246+i*8+shift
-		var y := 6+pow(float(i)/39,1.25)*21
-		draw_line(Vector2(x,y),Vector2(x+9,y+.6),Color("111527"),2)
-	box(558+shift,25,2,30,Color("151522"))
-	draw_set_transform(Vector2(559+shift,53),sin(clock*.78)*.074)
-	part(ART,-20,-4,190,0,40,32,Color("ac998e"))
-	draw_set_transform(Vector2.ZERO)
-	if g.mode!="title": return
-	halo(Vector2(161,67),103,Color("bf854b17"))
-	rule(161,30,196)
-	text_at("P  R  O  J  E  C  T",161,54,12,GOLD)
-	heading("CATHEDRAL",162,92,39,Color("653a26"),284)
-	heading("CATHEDRAL",161,90,39,IV,284)
-	rule(161,104,246)
-	text_at("T H E    H E L D    S E A",161,124,11,TEAL)
-	if g.save_path.is_empty(): text_at("Trial   ·   no saves",515,346,11,FAINT)
+	preload("res://ui/veyr.gd").paint(self)
 
 func settings() -> void:
 	panel(116,8,408,311)
@@ -496,6 +470,11 @@ func settings() -> void:
 			choice(id,"Back",320,y,212,g.cursor==i)
 			continue
 		if g.cursor==i or hover==id: panel(139,y-14,362,28,3 if g.cursor==i else 4)
+		if i in [6,7,8]:
+			box(271,y-2,61,5,BG)
+			box(271,y,61,1,LINE)
+			box(271,y,6*prefs.values[i],1,GOLD)
+			jewel(271+6*prefs.values[i],y,2,GOLD)
 		text_at(prefs.ROWS[i],163,y+4,12,IV,-1)
 		text_at(prefs.describe(i),411,y+4,12,TEAL)
 		hit(id,155,y-10,330,20)
@@ -513,7 +492,11 @@ func draw_question() -> void:
 		return
 	overlay.box(-700,-480,2048,1280,Color("00010cc1"))
 	overlay.panel(113,114,414,131,1)
-	overlay.heading(question,320,158,18,IV,365)
+	if modal=="witness":
+		overlay.heading("Rest at the Witness Seal?",320,136,15,IV)
+		overlay.text_at("Restore health, stamina and owned draughts.",320,153,11,IV)
+		overlay.text_at("Ordinary foes return. The fallen watchman stays dead.",320,168,11,GOLD)
+	else: overlay.heading(question,320,158,18,IV,365)
 	overlay.rule(320,175,298)
 	overlay.hover = hover
 	overlay.choice("no","Cancel",236,209,138,answer==0)
@@ -535,8 +518,11 @@ func vitals() -> void:
 	bar(46,14,127,6,float(p.health)/p.max_hp,smooth_hp,Color("c13743"),Color("712236"))
 	var low: bool = p.exhausted or p.low_stamina>0
 	bar(46,27,107,6,p.stamina/p.max_sp,smooth_sp,ROSE if low else Color("45a997"),Color("225054"))
-	item("flask",25,53)
-	text_at(p.flasks,44,57,13,IV)
+	if p.flask_capacity:
+		item("flask",25,53)
+		text_at(p.flasks,44,57,13,IV)
+	elif g.intake:
+		text_at("XLVII",31,57,12,GOLD,0,0,true)
 	item("brass",70,53)
 	text_at(g.brass,86,57,12,GOLD,-1)
 	if low:
@@ -545,11 +531,11 @@ func vitals() -> void:
 	if p.healing>0: icon(5,137,52)
 	if p.charge>0: icon(2,137,52)
 	if g.playing() and p.critical_target()!=null: text_at(key_hint("Q","R3")+"   Critical",320,69,13,GOLD)
-	text_at(District.ROOMS[g.current].name,620,24,14,IV,1,173,true)
+	text_at(g.intake.location() if g.intake else District.ROOMS[g.current].name,620,24,14,IV,1,180,true)
 	if g.settings[2]: text_at(key_hint("Tab","View")+"   Journal",620,40,11,FAINT,1)
 	if prefs.values[5]:
 		text_at("%d / %d HP     %d / %d SP" % [p.health,p.max_hp,p.stamina,p.max_sp],15,78,11,IV,-1)
-	if g.notice_time>0 and not g.boss:
+	if g.notice_time>0 and not g.boss and g.mode!="dead" and not (g.intake and g.intake.words.speech!="") and not (g.second and g.second.speech.speech!=""):
 		panel(189,9,262,37,4)
 		if g.found!="": item(g.found,222,27)
 		text_at(g.notice,330 if g.found!="" else 320,31,11,IV,0,184 if g.found!="" else 222)
@@ -559,6 +545,12 @@ func vitals() -> void:
 		heading(title,320,104,21,IV)
 		rule(320,114,174)
 	if g.mode!="play": return
+	if g.second and g.second.place:
+		preload("res://scripts/count/records.gd").wing_hud(self,g.second)
+		return
+	if g.intake:
+		g.intake.words.draw(self)
+		return
 	if g.boss:
 		var b = g.boss
 		var title: String = b.TITLES[b.kind]
@@ -571,6 +563,7 @@ func vitals() -> void:
 		bar(210,330,220,6,float(b.hp)/b.maximum,boss_hp,Color("bc3341"),Color("77242a"))
 	else:
 		var near: String = g.room.near(p.position)
+		if g.room.world and g.room.world.rope and g.room.world.rope.held: return
 		if near!="":
 			var verb: String = g.prompt(near)
 			if near=="font" and g.save_path.is_empty(): verb = "Rest and level up"

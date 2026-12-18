@@ -1,5 +1,15 @@
 # Art direction | Iron, glass and an overhead sea
 
+## 4D.3 production decisions
+
+Use the [room register](COUNT_PLACES.md), [Lot 47 sheets](COUNT_HERO.md), [yard mechanisms](RUSK.md) and [record atlas](SECOND_COUNT.md). Keep the same lean, middle-aged 56 px figure in the cell, equipment previews and every animation. Read the frayed hem separately from toes and weapon edges in both directions. Reserve warm brass for decisions, pale dry cloth for changes in water level and the split finger pad for the duplicate record. Show the bell from both levels. Read a moving warning by its shape, timing and point of origin even on mute.
+
+Carry the standard through title, confirmation, overlays, fallback labels and quiet return states. Start with layered, saved Aseprite sources. Keep the body, tools, front and rear garment passes, grip, active tips, heels, pivots and markers independently reviewable. Lua can register, assemble and export. Check individual silhouettes and spacing in Character and Enemy Studio, compare depths in Environment Studio, and listen in Audio Studio. Confirm the final combination on the production camera at 640 × 360 and integer 2×. Use the real room instead of assuming every studio lists the new actors. Preserve master edits, gate replacement on a separate re-export comparison, and retain examples of wall contact, overlaps, approach, recovery, one-frame impacts and quiet poses.
+
+> **4D.2** · Production uses the [prison sheets](INTAKE_ART.md), [barefoot and fitted reels](LOT_47.md) and [royal watchman](WATCHMAN.md) with the revised district opponents. These supersede the comparison-only selection below. Keep the four-way originals and use saved-master exports.
+
+> **4D.1** · The [soldier](POSES_4D1.md) and [opponent](WATCH_4D1.md) comparison masters and published pages live separately under `characters/soldier/trial` and `characters/enemies/watch_trial` in the source and asset trees. Use the corresponding saved-master exporters with `-Trial` for these editions. Keep the original reels available for A/B.
+
 > **Held Sea environment pass** · The [world review](HELD_SEA.md) lists the 26 environmental masters and native room captures. Use [export_world.ps1](../tools/export_world.ps1) to publish edits from saved masters.
 
 > **Phase 3D and 4A** · The [source register](VESPER.md#artwork-and-rebuilding) covers eight additional attack tags and twelve editable UI masters. Export saved layers with `tools/export_soldier.ps1 -FormsOnly` and `tools/export_ui.ps1`. Never rerun authoring over an edited master.

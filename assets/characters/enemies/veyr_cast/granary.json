@@ -1,0 +1,319 @@
+{ "frames": [
+   {
+    "filename": "granary 0.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 200
+   },
+   {
+    "filename": "granary 1.aseprite",
+    "frame": { "x": 336, "y": 0, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 200
+   },
+   {
+    "filename": "granary 2.aseprite",
+    "frame": { "x": 672, "y": 0, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 200
+   },
+   {
+    "filename": "granary 3.aseprite",
+    "frame": { "x": 1008, "y": 0, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 200
+   },
+   {
+    "filename": "granary 4.aseprite",
+    "frame": { "x": 1344, "y": 0, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 200
+   },
+   {
+    "filename": "granary 5.aseprite",
+    "frame": { "x": 1680, "y": 0, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 200
+   },
+   {
+    "filename": "granary 6.aseprite",
+    "frame": { "x": 2016, "y": 0, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 200
+   },
+   {
+    "filename": "granary 7.aseprite",
+    "frame": { "x": 2352, "y": 0, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 200
+   },
+   {
+    "filename": "granary 8.aseprite",
+    "frame": { "x": 0, "y": 176, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 100
+   },
+   {
+    "filename": "granary 9.aseprite",
+    "frame": { "x": 336, "y": 176, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 100
+   },
+   {
+    "filename": "granary 10.aseprite",
+    "frame": { "x": 672, "y": 176, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 100
+   },
+   {
+    "filename": "granary 11.aseprite",
+    "frame": { "x": 1008, "y": 176, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 100
+   },
+   {
+    "filename": "granary 12.aseprite",
+    "frame": { "x": 1344, "y": 176, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 100
+   },
+   {
+    "filename": "granary 13.aseprite",
+    "frame": { "x": 1680, "y": 176, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 100
+   },
+   {
+    "filename": "granary 14.aseprite",
+    "frame": { "x": 2016, "y": 176, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 100
+   },
+   {
+    "filename": "granary 15.aseprite",
+    "frame": { "x": 2352, "y": 176, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 100
+   },
+   {
+    "filename": "granary 16.aseprite",
+    "frame": { "x": 0, "y": 352, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 100
+   },
+   {
+    "filename": "granary 17.aseprite",
+    "frame": { "x": 336, "y": 352, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 100
+   },
+   {
+    "filename": "granary 18.aseprite",
+    "frame": { "x": 672, "y": 352, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 200
+   },
+   {
+    "filename": "granary 19.aseprite",
+    "frame": { "x": 1008, "y": 352, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 67
+   },
+   {
+    "filename": "granary 20.aseprite",
+    "frame": { "x": 1344, "y": 352, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 67
+   },
+   {
+    "filename": "granary 21.aseprite",
+    "frame": { "x": 1680, "y": 352, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 67
+   },
+   {
+    "filename": "granary 22.aseprite",
+    "frame": { "x": 2016, "y": 352, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 67
+   },
+   {
+    "filename": "granary 23.aseprite",
+    "frame": { "x": 2352, "y": 352, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 67
+   },
+   {
+    "filename": "granary 24.aseprite",
+    "frame": { "x": 0, "y": 528, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 65
+   },
+   {
+    "filename": "granary 25.aseprite",
+    "frame": { "x": 336, "y": 528, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 100
+   },
+   {
+    "filename": "granary 26.aseprite",
+    "frame": { "x": 672, "y": 528, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 100
+   },
+   {
+    "filename": "granary 27.aseprite",
+    "frame": { "x": 1008, "y": 528, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 100
+   },
+   {
+    "filename": "granary 28.aseprite",
+    "frame": { "x": 1344, "y": 528, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 100
+   },
+   {
+    "filename": "granary 29.aseprite",
+    "frame": { "x": 1680, "y": 528, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 100
+   },
+   {
+    "filename": "granary 30.aseprite",
+    "frame": { "x": 2016, "y": 528, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 100
+   },
+   {
+    "filename": "granary 31.aseprite",
+    "frame": { "x": 2352, "y": 528, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 200
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.7-x64",
+  "image": "granary.png",
+  "format": "RGBA8888",
+  "size": { "w": 2688, "h": 704 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "work", "from": 0, "to": 7, "direction": "forward", "color": "#000000ff" },
+   { "name": "alert", "from": 8, "to": 11, "direction": "forward", "color": "#000000ff" },
+   { "name": "prepare", "from": 12, "to": 18, "direction": "forward", "color": "#000000ff" },
+   { "name": "commit", "from": 19, "to": 20, "direction": "forward", "color": "#000000ff" },
+   { "name": "strike", "from": 21, "to": 24, "direction": "forward", "color": "#000000ff" },
+   { "name": "recover", "from": 25, "to": 31, "direction": "forward", "color": "#000000ff" }
+  ],
+  "layers": [
+   { "name": "Objects", "opacity": 255, "blendMode": "normal" },
+   { "name": "Tail", "opacity": 255, "blendMode": "normal" },
+   { "name": "Far paws", "opacity": 255, "blendMode": "normal" },
+   { "name": "Haunches", "opacity": 255, "blendMode": "normal" },
+   { "name": "Back and shoulders", "opacity": 255, "blendMode": "normal" },
+   { "name": "Near paws", "opacity": 255, "blendMode": "normal" },
+   { "name": "Neck", "opacity": 255, "blendMode": "normal" },
+   { "name": "Head", "opacity": 255, "blendMode": "normal" },
+   { "name": "Marks", "opacity": 255, "blendMode": "normal" },
+   { "name": "Shed grit", "opacity": 255, "blendMode": "normal" }
+  ]
+ }
+}

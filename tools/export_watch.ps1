@@ -4,15 +4,17 @@ param(
     [string]$Actors = 'sentinel archer guardian penitent halberdier sister hound wraith pell antler',
     [string]$Aseprite = 'C:\Program Files\Aseprite\Aseprite.exe',
     [string]$Godot = "$env:USERPROFILE\Downloads\Godot_v4.8-stable_win64.exe\Godot_v4.8-stable_win64_console.exe",
-    [switch]$ExportOnly
+    [switch]$ExportOnly,
+    [switch]$Trial
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
-$stage = Join-Path $root '.godot/watch-export'
+$folder = if ($Trial) { 'watch_trial' } else { 'watch' }
+$stage = Join-Path $root ".godot/$folder-export"
 New-Item -ItemType Directory -Path $stage -Force | Out-Null
 foreach ($id in $Actors.Split(' ')) {
     if ($id -notmatch '^[a-z]+$') { throw 'Invalid id' }
-    $asset = "characters/enemies/watch/$id"
+    $asset = "characters/enemies/$folder/$id"
     $src = Join-Path $root "art_source/$asset.aseprite"
     $before = (Get-FileHash -LiteralPath $src).Hash
     $meta = Join-Path $stage "$id.json"

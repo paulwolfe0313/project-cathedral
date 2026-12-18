@@ -39,6 +39,10 @@ func _object(key: String, p: Vector2) -> void:
 				box(-1,-31,3,6,INK)
 			else:
 				glow(Vector2(0,-20),26,40,Color("6faac888"))
+			if key=="intake":
+				box(-15,-53,30,9,INK)
+				box(-13,-52,26,1,BRASS)
+				draw_string(ThemeDB.fallback_font,Vector2(-11,-45),"XLVII",HORIZONTAL_ALIGNMENT_LEFT,-1,8,PALE)
 			if rule == "lift":
 				for dx in [-23,22]:
 					box(dx,-700,2,700,BRASS)

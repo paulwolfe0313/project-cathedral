@@ -14,6 +14,8 @@ var chart
 var nav
 var worn := ""
 var reduced := false
+var recording := false
+var sheet := 0
 
 func setup(session,owner_hud) -> void:
 	g = session
@@ -24,10 +26,12 @@ func setup(session,owner_hud) -> void:
 	preview.visible = false
 
 func turn() -> void:
+	recording = false
+	if g.page==3 and (g.current=="intake" or District.WING.has(g.current)): chart.focus()
 	category = 0
 	top = 0
 	chart.scale_to = 1.0
-	chart.offset = Vector2.ZERO
+	chart.offset = g.pan
 	chart.flash = 0
 	chart.hover = ""
 	hover = ""
@@ -66,18 +70,17 @@ func preview_level(index: int) -> Dictionary:
 func animate(dt: float) -> void:
 	clock = nav.clock
 	reduced = nav.prefs.values[4]!=0
-	chart.visible = g.page in [2,3]
+	chart.visible = g.page in [2,3] and not recording
 	if chart.visible: chart.update(dt,clock,reduced)
 	preview.visible = g.page in [0,1]
 	preview.set_process(preview.visible and not reduced)
 	if preview.visible:
-		var set_id: String = g.gear.weapon+"."+g.gear.armor
+		var set_id: String = g.gear.weapon+"."+g.gear.armor+("/lot" if g.hero.barefoot() else "")
 		if set_id!=worn:
 			worn = set_id
-			preview.kit.dress({"coat":1,"plate":2}.get(g.gear.armor,0))
-			preview.kit.selected[5] = g.hero.BLADES.get(g.gear.weapon,0)
+			preview.kit.outfit(g.gear.armor,g.hero.weapon_index(g.gear.weapon),g.hero.barefoot())
 			preview.queue_redraw()
-		var length: int = {"knife":12,"blade":24,"great":39,"tine":39,"shears":32}.get(g.gear.weapon,0)
+		var length: int = {"knife":12,"blade":24,"great":39,"tine":39,"shears":32,"cudgel":14}.get(g.gear.weapon,0)
 		preview.position = Vector2(323-length,230) if g.page==1 else Vector2(318-length,224)
 		preview.scale = Vector2(2,2)
 	queue_redraw()
@@ -158,18 +161,19 @@ func inventory() -> void:
 		var active: bool = category==i
 		if active or hover=="cat"+str(i): box(x-10,87,21,21,Color("513039"))
 		var sample: String = ["","blade","plate","band","tonic","","key","lens"][i]
+		if i==1 and g.hero.barefoot(): sample = "cudgel"
 		if sample=="": icon(8 if i==0 else 13,x,97)
 		else: item(sample,x,97)
 		if active: box(x-9,110,19,1,GOLD)
 		hit("cat"+str(i),x-11,85,23,27)
 	var n: int = list.size()
 	if n==0:
-		text_at("No items collected",120,186,12,FAINT)
+		text_at("No items collected" if g.items.is_empty() else "No matches",120,186,12,FAINT)
 		top = 0
 	else:
 		var row_index := floori(g.cursor/4.0)
 		top = clampi(top,maxi(0,row_index-2),row_index)
-	for i in 12:
+	for i in (12 if n else 0):
 		var index := i+4*top
 		var x := 48+i%4*48
 		var y := 137+floori(i/4.0)*45
@@ -203,8 +207,8 @@ func inventory() -> void:
 	panel(407,48,219,264)
 	var key := selected()
 	if key=="":
-		heading("Empty satchel",516,163)
-		text_at("Change the category to browse.",516,186,11,FAINT)
+		heading("Empty satchel" if g.items.is_empty() else "Empty category",516,163)
+		text_at("Nothing to equip yet." if g.items.is_empty() else "Change the category to browse.",516,186,11,FAINT)
 		return
 	var data: Array = Gear.ITEMS[key]
 	var slot: String = data[0]
@@ -244,12 +248,12 @@ func character() -> void:
 	text_at("%d brass to level" % g.price(),115,271,11,GOLD)
 	if g.from_font:
 		choice("apply","Level up",115,292,170,true,false,22)
-	else: text_at("Rest at a font to level",115,295,11,FAINT)
+	else: text_at("Rest to gain a level",115,295,11,FAINT)
 	shrine(223,48,194,191)
-	heading("The Wanderer",320,258,15)
+	heading("Lot 47" if g.hero.barefoot() else "The Wanderer",320,258,15)
 	text_at("Level %d     ·     %d brass" % [g.level(),g.brass],320,277,12,GOLD)
 	text_at("%d Rose points" % g.points(),320,294,12,TEAL)
-	text_at("Font bound" if g.from_font else "One attribute per level",320,309,10,FAINT)
+	text_at("Checkpoint bound" if g.from_font else "One attribute per level",320,309,10,FAINT)
 	panel(424,48,202,264)
 	heading("Combat",525,74)
 	rule(525,83,160)
@@ -283,20 +287,29 @@ func skills() -> void:
 	lens()
 
 func map_key() -> void:
+	if recording:
+		draw_records()
+		return
 	panel(447,48,179,264)
-	heading("The Held Sea",536,72,16,GOLD)
+	heading("Veyr",536,72,16,GOLD)
 	var id: String = chart.room_at(chart.local_mark())
 	if id=="": id = g.current
 	text_at(District.ROOMS[id].name,536,92,13,IV)
 	var n := 0
 	for i in 6:
 		if int(g.survey.get(id,0)) & (1<<i): n += 1
-	text_at("%d / 6 surveyed   ·   %s tide" % [n,"High" if g.high else "Low"],536,108,10,TEAL)
+	var tide := "High" if g.high else "Low"
+	var status := tide+" tide" if id!="intake" else ("Vent open" if g.flags.has("intake.drawn") else "Vent shut")
+	if id in ["yard","office","archive","ropewalk","lift"]: status = "Intake"
+	if id=="cistern": status = "Raised" if g.second.has("sluice") else "Screen"
+	text_at("%d / 6 surveyed   ·   %s" % [n,status],536,108,10,TEAL)
 	rule(536,117,141)
-	var names := ["You","Font","Locked","Key","Boss","Slain","Lift","Shortcut","Bell","Marker","Ladder","Exit"]
+	if g.physical:
+		choice("record",preload("res://scripts/count/records.gd").title(g,"recall")+"   Field notes",536,235,144,false,false,19)
+	var names := ["You","Rest","Locked","Key","Boss","Slain","Lift","Shortcut","Bell","Marker","Ladder","Exit"]
 	for i in 12:
 		var x := 465+76*(i%2)
-		var y := 134+19*floori(i/2.0)
+		var y := 129+17*floori(i/2.0)
 		icon(i+16,x,y)
 		text_at(names[i],x+11,y+4,11,IV,-1)
 	var target: String = chart.room_at(chart.local_mark())
@@ -309,7 +322,48 @@ func lens() -> void:
 		var id: String = ["minus","center","plus"][i]
 		hit(id,x-26,279,52,26)
 		text_at(["−","Focus","+"][i],x,295,13,TEAL if hover==id else IV)
-	
+
+func draw_records() -> void:
+	var c = g.second
+	var records := preload("res://scripts/count/records.gd")
+	heading("Intake   ·   XLVII",148,74,17,GOLD)
+	rule(148,83,218)
+	var facts: Array[String] = []
+	if c.has("drawer") and not c.has("legacy"): facts.append("Two turns, like Edrin’s belt.")
+	if c.has("slip"): facts.append("First bell   ·   XLVII lowered.")
+	if c.has("rubbing"): facts.append("Rusk signed the damp page.")
+	if c.has("heard.rusk1"): facts.append("He sealed the cage at dawn.")
+	if c.has("proof"): facts.append("Two entries. Different prints.")
+	if c.has("heard.edrin.2"): facts.append("Edrin came back for me.")
+	if c.has("reply"): facts.append("Three taps from below the lift.")
+	if c.has("tally"): facts.append("One tally. Two matching seals.")
+	if facts.is_empty(): facts.append("No papers recovered.")
+	for n in facts.size(): text_at(facts[n],34,105+n*18,12,IV,-1,224)
+	var question := "Who went down in my place?" if c.has("proof") or c.has("noticed") or c.has("slip") or c.has("rubbing") else "Why did Edrin come back?"
+	text_at(question,147,274,13,GOLD,0,239,true)
+	if c.has("tally"): part(records.PAGE,227,54,293,79,24,26)
+	panel(269,52,337,254,4)
+	heading("Words remembered",436,77,15,GOLD)
+	var lines: Array = []
+	for flag in g.flags:
+		if not str(flag).begins_with("count.heard."): continue
+		var id: String = str(flag).get_slice(".",2)
+		if id.begins_with("rusk"):
+			lines.append(["Rusk",records.SCRIPT[id.right(1).to_int()]])
+		else:
+			var row: Array = c.speech.LINES.get(id,preload("res://scripts/intake/voices.gd").LINES.get(id,[]))
+			var n := str(flag).get_slice(".",3).to_int()
+			if n>0 and n<row.size(): lines.append([row[0],row[n]])
+	var pages := maxi(1,ceili(lines.size()/3.))
+	sheet = mini(sheet,pages-1)
+	for j in 3:
+		var index := lines.size()-1-(sheet*3+j)
+		if index<0: break
+		var row: Array = lines[index]
+		text_at(row[0],288,104+57*j,11,TEAL,-1)
+		prose(row[1],288,120+57*j,297,11,IV)
+	text_at("↑ ↓    "+str(sheet+1)+" / "+str(pages),438,291,11,FAINT)
+	choice("record",records.title(g,"recall")+"   Return to map",148,297,171,true,false,21)
 
 func guide() -> void:
 	var rows := [

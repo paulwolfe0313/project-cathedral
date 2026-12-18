@@ -1,0 +1,319 @@
+{ "frames": [
+   {
+    "filename": "lurcher 0.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 200
+   },
+   {
+    "filename": "lurcher 1.aseprite",
+    "frame": { "x": 336, "y": 0, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 200
+   },
+   {
+    "filename": "lurcher 2.aseprite",
+    "frame": { "x": 672, "y": 0, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 200
+   },
+   {
+    "filename": "lurcher 3.aseprite",
+    "frame": { "x": 1008, "y": 0, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 200
+   },
+   {
+    "filename": "lurcher 4.aseprite",
+    "frame": { "x": 1344, "y": 0, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 200
+   },
+   {
+    "filename": "lurcher 5.aseprite",
+    "frame": { "x": 1680, "y": 0, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 200
+   },
+   {
+    "filename": "lurcher 6.aseprite",
+    "frame": { "x": 2016, "y": 0, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 200
+   },
+   {
+    "filename": "lurcher 7.aseprite",
+    "frame": { "x": 2352, "y": 0, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 200
+   },
+   {
+    "filename": "lurcher 8.aseprite",
+    "frame": { "x": 0, "y": 176, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 100
+   },
+   {
+    "filename": "lurcher 9.aseprite",
+    "frame": { "x": 336, "y": 176, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 100
+   },
+   {
+    "filename": "lurcher 10.aseprite",
+    "frame": { "x": 672, "y": 176, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 100
+   },
+   {
+    "filename": "lurcher 11.aseprite",
+    "frame": { "x": 1008, "y": 176, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 100
+   },
+   {
+    "filename": "lurcher 12.aseprite",
+    "frame": { "x": 1344, "y": 176, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 100
+   },
+   {
+    "filename": "lurcher 13.aseprite",
+    "frame": { "x": 1680, "y": 176, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 100
+   },
+   {
+    "filename": "lurcher 14.aseprite",
+    "frame": { "x": 2016, "y": 176, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 100
+   },
+   {
+    "filename": "lurcher 15.aseprite",
+    "frame": { "x": 2352, "y": 176, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 100
+   },
+   {
+    "filename": "lurcher 16.aseprite",
+    "frame": { "x": 0, "y": 352, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 100
+   },
+   {
+    "filename": "lurcher 17.aseprite",
+    "frame": { "x": 336, "y": 352, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 100
+   },
+   {
+    "filename": "lurcher 18.aseprite",
+    "frame": { "x": 672, "y": 352, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 200
+   },
+   {
+    "filename": "lurcher 19.aseprite",
+    "frame": { "x": 1008, "y": 352, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 67
+   },
+   {
+    "filename": "lurcher 20.aseprite",
+    "frame": { "x": 1344, "y": 352, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 67
+   },
+   {
+    "filename": "lurcher 21.aseprite",
+    "frame": { "x": 1680, "y": 352, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 67
+   },
+   {
+    "filename": "lurcher 22.aseprite",
+    "frame": { "x": 2016, "y": 352, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 67
+   },
+   {
+    "filename": "lurcher 23.aseprite",
+    "frame": { "x": 2352, "y": 352, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 67
+   },
+   {
+    "filename": "lurcher 24.aseprite",
+    "frame": { "x": 0, "y": 528, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 65
+   },
+   {
+    "filename": "lurcher 25.aseprite",
+    "frame": { "x": 336, "y": 528, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 100
+   },
+   {
+    "filename": "lurcher 26.aseprite",
+    "frame": { "x": 672, "y": 528, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 100
+   },
+   {
+    "filename": "lurcher 27.aseprite",
+    "frame": { "x": 1008, "y": 528, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 100
+   },
+   {
+    "filename": "lurcher 28.aseprite",
+    "frame": { "x": 1344, "y": 528, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 100
+   },
+   {
+    "filename": "lurcher 29.aseprite",
+    "frame": { "x": 1680, "y": 528, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 100
+   },
+   {
+    "filename": "lurcher 30.aseprite",
+    "frame": { "x": 2016, "y": 528, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 100
+   },
+   {
+    "filename": "lurcher 31.aseprite",
+    "frame": { "x": 2352, "y": 528, "w": 336, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 336, "h": 176 },
+    "sourceSize": { "w": 336, "h": 176 },
+    "duration": 200
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.7-x64",
+  "image": "lurcher.png",
+  "format": "RGBA8888",
+  "size": { "w": 2688, "h": 704 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "work", "from": 0, "to": 7, "direction": "forward", "color": "#000000ff" },
+   { "name": "alert", "from": 8, "to": 11, "direction": "forward", "color": "#000000ff" },
+   { "name": "prepare", "from": 12, "to": 18, "direction": "forward", "color": "#000000ff" },
+   { "name": "commit", "from": 19, "to": 20, "direction": "forward", "color": "#000000ff" },
+   { "name": "strike", "from": 21, "to": 24, "direction": "forward", "color": "#000000ff" },
+   { "name": "recover", "from": 25, "to": 31, "direction": "forward", "color": "#000000ff" }
+  ],
+  "layers": [
+   { "name": "Objects", "opacity": 255, "blendMode": "normal" },
+   { "name": "Tail", "opacity": 255, "blendMode": "normal" },
+   { "name": "Far paws", "opacity": 255, "blendMode": "normal" },
+   { "name": "Haunches", "opacity": 255, "blendMode": "normal" },
+   { "name": "Back and shoulders", "opacity": 255, "blendMode": "normal" },
+   { "name": "Near paws", "opacity": 255, "blendMode": "normal" },
+   { "name": "Neck", "opacity": 255, "blendMode": "normal" },
+   { "name": "Head", "opacity": 255, "blendMode": "normal" },
+   { "name": "Marks", "opacity": 255, "blendMode": "normal" },
+   { "name": "Shed grit", "opacity": 255, "blendMode": "normal" }
+  ]
+ }
+}

@@ -1,0 +1,1953 @@
+{ "frames": [
+   {
+    "filename": "antler 0.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 132
+   },
+   {
+    "filename": "antler 1.aseprite",
+    "frame": { "x": 320, "y": 0, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 132
+   },
+   {
+    "filename": "antler 2.aseprite",
+    "frame": { "x": 640, "y": 0, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 132
+   },
+   {
+    "filename": "antler 3.aseprite",
+    "frame": { "x": 960, "y": 0, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 132
+   },
+   {
+    "filename": "antler 4.aseprite",
+    "frame": { "x": 1280, "y": 0, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 132
+   },
+   {
+    "filename": "antler 5.aseprite",
+    "frame": { "x": 1600, "y": 0, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 132
+   },
+   {
+    "filename": "antler 6.aseprite",
+    "frame": { "x": 1920, "y": 0, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 132
+   },
+   {
+    "filename": "antler 7.aseprite",
+    "frame": { "x": 2240, "y": 0, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 132
+   },
+   {
+    "filename": "antler 8.aseprite",
+    "frame": { "x": 2560, "y": 0, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 132
+   },
+   {
+    "filename": "antler 9.aseprite",
+    "frame": { "x": 2880, "y": 0, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 132
+   },
+   {
+    "filename": "antler 10.aseprite",
+    "frame": { "x": 3200, "y": 0, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 125
+   },
+   {
+    "filename": "antler 11.aseprite",
+    "frame": { "x": 3520, "y": 0, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 125
+   },
+   {
+    "filename": "antler 12.aseprite",
+    "frame": { "x": 0, "y": 216, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 125
+   },
+   {
+    "filename": "antler 13.aseprite",
+    "frame": { "x": 320, "y": 216, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 125
+   },
+   {
+    "filename": "antler 14.aseprite",
+    "frame": { "x": 640, "y": 216, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 125
+   },
+   {
+    "filename": "antler 15.aseprite",
+    "frame": { "x": 960, "y": 216, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 125
+   },
+   {
+    "filename": "antler 16.aseprite",
+    "frame": { "x": 1280, "y": 216, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 125
+   },
+   {
+    "filename": "antler 17.aseprite",
+    "frame": { "x": 1600, "y": 216, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 125
+   },
+   {
+    "filename": "antler 18.aseprite",
+    "frame": { "x": 1920, "y": 216, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 53
+   },
+   {
+    "filename": "antler 19.aseprite",
+    "frame": { "x": 2240, "y": 216, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 53
+   },
+   {
+    "filename": "antler 20.aseprite",
+    "frame": { "x": 2560, "y": 216, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 53
+   },
+   {
+    "filename": "antler 21.aseprite",
+    "frame": { "x": 2880, "y": 216, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 53
+   },
+   {
+    "filename": "antler 22.aseprite",
+    "frame": { "x": 3200, "y": 216, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 53
+   },
+   {
+    "filename": "antler 23.aseprite",
+    "frame": { "x": 3520, "y": 216, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 53
+   },
+   {
+    "filename": "antler 24.aseprite",
+    "frame": { "x": 0, "y": 432, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 53
+   },
+   {
+    "filename": "antler 25.aseprite",
+    "frame": { "x": 320, "y": 432, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 53
+   },
+   {
+    "filename": "antler 26.aseprite",
+    "frame": { "x": 640, "y": 432, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 53
+   },
+   {
+    "filename": "antler 27.aseprite",
+    "frame": { "x": 960, "y": 432, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 53
+   },
+   {
+    "filename": "antler 28.aseprite",
+    "frame": { "x": 1280, "y": 432, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 53
+   },
+   {
+    "filename": "antler 29.aseprite",
+    "frame": { "x": 1600, "y": 432, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 53
+   },
+   {
+    "filename": "antler 30.aseprite",
+    "frame": { "x": 1920, "y": 432, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 53
+   },
+   {
+    "filename": "antler 31.aseprite",
+    "frame": { "x": 2240, "y": 432, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 53
+   },
+   {
+    "filename": "antler 32.aseprite",
+    "frame": { "x": 2560, "y": 432, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 53
+   },
+   {
+    "filename": "antler 33.aseprite",
+    "frame": { "x": 2880, "y": 432, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 53
+   },
+   {
+    "filename": "antler 34.aseprite",
+    "frame": { "x": 3200, "y": 432, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 40
+   },
+   {
+    "filename": "antler 35.aseprite",
+    "frame": { "x": 3520, "y": 432, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 40
+   },
+   {
+    "filename": "antler 36.aseprite",
+    "frame": { "x": 0, "y": 648, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 40
+   },
+   {
+    "filename": "antler 37.aseprite",
+    "frame": { "x": 320, "y": 648, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 40
+   },
+   {
+    "filename": "antler 38.aseprite",
+    "frame": { "x": 640, "y": 648, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 40
+   },
+   {
+    "filename": "antler 39.aseprite",
+    "frame": { "x": 960, "y": 648, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 40
+   },
+   {
+    "filename": "antler 40.aseprite",
+    "frame": { "x": 1280, "y": 648, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 40
+   },
+   {
+    "filename": "antler 41.aseprite",
+    "frame": { "x": 1600, "y": 648, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 40
+   },
+   {
+    "filename": "antler 42.aseprite",
+    "frame": { "x": 1920, "y": 648, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 40
+   },
+   {
+    "filename": "antler 43.aseprite",
+    "frame": { "x": 2240, "y": 648, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 40
+   },
+   {
+    "filename": "antler 44.aseprite",
+    "frame": { "x": 2560, "y": 648, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 40
+   },
+   {
+    "filename": "antler 45.aseprite",
+    "frame": { "x": 2880, "y": 648, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 40
+   },
+   {
+    "filename": "antler 46.aseprite",
+    "frame": { "x": 3200, "y": 648, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 53
+   },
+   {
+    "filename": "antler 47.aseprite",
+    "frame": { "x": 3520, "y": 648, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 53
+   },
+   {
+    "filename": "antler 48.aseprite",
+    "frame": { "x": 0, "y": 864, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 53
+   },
+   {
+    "filename": "antler 49.aseprite",
+    "frame": { "x": 320, "y": 864, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 53
+   },
+   {
+    "filename": "antler 50.aseprite",
+    "frame": { "x": 640, "y": 864, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 53
+   },
+   {
+    "filename": "antler 51.aseprite",
+    "frame": { "x": 960, "y": 864, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 56
+   },
+   {
+    "filename": "antler 52.aseprite",
+    "frame": { "x": 1280, "y": 864, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 56
+   },
+   {
+    "filename": "antler 53.aseprite",
+    "frame": { "x": 1600, "y": 864, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 56
+   },
+   {
+    "filename": "antler 54.aseprite",
+    "frame": { "x": 1920, "y": 864, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 56
+   },
+   {
+    "filename": "antler 55.aseprite",
+    "frame": { "x": 2240, "y": 864, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 56
+   },
+   {
+    "filename": "antler 56.aseprite",
+    "frame": { "x": 2560, "y": 864, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 56
+   },
+   {
+    "filename": "antler 57.aseprite",
+    "frame": { "x": 2880, "y": 864, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 80
+   },
+   {
+    "filename": "antler 58.aseprite",
+    "frame": { "x": 3200, "y": 864, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 80
+   },
+   {
+    "filename": "antler 59.aseprite",
+    "frame": { "x": 3520, "y": 864, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 80
+   },
+   {
+    "filename": "antler 60.aseprite",
+    "frame": { "x": 0, "y": 1080, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 80
+   },
+   {
+    "filename": "antler 61.aseprite",
+    "frame": { "x": 320, "y": 1080, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 80
+   },
+   {
+    "filename": "antler 62.aseprite",
+    "frame": { "x": 640, "y": 1080, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 80
+   },
+   {
+    "filename": "antler 63.aseprite",
+    "frame": { "x": 960, "y": 1080, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 80
+   },
+   {
+    "filename": "antler 64.aseprite",
+    "frame": { "x": 1280, "y": 1080, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 80
+   },
+   {
+    "filename": "antler 65.aseprite",
+    "frame": { "x": 1600, "y": 1080, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 63
+   },
+   {
+    "filename": "antler 66.aseprite",
+    "frame": { "x": 1920, "y": 1080, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 63
+   },
+   {
+    "filename": "antler 67.aseprite",
+    "frame": { "x": 2240, "y": 1080, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 63
+   },
+   {
+    "filename": "antler 68.aseprite",
+    "frame": { "x": 2560, "y": 1080, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 63
+   },
+   {
+    "filename": "antler 69.aseprite",
+    "frame": { "x": 2880, "y": 1080, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 57
+   },
+   {
+    "filename": "antler 70.aseprite",
+    "frame": { "x": 3200, "y": 1080, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 57
+   },
+   {
+    "filename": "antler 71.aseprite",
+    "frame": { "x": 3520, "y": 1080, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 57
+   },
+   {
+    "filename": "antler 72.aseprite",
+    "frame": { "x": 0, "y": 1296, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 57
+   },
+   {
+    "filename": "antler 73.aseprite",
+    "frame": { "x": 320, "y": 1296, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 65
+   },
+   {
+    "filename": "antler 74.aseprite",
+    "frame": { "x": 640, "y": 1296, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 65
+   },
+   {
+    "filename": "antler 75.aseprite",
+    "frame": { "x": 960, "y": 1296, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 75
+   },
+   {
+    "filename": "antler 76.aseprite",
+    "frame": { "x": 1280, "y": 1296, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 100
+   },
+   {
+    "filename": "antler 77.aseprite",
+    "frame": { "x": 1600, "y": 1296, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 118
+   },
+   {
+    "filename": "antler 78.aseprite",
+    "frame": { "x": 1920, "y": 1296, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 130
+   },
+   {
+    "filename": "antler 79.aseprite",
+    "frame": { "x": 2240, "y": 1296, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 65
+   },
+   {
+    "filename": "antler 80.aseprite",
+    "frame": { "x": 2560, "y": 1296, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 53
+   },
+   {
+    "filename": "antler 81.aseprite",
+    "frame": { "x": 2880, "y": 1296, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 49
+   },
+   {
+    "filename": "antler 82.aseprite",
+    "frame": { "x": 3200, "y": 1296, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 54
+   },
+   {
+    "filename": "antler 83.aseprite",
+    "frame": { "x": 3520, "y": 1296, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 64
+   },
+   {
+    "filename": "antler 84.aseprite",
+    "frame": { "x": 0, "y": 1512, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 92
+   },
+   {
+    "filename": "antler 85.aseprite",
+    "frame": { "x": 320, "y": 1512, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 110
+   },
+   {
+    "filename": "antler 86.aseprite",
+    "frame": { "x": 640, "y": 1512, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 128
+   },
+   {
+    "filename": "antler 87.aseprite",
+    "frame": { "x": 960, "y": 1512, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 110
+   },
+   {
+    "filename": "antler 88.aseprite",
+    "frame": { "x": 1280, "y": 1512, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 90
+   },
+   {
+    "filename": "antler 89.aseprite",
+    "frame": { "x": 1600, "y": 1512, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 65
+   },
+   {
+    "filename": "antler 90.aseprite",
+    "frame": { "x": 1920, "y": 1512, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 65
+   },
+   {
+    "filename": "antler 91.aseprite",
+    "frame": { "x": 2240, "y": 1512, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 75
+   },
+   {
+    "filename": "antler 92.aseprite",
+    "frame": { "x": 2560, "y": 1512, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 100
+   },
+   {
+    "filename": "antler 93.aseprite",
+    "frame": { "x": 2880, "y": 1512, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 118
+   },
+   {
+    "filename": "antler 94.aseprite",
+    "frame": { "x": 3200, "y": 1512, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 130
+   },
+   {
+    "filename": "antler 95.aseprite",
+    "frame": { "x": 3520, "y": 1512, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 65
+   },
+   {
+    "filename": "antler 96.aseprite",
+    "frame": { "x": 0, "y": 1728, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 53
+   },
+   {
+    "filename": "antler 97.aseprite",
+    "frame": { "x": 320, "y": 1728, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 49
+   },
+   {
+    "filename": "antler 98.aseprite",
+    "frame": { "x": 640, "y": 1728, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 54
+   },
+   {
+    "filename": "antler 99.aseprite",
+    "frame": { "x": 960, "y": 1728, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 64
+   },
+   {
+    "filename": "antler 100.aseprite",
+    "frame": { "x": 1280, "y": 1728, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 92
+   },
+   {
+    "filename": "antler 101.aseprite",
+    "frame": { "x": 1600, "y": 1728, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 110
+   },
+   {
+    "filename": "antler 102.aseprite",
+    "frame": { "x": 1920, "y": 1728, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 128
+   },
+   {
+    "filename": "antler 103.aseprite",
+    "frame": { "x": 2240, "y": 1728, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 110
+   },
+   {
+    "filename": "antler 104.aseprite",
+    "frame": { "x": 2560, "y": 1728, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 90
+   },
+   {
+    "filename": "antler 105.aseprite",
+    "frame": { "x": 2880, "y": 1728, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 65
+   },
+   {
+    "filename": "antler 106.aseprite",
+    "frame": { "x": 3200, "y": 1728, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 65
+   },
+   {
+    "filename": "antler 107.aseprite",
+    "frame": { "x": 3520, "y": 1728, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 75
+   },
+   {
+    "filename": "antler 108.aseprite",
+    "frame": { "x": 0, "y": 1944, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 100
+   },
+   {
+    "filename": "antler 109.aseprite",
+    "frame": { "x": 320, "y": 1944, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 118
+   },
+   {
+    "filename": "antler 110.aseprite",
+    "frame": { "x": 640, "y": 1944, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 130
+   },
+   {
+    "filename": "antler 111.aseprite",
+    "frame": { "x": 960, "y": 1944, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 65
+   },
+   {
+    "filename": "antler 112.aseprite",
+    "frame": { "x": 1280, "y": 1944, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 53
+   },
+   {
+    "filename": "antler 113.aseprite",
+    "frame": { "x": 1600, "y": 1944, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 49
+   },
+   {
+    "filename": "antler 114.aseprite",
+    "frame": { "x": 1920, "y": 1944, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 54
+   },
+   {
+    "filename": "antler 115.aseprite",
+    "frame": { "x": 2240, "y": 1944, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 64
+   },
+   {
+    "filename": "antler 116.aseprite",
+    "frame": { "x": 2560, "y": 1944, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 92
+   },
+   {
+    "filename": "antler 117.aseprite",
+    "frame": { "x": 2880, "y": 1944, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 110
+   },
+   {
+    "filename": "antler 118.aseprite",
+    "frame": { "x": 3200, "y": 1944, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 128
+   },
+   {
+    "filename": "antler 119.aseprite",
+    "frame": { "x": 3520, "y": 1944, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 110
+   },
+   {
+    "filename": "antler 120.aseprite",
+    "frame": { "x": 0, "y": 2160, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 90
+   },
+   {
+    "filename": "antler 121.aseprite",
+    "frame": { "x": 320, "y": 2160, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 65
+   },
+   {
+    "filename": "antler 122.aseprite",
+    "frame": { "x": 640, "y": 2160, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 65
+   },
+   {
+    "filename": "antler 123.aseprite",
+    "frame": { "x": 960, "y": 2160, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 75
+   },
+   {
+    "filename": "antler 124.aseprite",
+    "frame": { "x": 1280, "y": 2160, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 100
+   },
+   {
+    "filename": "antler 125.aseprite",
+    "frame": { "x": 1600, "y": 2160, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 118
+   },
+   {
+    "filename": "antler 126.aseprite",
+    "frame": { "x": 1920, "y": 2160, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 130
+   },
+   {
+    "filename": "antler 127.aseprite",
+    "frame": { "x": 2240, "y": 2160, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 65
+   },
+   {
+    "filename": "antler 128.aseprite",
+    "frame": { "x": 2560, "y": 2160, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 53
+   },
+   {
+    "filename": "antler 129.aseprite",
+    "frame": { "x": 2880, "y": 2160, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 49
+   },
+   {
+    "filename": "antler 130.aseprite",
+    "frame": { "x": 3200, "y": 2160, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 54
+   },
+   {
+    "filename": "antler 131.aseprite",
+    "frame": { "x": 3520, "y": 2160, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 64
+   },
+   {
+    "filename": "antler 132.aseprite",
+    "frame": { "x": 0, "y": 2376, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 92
+   },
+   {
+    "filename": "antler 133.aseprite",
+    "frame": { "x": 320, "y": 2376, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 110
+   },
+   {
+    "filename": "antler 134.aseprite",
+    "frame": { "x": 640, "y": 2376, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 128
+   },
+   {
+    "filename": "antler 135.aseprite",
+    "frame": { "x": 960, "y": 2376, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 110
+   },
+   {
+    "filename": "antler 136.aseprite",
+    "frame": { "x": 1280, "y": 2376, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 90
+   },
+   {
+    "filename": "antler 137.aseprite",
+    "frame": { "x": 1600, "y": 2376, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 42
+   },
+   {
+    "filename": "antler 138.aseprite",
+    "frame": { "x": 1920, "y": 2376, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 42
+   },
+   {
+    "filename": "antler 139.aseprite",
+    "frame": { "x": 2240, "y": 2376, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 42
+   },
+   {
+    "filename": "antler 140.aseprite",
+    "frame": { "x": 2560, "y": 2376, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 42
+   },
+   {
+    "filename": "antler 141.aseprite",
+    "frame": { "x": 2880, "y": 2376, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 42
+   },
+   {
+    "filename": "antler 142.aseprite",
+    "frame": { "x": 3200, "y": 2376, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 42
+   },
+   {
+    "filename": "antler 143.aseprite",
+    "frame": { "x": 3520, "y": 2376, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 58
+   },
+   {
+    "filename": "antler 144.aseprite",
+    "frame": { "x": 0, "y": 2592, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 58
+   },
+   {
+    "filename": "antler 145.aseprite",
+    "frame": { "x": 320, "y": 2592, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 58
+   },
+   {
+    "filename": "antler 146.aseprite",
+    "frame": { "x": 640, "y": 2592, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 58
+   },
+   {
+    "filename": "antler 147.aseprite",
+    "frame": { "x": 960, "y": 2592, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 58
+   },
+   {
+    "filename": "antler 148.aseprite",
+    "frame": { "x": 1280, "y": 2592, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 58
+   },
+   {
+    "filename": "antler 149.aseprite",
+    "frame": { "x": 1600, "y": 2592, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 58
+   },
+   {
+    "filename": "antler 150.aseprite",
+    "frame": { "x": 1920, "y": 2592, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 58
+   },
+   {
+    "filename": "antler 151.aseprite",
+    "frame": { "x": 2240, "y": 2592, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 58
+   },
+   {
+    "filename": "antler 152.aseprite",
+    "frame": { "x": 2560, "y": 2592, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 58
+   },
+   {
+    "filename": "antler 153.aseprite",
+    "frame": { "x": 2880, "y": 2592, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 78
+   },
+   {
+    "filename": "antler 154.aseprite",
+    "frame": { "x": 3200, "y": 2592, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 78
+   },
+   {
+    "filename": "antler 155.aseprite",
+    "frame": { "x": 3520, "y": 2592, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 78
+   },
+   {
+    "filename": "antler 156.aseprite",
+    "frame": { "x": 0, "y": 2808, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 78
+   },
+   {
+    "filename": "antler 157.aseprite",
+    "frame": { "x": 320, "y": 2808, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 78
+   },
+   {
+    "filename": "antler 158.aseprite",
+    "frame": { "x": 640, "y": 2808, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 78
+   },
+   {
+    "filename": "antler 159.aseprite",
+    "frame": { "x": 960, "y": 2808, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 78
+   },
+   {
+    "filename": "antler 160.aseprite",
+    "frame": { "x": 1280, "y": 2808, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 78
+   },
+   {
+    "filename": "antler 161.aseprite",
+    "frame": { "x": 1600, "y": 2808, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 78
+   },
+   {
+    "filename": "antler 162.aseprite",
+    "frame": { "x": 1920, "y": 2808, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 78
+   },
+   {
+    "filename": "antler 163.aseprite",
+    "frame": { "x": 2240, "y": 2808, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 78
+   },
+   {
+    "filename": "antler 164.aseprite",
+    "frame": { "x": 2560, "y": 2808, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 78
+   },
+   {
+    "filename": "antler 165.aseprite",
+    "frame": { "x": 2880, "y": 2808, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 78
+   },
+   {
+    "filename": "antler 166.aseprite",
+    "frame": { "x": 3200, "y": 2808, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 78
+   },
+   {
+    "filename": "antler 167.aseprite",
+    "frame": { "x": 3520, "y": 2808, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 78
+   },
+   {
+    "filename": "antler 168.aseprite",
+    "frame": { "x": 0, "y": 3024, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 78
+   },
+   {
+    "filename": "antler 169.aseprite",
+    "frame": { "x": 320, "y": 3024, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 78
+   },
+   {
+    "filename": "antler 170.aseprite",
+    "frame": { "x": 640, "y": 3024, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 78
+   },
+   {
+    "filename": "antler 171.aseprite",
+    "frame": { "x": 960, "y": 3024, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 78
+   },
+   {
+    "filename": "antler 172.aseprite",
+    "frame": { "x": 1280, "y": 3024, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 78
+   },
+   {
+    "filename": "antler 173.aseprite",
+    "frame": { "x": 1600, "y": 3024, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 78
+   },
+   {
+    "filename": "antler 174.aseprite",
+    "frame": { "x": 1920, "y": 3024, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 78
+   },
+   {
+    "filename": "antler 175.aseprite",
+    "frame": { "x": 2240, "y": 3024, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 78
+   },
+   {
+    "filename": "antler 176.aseprite",
+    "frame": { "x": 2560, "y": 3024, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 78
+   },
+   {
+    "filename": "antler 177.aseprite",
+    "frame": { "x": 2880, "y": 3024, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 78
+   },
+   {
+    "filename": "antler 178.aseprite",
+    "frame": { "x": 3200, "y": 3024, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 78
+   },
+   {
+    "filename": "antler 179.aseprite",
+    "frame": { "x": 3520, "y": 3024, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 78
+   },
+   {
+    "filename": "antler 180.aseprite",
+    "frame": { "x": 0, "y": 3240, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 78
+   },
+   {
+    "filename": "antler 181.aseprite",
+    "frame": { "x": 320, "y": 3240, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 78
+   },
+   {
+    "filename": "antler 182.aseprite",
+    "frame": { "x": 640, "y": 3240, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 78
+   },
+   {
+    "filename": "antler 183.aseprite",
+    "frame": { "x": 960, "y": 3240, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 78
+   },
+   {
+    "filename": "antler 184.aseprite",
+    "frame": { "x": 1280, "y": 3240, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 78
+   },
+   {
+    "filename": "antler 185.aseprite",
+    "frame": { "x": 1600, "y": 3240, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 88
+   },
+   {
+    "filename": "antler 186.aseprite",
+    "frame": { "x": 1920, "y": 3240, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 88
+   },
+   {
+    "filename": "antler 187.aseprite",
+    "frame": { "x": 2240, "y": 3240, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 88
+   },
+   {
+    "filename": "antler 188.aseprite",
+    "frame": { "x": 2560, "y": 3240, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 88
+   },
+   {
+    "filename": "antler 189.aseprite",
+    "frame": { "x": 2880, "y": 3240, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 88
+   },
+   {
+    "filename": "antler 190.aseprite",
+    "frame": { "x": 3200, "y": 3240, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 88
+   },
+   {
+    "filename": "antler 191.aseprite",
+    "frame": { "x": 3520, "y": 3240, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 88
+   },
+   {
+    "filename": "antler 192.aseprite",
+    "frame": { "x": 0, "y": 3456, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 88
+   },
+   {
+    "filename": "antler 193.aseprite",
+    "frame": { "x": 320, "y": 3456, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 88
+   },
+   {
+    "filename": "antler 194.aseprite",
+    "frame": { "x": 640, "y": 3456, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 88
+   },
+   {
+    "filename": "antler 195.aseprite",
+    "frame": { "x": 960, "y": 3456, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 85
+   },
+   {
+    "filename": "antler 196.aseprite",
+    "frame": { "x": 1280, "y": 3456, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 85
+   },
+   {
+    "filename": "antler 197.aseprite",
+    "frame": { "x": 1600, "y": 3456, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 85
+   },
+   {
+    "filename": "antler 198.aseprite",
+    "frame": { "x": 1920, "y": 3456, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 85
+   },
+   {
+    "filename": "antler 199.aseprite",
+    "frame": { "x": 2240, "y": 3456, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 85
+   },
+   {
+    "filename": "antler 200.aseprite",
+    "frame": { "x": 2560, "y": 3456, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 85
+   },
+   {
+    "filename": "antler 201.aseprite",
+    "frame": { "x": 2880, "y": 3456, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 85
+   },
+   {
+    "filename": "antler 202.aseprite",
+    "frame": { "x": 3200, "y": 3456, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 85
+   },
+   {
+    "filename": "antler 203.aseprite",
+    "frame": { "x": 3520, "y": 3456, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 85
+   },
+   {
+    "filename": "antler 204.aseprite",
+    "frame": { "x": 0, "y": 3672, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 85
+   },
+   {
+    "filename": "antler 205.aseprite",
+    "frame": { "x": 320, "y": 3672, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 85
+   },
+   {
+    "filename": "antler 206.aseprite",
+    "frame": { "x": 640, "y": 3672, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 85
+   },
+   {
+    "filename": "antler 207.aseprite",
+    "frame": { "x": 960, "y": 3672, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 85
+   },
+   {
+    "filename": "antler 208.aseprite",
+    "frame": { "x": 1280, "y": 3672, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 85
+   },
+   {
+    "filename": "antler 209.aseprite",
+    "frame": { "x": 1600, "y": 3672, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 85
+   },
+   {
+    "filename": "antler 210.aseprite",
+    "frame": { "x": 1920, "y": 3672, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 85
+   },
+   {
+    "filename": "antler 211.aseprite",
+    "frame": { "x": 2240, "y": 3672, "w": 320, "h": 216 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 216 },
+    "sourceSize": { "w": 320, "h": 216 },
+    "duration": 500
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.7-x64",
+  "image": "antler.png",
+  "format": "RGBA8888",
+  "size": { "w": 3840, "h": 3888 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "idle", "from": 0, "to": 9, "direction": "forward", "color": "#000000ff" },
+   { "name": "look", "from": 10, "to": 17, "direction": "forward", "color": "#000000ff" },
+   { "name": "march", "from": 18, "to": 33, "direction": "forward", "color": "#000000ff" },
+   { "name": "run", "from": 34, "to": 45, "direction": "forward", "color": "#000000ff" },
+   { "name": "turn", "from": 46, "to": 50, "direction": "forward", "repeat": "1", "color": "#000000ff" },
+   { "name": "alert", "from": 51, "to": 56, "direction": "forward", "repeat": "1", "color": "#000000ff" },
+   { "name": "guard", "from": 57, "to": 64, "direction": "forward", "color": "#000000ff" },
+   { "name": "fall", "from": 65, "to": 68, "direction": "forward", "repeat": "1", "color": "#000000ff" },
+   { "name": "land", "from": 69, "to": 72, "direction": "forward", "repeat": "1", "color": "#000000ff" },
+   { "name": "rush", "from": 73, "to": 88, "direction": "forward", "repeat": "1", "color": "#000000ff" },
+   { "name": "root", "from": 89, "to": 104, "direction": "forward", "repeat": "1", "color": "#000000ff" },
+   { "name": "tines", "from": 105, "to": 120, "direction": "forward", "repeat": "1", "color": "#000000ff" },
+   { "name": "needles", "from": 121, "to": 136, "direction": "forward", "repeat": "1", "color": "#000000ff" },
+   { "name": "hurt", "from": 137, "to": 142, "direction": "forward", "repeat": "1", "color": "#000000ff" },
+   { "name": "stagger", "from": 143, "to": 152, "direction": "forward", "repeat": "1", "color": "#000000ff" },
+   { "name": "emerge", "from": 153, "to": 168, "direction": "forward", "repeat": "1", "color": "#000000ff" },
+   { "name": "transform", "from": 169, "to": 184, "direction": "forward", "repeat": "1", "color": "#000000ff" },
+   { "name": "crown", "from": 185, "to": 194, "direction": "forward", "color": "#000000ff" },
+   { "name": "death", "from": 195, "to": 210, "direction": "forward", "repeat": "1", "color": "#000000ff" },
+   { "name": "corpse", "from": 211, "to": 211, "direction": "forward", "repeat": "1", "color": "#000000ff" }
+  ],
+  "layers": [
+   { "name": "Train", "opacity": 255, "blendMode": "normal" },
+   { "name": "Far leg", "opacity": 255, "blendMode": "normal" },
+   { "name": "Near leg", "opacity": 255, "blendMode": "normal" },
+   { "name": "Far arm", "opacity": 255, "blendMode": "normal" },
+   { "name": "Cuirass", "opacity": 255, "blendMode": "normal" },
+   { "name": "Mask", "opacity": 255, "blendMode": "normal" },
+   { "name": "Weapon", "opacity": 255, "blendMode": "normal" },
+   { "name": "Sword arm", "opacity": 255, "blendMode": "normal" },
+   { "name": "Trim", "opacity": 255, "blendMode": "normal" },
+   { "name": "Sparks", "opacity": 255, "blendMode": "normal" }
+  ]
+ }
+}

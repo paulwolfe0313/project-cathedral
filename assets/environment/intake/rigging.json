@@ -1,0 +1,34 @@
+{ "frames": [
+   {
+    "filename": "rigging.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 640, "h": 384 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 640, "h": 384 },
+    "sourceSize": { "w": 640, "h": 384 },
+    "duration": 100
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.7-x64",
+  "image": "rigging.png",
+  "format": "RGBA8888",
+  "size": { "w": 640, "h": 384 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "rigging", "from": 0, "to": 0, "direction": "forward", "color": "#000000ff" }
+  ],
+  "layers": [
+   { "name": "Lift deck • treads, iron truss and flanges", "opacity": 255, "blendMode": "normal" },
+   { "name": "Pivots and working irons", "opacity": 255, "blendMode": "normal" },
+   { "name": "Damp cloth • pleats and distressed edges", "opacity": 255, "blendMode": "normal" },
+   { "name": "Worn training timber and locker planks", "opacity": 255, "blendMode": "normal" },
+   { "name": "Edrin • blue hauberk, crushed collar", "opacity": 255, "blendMode": "normal" },
+   { "name": "Edrin • downturned face, exposed fingers", "opacity": 255, "blendMode": "normal" },
+   { "name": "Fallen keeper • mantle, broken helm and legs", "opacity": 255, "blendMode": "normal" },
+   { "name": "Porthole • washhouse shutter return", "opacity": 255, "blendMode": "normal" },
+   { "name": "Lantern penumbra • floors and faces", "opacity": 255, "blendMode": "normal" }
+  ]
+ }
+}

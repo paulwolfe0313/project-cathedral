@@ -11,6 +11,19 @@ return function(D,q,save)
  local rise=q.move and ((gallop and 3 or 1.4)*math.abs(q.stride)) or q.breath*.7
  local flank=p(-14+q.stride*1.5,-18-rise+2*dive)
  local chest=p(11-q.stride*2-3*dive-6*q.snap,-21+rise+dive*7+q.brace*3)
+ local gather=q.score and q.attack and q.score.prep or 0
+ if q.score and q.attack then
+  if q.tag=="pounce" then
+   flank=add(flank,-5*gather,-6*gather)
+   chest=add(chest,-4*gather,2*gather)
+  elseif q.tag=="snap" then
+   chest=add(chest,3*gather,-12*gather)
+  else
+   chest=add(chest,-3*gather,-3*gather)
+  end
+ elseif q.score and q.tag=="stagger" then
+  chest=add(chest,q.score.x,q.score.y*1.4)
+ end
  flank=mid(flank,p(-12,-6),q.down)
  chest=mid(chest,p(10,-5),q.down)
  local neck=add(chest,7,2*dive+sniff*.55-4*q.alert-1)
@@ -33,6 +46,12 @@ return function(D,q,save)
    local reach=gallop and 15 or 10
    if t<.5 then dx=reach*(1-4*t)
    else dx=-reach*math.cos((t-.5)*math.pi*2) lift=-(gallop and 10 or 6)*math.sin(2*t*math.pi) end
+  end
+  if q.score and q.tag=="pounce" then
+   local i=q.i
+   local extend=({0,0,0,0,-1,-2,-1,2,7,9,7,3,1,0,0,0})[i]
+   dx=dx+(fore and extend or -extend)-3*gather
+   lift=fore and (i==8 and 4 or i==9 and 3 or 0) or (i==9 and 7 or i==10 and 4 or 0)
   end
   if q.tag=="fall" then lift=fore and 3 or 8 end
   local top=fore and chest or flank

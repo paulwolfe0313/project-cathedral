@@ -1,5 +1,7 @@
 # World design | Routes through the Held Sea
 
+> **Current prison topology** · The [two approaches and return loops](COUNT_PLACES.md) meet at the common freight landing. The handwheel only changes local water. The old district passage remains reversible. See [The Second Count](SECOND_COUNT.md) for the path from New Game.
+
 > **Phase 4A** · The [district chart](../ui/chart.gd) uses actual room links, fog by horizontal sixths and a marker per discovered room. The sealed cell stays hidden until the plaster falls. [Chart comparison](../reviews/phase_4a/index.html#map) shows the fully revealed layout.
 
 > **Phase 2 implementation** · All eight locations in the first district are accessible. HIGH connects the Sump and court. LOW connects the Market and Loft. The Countercourt brake unlocks the two-way lift. Named chests and the two bosses persist across sessions. See the [playtest guide](PLAYTEST.md) for the current build. The original design notes follow.

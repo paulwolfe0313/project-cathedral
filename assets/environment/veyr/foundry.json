@@ -1,0 +1,31 @@
+{ "frames": [
+   {
+    "filename": "foundry.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 1240, "h": 572 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 1240, "h": 572 },
+    "sourceSize": { "w": 1240, "h": 572 },
+    "duration": 100
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.7-x64",
+  "image": "foundry.png",
+  "format": "RGBA8888",
+  "size": { "w": 1240, "h": 572 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "foundry", "from": 0, "to": 0, "direction": "forward", "color": "#000000ff" }
+  ],
+  "layers": [
+   { "name": "Bell tower", "opacity": 255, "blendMode": "normal" },
+   { "name": "Fuel bays", "opacity": 255, "blendMode": "normal" },
+   { "name": "Bell shell without tongue", "opacity": 255, "blendMode": "normal" },
+   { "name": "Cast bronze and rim", "opacity": 255, "blendMode": "normal" },
+   { "name": "Flues and access stairs", "opacity": 255, "blendMode": "normal" },
+   { "name": "Low stoke floor", "opacity": 255, "blendMode": "normal" }
+  ]
+ }
+}

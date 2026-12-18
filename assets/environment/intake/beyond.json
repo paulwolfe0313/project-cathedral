@@ -1,0 +1,32 @@
+{ "frames": [
+   {
+    "filename": "beyond.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 960, "h": 500 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 960, "h": 500 },
+    "sourceSize": { "w": 960, "h": 500 },
+    "duration": 100
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.7-x64",
+  "image": "beyond.png",
+  "format": "RGBA8888",
+  "size": { "w": 960, "h": 500 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "beyond", "from": 0, "to": 0, "direction": "forward", "color": "#000000ff" }
+  ],
+  "layers": [
+   { "name": "Suspended sea • caustics", "opacity": 255, "blendMode": "normal" },
+   { "name": "Veyr • upper city", "opacity": 255, "blendMode": "normal" },
+   { "name": "Veyr • wall and buttresses", "opacity": 255, "blendMode": "normal" },
+   { "name": "Broken light • under the surface", "opacity": 255, "blendMode": "normal" },
+   { "name": "Pressure • scattered light", "opacity": 255, "blendMode": "normal" },
+   { "name": "Arcades • inhabited levels", "opacity": 255, "blendMode": "normal" },
+   { "name": "Reserved atmosphere", "opacity": 255, "blendMode": "normal" }
+  ]
+ }
+}

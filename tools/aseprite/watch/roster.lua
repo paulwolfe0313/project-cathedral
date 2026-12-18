@@ -1,4 +1,5 @@
 return {
+ watchman={height=62,w=192,h=160,x=96,y=104,reach=54,moves={"check","overhead"}},
  sentinel={height=47,w=192,h=144,x=86,y=116,reach=52,artist="soldiers",moves={"cut","return","delay"}},
  archer={height=53,w=192,h=144,x=86,y=116,reach=42,artist="soldiers",moves={"arrow","fire","bash"}},
  guardian={height=80,w=256,h=192,x=112,y=164,reach=81,artist="soldiers",moves={"slam","sweep","crush"}},

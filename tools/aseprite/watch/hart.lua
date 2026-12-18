@@ -8,6 +8,12 @@ return function(D,q,save)
  local bone,far,moss,skin="#PQklmn","#NOOPQR","#NOPQQR","#xNOPQR"
  local surge=q.tag=="rush"
  local dive=surge and key(0,.35,1,.77) or key(0,-.2,.66,.12)
+ if q.score and q.attack then
+  local bow={rush=.11,root=.48,tines=-.17,needles=-.34}
+  dive=dive+bow[q.tag]*q.score.prep
+ elseif q.score and q.tag=="stagger" then
+  dive=dive+q.score.y*.09
+ end
  local flip=q.tag=="transform" and math.sin(q.t*math.pi) or 0
  local down=q.down
  local rise=q.move and math.abs(q.stride)*6 or q.breath*1.6
@@ -93,6 +99,11 @@ return function(D,q,save)
    local choose=front and near or not front and not near
    local f=q.key(0,1,.1,0)
    lift=(choose and 17 or 3)*f
+   if q.score then
+    if q.tag=="tines" then lift=(front and 21 or 0)*f end
+    if q.tag=="root" then lift=(front and near and 28 or 0)*f end
+    if q.tag=="needles" then lift=(front and 0 or 6)*f end
+   end
    x=x+f*(front and 12 or -9)+q.cut*(1-q.back)*(front and 10 or -5)
   end
   local top=add(front and chest or hip,near and -3 or 3,4)
@@ -161,7 +172,13 @@ return function(D,q,save)
  for i=1,5 do put(face(i*3-4,8+q.breath),"m") end
  rack(true)
  q.a=face(-7,-1) q.b=face(19,6)
- if surge then q.a=face(1,-11) q.b=face(29,-53) end
+ if surge then
+  q.a=face(1,-11) q.b=face(29,-53)
+  if q.score then
+   local branch=axis(head,ang-1)
+   q.a=branch(2,-9) q.b=branch(29,-53)
+  end
+ end
  save(6)
  if flip>0 or q.tag=="transform" then spray(head) end
  for i=0,7 do

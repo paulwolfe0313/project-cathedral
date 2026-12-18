@@ -1,9 +1,11 @@
 extends Node2D
 
 const Kit = preload("regalia.gd")
+const TrialMode = preload("../trial_mode.gd")
 const Rig = preload("soldier_rig.gd")
 var kit := Kit.new()
-var rig := Rig.new(1,true)
+# Wait for the owning scene to choose its edition before caching an atlas.
+var rig := Rig.new(1,true,true)
 var pose := 0
 var elapsed := 0.0
 var playing := true
@@ -16,6 +18,7 @@ var stretch := 1.0
 const Forms := preload("../forms.gd")
 const ATTACKS := Forms.EXTRA+["cross","return","thrust","heavy","rise","plunge","air_cut"]
 var live_edge := false
+var tuned := false
 var isolate := -1
 var ink_shadow := true
 var glow_enabled := true
@@ -26,6 +29,7 @@ var first_pose := 0
 var last_pose := 0
 
 func select_clip(id: String,repeat:=true) -> bool:
+	if rig.data.is_empty(): rig.select(rig.index)
 	if rig.index==1 and ((id=="drink")!=rig.vial or (id in Forms.EXTRA)!=rig.forms):
 		rig.select(1,id=="drink",id in Forms.EXTRA)
 	for tag in rig.data.tags:
@@ -42,6 +46,13 @@ func select_clip(id: String,repeat:=true) -> bool:
 	return false
 
 func _ready() -> void:
+	tuned = TrialMode.tuned(self)
+	rig.production = TrialMode.production(self)
+	kit.production = rig.production
+	if TrialMode.revised(self):
+		kit.revised = true
+		rig.revised = true
+		rig.select(rig.index)
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	select_clip("idle")
 
@@ -53,7 +64,7 @@ func seek(progress: float) -> void:
 	while pose<last_pose and elapsed>=rig.data.frames[pose].ms-0.0001:
 		elapsed -= rig.data.frames[pose].ms
 		pose += 1
-	live_edge = clip in ATTACKS and phase>=0.30 and phase<=0.63
+	live_edge = clip in ATTACKS and Forms.contact(clip if tuned else "",phase)
 	queue_redraw()
 
 func sample(id: String,progress: float) -> void:
@@ -75,6 +86,7 @@ func _process(delta: float) -> void:
 		seek(fposmod(next,1.0) if loop else next)
 
 func _part(part: Dictionary) -> void:
+	if not glow_enabled and part.key=="body_0_spray": return
 	if not kit.visible_part(part) or (isolate>=0 and part.slot!=kit.SLOTS[isolate]):
 		return
 	var source := Rig.rect(part.box)
@@ -133,19 +145,29 @@ func _draw() -> void:
 		draw_line(Vector2(0,-3),Vector2(0,3),Color("42a6ff"),1)
 
 func _geometry() -> void:
-	for box in rig.regions(pose):
+	# B displays the active control geometry, including A's unmodified roll.
+	var actor = get_parent()
+	var live := actor.has_method("contact_rig")
+	var physics_rig = actor.contact_rig() if live else rig
+	for box in physics_rig.regions(pose):
 		draw_rect(box,Color("ff303d40"))
 		draw_rect(box,Color("ff3541"),false,0.72)
-	for bone in rig.legs(pose):
+	for bone in physics_rig.legs(pose):
 		var normal: Vector2 = (bone[1]-bone[0]).normalized().orthogonal()*bone[2]
 		draw_line(bone[0],bone[1],Color("ff303d63"),2*bone[2])
 		for side in [-1,1]:
 			draw_line(bone[0]+normal*side,bone[1]+normal*side,Color("ff3541"),0.7)
 		draw_arc(bone[1],bone[2],0,TAU,18,Color("ff3541"),0.6)
-	draw_rect(rig.physical(),Color("43ff85"),false,0.86)
+	var body := rig.physical()
+	if live and actor.low_slide: body = Rect2(-8,-23,16,23)
+	draw_rect(body,Color("43ff85"),false,0.86)
 	var edge := rig.blade(pose,kit.selected[5],stretch)
+	if live and actor.variant==1:
+		edge = physics_rig.blade(pose,3 if kit.selected[5]==5 else kit.selected[5],actor.original_stretch)
+	if tuned and kit.selected[5]==0 and (clip in ATTACKS if rig.production else live):
+		draw_circle(rig.joint(pose,"main_grip"),4,Color("ff930f") if live_edge else Color("7a93b6"),false,1)
 	if not edge.is_empty():
-		draw_line(edge[0],edge[1],Color("ff7b1649"),3)
+		draw_line(edge[0],edge[1],Color("ff7b1649"),6 if kit.selected[5]==Kit.CUDGEL else 3)
 		draw_line(edge[0],edge[1],Color("ff930f") if live_edge else Color("7a93b6"),1.15)
 		for v in edge:
 			draw_circle(v,1.5,Color("ff7a12") if live_edge else Color("7a93b6"))

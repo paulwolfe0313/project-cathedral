@@ -1,0 +1,30 @@
+{ "frames": [
+   {
+    "filename": "workcourt.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 384, "h": 400 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 384, "h": 400 },
+    "sourceSize": { "w": 384, "h": 400 },
+    "duration": 100
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.7-x64",
+  "image": "workcourt.png",
+  "format": "RGBA8888",
+  "size": { "w": 384, "h": 400 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "workcourt", "from": 0, "to": 0, "direction": "forward", "color": "#000000ff" }
+  ],
+  "layers": [
+   { "name": "01 • Upper town / timber, stair court, oven", "opacity": 255, "blendMode": "normal" },
+   { "name": "02 • Horse yard / gates, arrows and signal basket", "opacity": 255, "blendMode": "normal" },
+   { "name": "03 • Names under numbers / decree and restricted keys", "opacity": 255, "blendMode": "normal" },
+   { "name": "04 • Counter, courier and ration line", "opacity": 255, "blendMode": "normal" },
+   { "name": "05 • Crossbows, pennons, capstans, tally and gold leaf", "opacity": 255, "blendMode": "normal" }
+  ]
+ }
+}

@@ -8,7 +8,7 @@ const PERKS := ["+9 maximum health","+7 stamina and +2 recovery / sec","+3 weapo
 const ITEMS := {
 	"blade":["weapon","Keeper's Blade","The plain steel of a flood officer. Balanced.",20,1.0,60],
 	"knife":["weapon","Tally Knife","One notch for each debt. Swift and close.",14,1.57,47],
-	"great":["weapon","Sluice Greatsword","A lock beam sharpened along one edge.",35,0.73,81],
+	"great":["weapon","Greatsword of the Gate","A lock beam sharpened along one edge.",35,0.73,81],
 	"shears":["weapon","Wick Shears","Pell's final offering. Heavy cuts sear fiercely.",32,1.09,73],
 	"tine":["weapon","Mirror Tine","A blade of black water. Unnaturally quick.",36,1.32,78],
 	"coat":["armor","Lamplighter Mail","Dull brass scales under an oilskin coat.",4,0,0],
@@ -17,7 +17,8 @@ const ITEMS := {
 	"band":["relic","Knot of Breath","A ringer's loop. +20 stamina, +8 recovery / sec.",20,0,0],
 	"key":["key","Foundry Key","A crown of five teeth. Opens the Nave's east gate.",0,0,0],
 	"tonic":["use","Sunwax","Consume to refill all healing flasks.",0,0,0],
-	"draught":["use","Brightwater","Drink to restore full health.",0,0,0]
+	"draught":["use","Brightwater","Drink to restore full health.",0,0,0],
+	"cudgel":["weapon","Warden’s Cudgel","Worn ash. The knotted end breaks a guard at close quarters.",17,1.05,46]
 }
 
 # ID -> title, effect, map position, neighboring IDs. The root is always owned.

@@ -1,12 +1,21 @@
 extends RefCounted
 # Coordinates are local. Exits name their peer and also act as its return anchor.
+const WING = preload("res://scripts/count/layout.gd").ROOMS
 const ROOMS := {
+	"office":WING.office, "archive":WING.archive, "yard":WING.yard,
+	"ropewalk":WING.ropewalk, "cistern":WING.cistern, "lift":WING.lift,
+	"intake": {
+		"name":"The Ninth Intake", "size":Vector2(2240,1000), "tint":"b1c8d8",
+		"ledges":[[660,302,340],[1300,302,310]],"ladders":[],"gaps":[],
+		"marks":{"office":Vector2(1446,302),"archive":Vector2(896,302),"ropewalk":Vector2(751,920),
+			"cistern":Vector2(1150,920),"shelf":Vector2(209,920),"lot47":Vector2(923,302),"witness":Vector2(830,920),"nave":Vector2(1590,302)}
+	},
 	"nave": {
 		"name":"Hollow Nave", "size":Vector2(1320,580), "tint":"ffffff",
 		"ledges":[[346,302,240],[191,427,127],[270,364,120],[922,434,111],[1033,373,134]],
 		"ladders":[[453,302,500]], "gaps":[],
 		"marks":{"market":Vector2(56,500),"loft":Vector2(530,302),"court":Vector2(1264,500),
-			"sump":Vector2(884,500),"font":Vector2(652,500),"bell":Vector2(1080,500)}
+			"sump":Vector2(884,500),"intake":Vector2(550,500),"font":Vector2(652,500),"bell":Vector2(1080,500)}
 	},
 	"market": {
 		"name":"Wax Market", "size":Vector2(1810,560), "tint":"ffbe9d",
@@ -55,7 +64,7 @@ const ROOMS := {
 	}
 }
 
-const LINKS := {"court:nave":"gate", "court:loft":"lift", "court:sump":"high",
+const LINKS := {"intake:nave":"intake.bridge", "court:nave":"gate", "court:loft":"lift", "court:sump":"high",
 	"loft:market":"low", "cell:loft":"seal"}
 
 static func rule(a: String, b: String) -> String:

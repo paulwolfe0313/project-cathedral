@@ -1,5 +1,9 @@
 # Combat design | A hit the player can explain
 
+> **4D.3 accepted** · [Rusk](RUSK.md) holds the lane while planted. The same dodge becomes a low slide only with room beneath a raised officer and a valid exit. The [shared drink and fall rules](COUNT_HERO.md) let a fresh legal roll cancel through tick 41. Tick 42 heals and spends together. Keep the 140 ms attack buffer and the promoted 22-tick roll. Use the original comparison for earlier behavior.
+
+> **4D.2** · Version 4 is the campaign baseline. Its 367 ms roll changes sides through one eligible foe only when the remaining distance, support and clearance allow it. Body contact alone is harmless. See [collision and interruptions](WATCHMAN.md#collision-rules), [weapon contacts](LOT_47.md) and the archived [comparison ledger](COMBAT_REVIEW_4D1.md).
+
 > **Implemented in Phase 3D** · [Strike table and test drills](VESPER.md) cover the live 15 forms, 140 ms single buffer, reciprocal cover, posture recovery and deliberate Q or R3 critical attacks. See [the combat recordings](../reviews/phase_4a/index.html#combat). Earlier design targets below remain proposals where they differ.
 
 > **Phase 3C** · The Wanderer retains the 30–63% directional strike interval and per-target hit history. Enemy attacks use four marked release frames inside 16-cel actions. The [Vial and combat guide](ENEMY_STUDIO.md) covers the interruptible 700 ms sip, pose-based regions, stagger, coordination and effects. F7 shows geometry. K toggles cosmetic feedback.

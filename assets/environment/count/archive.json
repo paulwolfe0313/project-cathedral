@@ -1,0 +1,31 @@
+{ "frames": [
+   {
+    "filename": "archive.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 725, "h": 380 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 725, "h": 380 },
+    "sourceSize": { "w": 725, "h": 380 },
+    "duration": 100
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.7-x64",
+  "image": "archive.png",
+  "format": "RGBA8888",
+  "size": { "w": 725, "h": 380 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "archive", "from": 0, "to": 0, "direction": "forward", "color": "#000000ff" }
+  ],
+  "layers": [
+   { "name": "Inside the patched cell wall", "opacity": 255, "blendMode": "normal" },
+   { "name": "Two faces of the same brick", "opacity": 255, "blendMode": "normal" },
+   { "name": "Ledger loft • books and speaking tube", "opacity": 255, "blendMode": "normal" },
+   { "name": "Edrin's hiding place", "opacity": 255, "blendMode": "normal" },
+   { "name": "Threshold and smoke", "opacity": 255, "blendMode": "normal" },
+   { "name": "Held light • soot and vapor", "opacity": 255, "blendMode": "normal" }
+  ]
+ }
+}

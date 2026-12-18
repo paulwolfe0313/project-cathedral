@@ -1,0 +1,116 @@
+{ "frames": [
+   {
+    "filename": "seal 0.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 128, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 128, "h": 160 },
+    "sourceSize": { "w": 128, "h": 160 },
+    "duration": 1000
+   },
+   {
+    "filename": "seal 1.aseprite",
+    "frame": { "x": 128, "y": 0, "w": 128, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 128, "h": 160 },
+    "sourceSize": { "w": 128, "h": 160 },
+    "duration": 100
+   },
+   {
+    "filename": "seal 2.aseprite",
+    "frame": { "x": 256, "y": 0, "w": 128, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 128, "h": 160 },
+    "sourceSize": { "w": 128, "h": 160 },
+    "duration": 100
+   },
+   {
+    "filename": "seal 3.aseprite",
+    "frame": { "x": 384, "y": 0, "w": 128, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 128, "h": 160 },
+    "sourceSize": { "w": 128, "h": 160 },
+    "duration": 100
+   },
+   {
+    "filename": "seal 4.aseprite",
+    "frame": { "x": 512, "y": 0, "w": 128, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 128, "h": 160 },
+    "sourceSize": { "w": 128, "h": 160 },
+    "duration": 100
+   },
+   {
+    "filename": "seal 5.aseprite",
+    "frame": { "x": 640, "y": 0, "w": 128, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 128, "h": 160 },
+    "sourceSize": { "w": 128, "h": 160 },
+    "duration": 100
+   },
+   {
+    "filename": "seal 6.aseprite",
+    "frame": { "x": 768, "y": 0, "w": 128, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 128, "h": 160 },
+    "sourceSize": { "w": 128, "h": 160 },
+    "duration": 100
+   },
+   {
+    "filename": "seal 7.aseprite",
+    "frame": { "x": 896, "y": 0, "w": 128, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 128, "h": 160 },
+    "sourceSize": { "w": 128, "h": 160 },
+    "duration": 100
+   },
+   {
+    "filename": "seal 8.aseprite",
+    "frame": { "x": 1024, "y": 0, "w": 128, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 128, "h": 160 },
+    "sourceSize": { "w": 128, "h": 160 },
+    "duration": 100
+   },
+   {
+    "filename": "seal 9.aseprite",
+    "frame": { "x": 1152, "y": 0, "w": 128, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 128, "h": 160 },
+    "sourceSize": { "w": 128, "h": 160 },
+    "duration": 1000
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.7-x64",
+  "image": "seal.png",
+  "format": "RGBA8888",
+  "size": { "w": 1280, "h": 160 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "cold", "from": 0, "to": 0, "direction": "forward", "color": "#000000ff" },
+   { "name": "bind", "from": 1, "to": 8, "direction": "forward", "color": "#000000ff" },
+   { "name": "set", "from": 9, "to": 9, "direction": "forward", "color": "#000000ff" }
+  ],
+  "layers": [
+   { "name": "Slabs – relief and bruised steps", "opacity": 255, "blendMode": "normal" },
+   { "name": "Knelt brass – staples and verdigris", "opacity": 255, "blendMode": "normal" },
+   { "name": "Cut drum – forty seven teeth", "opacity": 255, "blendMode": "normal" },
+   { "name": "Departed hands – overwritten impressions", "opacity": 255, "blendMode": "normal" },
+   { "name": "Hand – hollow channels", "opacity": 255, "blendMode": "normal" },
+   { "name": "Impression – heat from the heel", "opacity": 255, "blendMode": "normal" },
+   { "name": "Bearing plate – flat copper palm rest", "opacity": 255, "blendMode": "normal" },
+   { "name": "Pulse – relief valve", "opacity": 255, "blendMode": "normal" }
+  ]
+ }
+}

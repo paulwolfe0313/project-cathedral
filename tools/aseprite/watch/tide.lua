@@ -44,6 +44,33 @@ return function(D,q,save)
   h=add(q.far,8+5*q.breath+amplitude*5,8+3*q.lag-key(0,8,raised and 18 or 4,5))
   if ghost then h=add(q.far,11+8*q.lag,12+q.stride*4-opening*6) end
  end
+ if q.score then
+  local prep=q.score.prep
+  if pole and q.death>0 then
+   angle=angle*(1-q.death)
+   g=mid(g,p(15,-6),q.death)
+   blade=axis(g,angle)(66,0)
+   h=mid(g,blade,.29)
+  elseif drowned and m=="grab" then
+   -- Turn the hook away to open the hand.
+   local palm=({0,4,9,14,16,16,15,14,11,9,7,4,2,1,0,0})[q.i]
+   angle=({24,31,66,119,151,161,157,138,123,105,82,72,68,56,41,24})[q.i]
+   g=add(g,-prep*5,prep*8)
+   h=add(h,palm,-prep*6)
+   blade=axis(g,angle)(18,0)
+   blade[2]=math.min(-4,blade[2])
+  elseif caster and q.attack then
+   -- Two raised palms for aid, thrust down to fix a curse, gather both
+   -- hands into the veil to shift. The Wraith reaches ahead of its body.
+   local hands={
+    star={5,5,0,3},curse={-4,14,2,7},bless={4,-10,-13,-16},shift={-12,8,-6,2},
+    chime={1,-10,-12,9},dash={8,9,-20,2},veil={-11,-2,-7,-12}
+   }
+   local r=hands[m]
+   g=add(g,r[1]*prep,r[2]*prep)
+   h=add(h,r[3]*prep,r[4]*prep)
+  end
+ end
  if q.down>.6 then
   g[2]=math.min(-4,g[2])
   h[2]=math.min(-5,h[2])
@@ -131,6 +158,7 @@ return function(D,q,save)
   K.grid(blade,{"..7#...............","..#64#.............",".#543221#..........",".#355444332########","#DEDED3434568787654","#1BA1023333322111##","..#4###223###......",".......#342#.......","........#563#.....","........#564#.....",".......#673#......","......#65#........",".....#7#.........."},angle,1)
   K.hand(h,false,"#012345",1.1)
   q.a=mid(g,blade,.68) q.b=blade
+  if q.score then q.b=axis(blade,angle)(8,-2) end
  elseif drowned then
   stroke(g,blade,2.3,2,"#abde")
   local v=axis(blade,angle)
@@ -155,6 +183,13 @@ return function(D,q,save)
  elseif drowned then K.chain(q.arm,g,7,11,"C") end
  save(8)
  if drowned or caster then
+  if q.score and m=="grab" then
+   for j=-1,1 do
+    local v=add(h,6-math.abs(j),j*4)
+    line(add(h,1,j),v,"S")
+    line(v,add(v,1,1),"T")
+   end
+  end
   for i=0,4 do
    local a=add(q.hip,math.sin(i*3+q.lag)*(caster and 24 or 12),((i*13+q.i*(caster and -2 or 2))%39)-20)
    put(a,i%2==1 and "Q" or "R")

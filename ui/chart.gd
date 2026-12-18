@@ -6,7 +6,10 @@ const ROOMS := {
 	"cell":Rect2(24,38,88,32),"loft":Rect2(148,20,118,65),
 	"market":Rect2(9,109,109,51),"nave":Rect2(145,110,112,49),
 	"court":Rect2(281,110,136,49),"kiln":Rect2(323,37,90,33),
-	"weir":Rect2(54,202,80,34),"sump":Rect2(158,187,136,58)}
+	"intake":Rect2(338,262,123,70),"office":Rect2(486,211,97,36),
+	"archive":Rect2(325,192,88,34),"ropewalk":Rect2(606,165,128,77),
+	"yard":Rect2(762,188,91,46),"cistern":Rect2(487,355,131,60),
+	"lift":Rect2(718,307,100,82),"weir":Rect2(54,202,80,34),"sump":Rect2(158,187,136,58)}
 const ENGRAVINGS := preload("res://assets/ui/map_vignettes.png")
 const PANES := ["cell","loft","market","nave","kiln","court","weir","sump"]
 const ORIGIN := Vector2(215,134)
@@ -53,7 +56,19 @@ func mark() -> void:
 	g.save_now()
 
 func gate(a: String,b: String) -> int:
+	if District.WING.has(a) or District.WING.has(b):
+		var endpoints := [a,b]
+		var pair: String = a+"/"+b if a<b else b+"/"+a
+		var requirement: String = {"archive/intake":"hatch","archive/office":"bolt","lift/yard":"freight",
+			"cistern/lift":"sluice","intake/ropewalk":"stair"}.get(pair,"")
+		if pair=="archive/intake" and not (g.second.has("seen_hatch") or g.second.has("hatch")): return -1
+		if pair=="archive/office" and not g.seen.has("archive") and not g.second.has("bolt"): return -1
+		if pair=="intake/ropewalk" and not g.second.has("stair") and not g.seen.has("ropewalk"): return -1
+		if "intake" in endpoints and not g.flags.has("intake.bridge"): return -1
+		if requirement!="" and not g.second.has(requirement): return 18
+		return 23 if g.seen.has(a) and g.seen.has(b) else 27
 	var lock := District.rule(a,b)
+	if lock=="intake.bridge" and not g.flags.has(lock): return -1
 	if lock=="seal" and not g.flags.has("seal"): return -1
 	if lock=="": return 27
 	var open: bool = g.flags.has(lock) or (lock=="high" and g.high) or (lock=="low" and not g.high)
@@ -110,7 +125,22 @@ func chart() -> void:
 		if not Rect2(Vector2.ZERO,size).intersects(tile.grow(12)): continue
 		var unit: Vector2 = span/room.size
 		draw_rect(tile,Color("191926"))
-		draw_texture_rect_region(ENGRAVINGS,tile,Rect2(0,PANES.find(id)*56,128,56),Color("a598a2"))
+		if id=="intake":
+			for side in [0,1]:
+				for n in 12:
+					var stair := a+Vector2(682-45*n if side==0 else 1587+45*n,302+51.5*n)*unit
+					line(stair,stair+Vector2(4,0),GOLD)
+			line(a+Vector2(130,920)*unit,a+Vector2(2120,920)*unit,TEAL)
+			if g.flags.has("intake.bridge"): line(a+Vector2(1000,302)*unit,a+Vector2(1300,302)*unit,GOLD)
+		elif District.WING.has(id):
+			var ground: float = 300 if id=="yard" else room.size.y-80
+			line(a+Vector2(0,ground*unit.y),a+Vector2(span.x,ground*unit.y),TEAL)
+			if id=="yard" and (g.second.has("introduced") or g.second.has("dead")): icon(21 if g.second.has("dead") else 20,tile.get_center().x,tile.get_center().y)
+			if id=="lift": icon(22,tile.get_center().x,tile.get_center().y)
+			if id=="cistern" and g.second.has("shortcut"): icon(23,a.x+14,a.y+span.y-9)
+			if id=="cistern" and not g.second.has("sluice"): line(a+Vector2(0,span.y-5),a+Vector2(span.x,span.y-5),Color("ce965b"))
+		else:
+			draw_texture_rect_region(ENGRAVINGS,tile,Rect2(0,PANES.find(id)*56,128,56),Color("a598a2"))
 		var mask := int(g.survey.get(id,0))
 		for col in 6:
 			if mask&(1<<col):
@@ -128,12 +158,14 @@ func chart() -> void:
 		for k in room.marks:
 			var i := -1
 			if k in ROOMS: i = gate(id,k)
-			if k=="font": i = 17
+			if k in ["font","witness"]: i = 17
 			if k=="key" and g.flags.has("loot.key"): i = 19
 			if k=="bell": i = 24
+			if k=="shelf" and g.second.has("sluice"): i = 23 if g.second.has("shortcut") else 18
 			if i<0: continue
 			var at: Vector2 = a+room.marks[k]*unit
 			if k=="key" or k=="bell": at.y -= 9
+			if i==17 and (g.bound==id or g.bound==k): draw_arc(at,9,0,TAU,24,TEAL)
 			if i==27 and not g.seen.has(k): draw_circle(at,6,BG)
 			icon(i,at.x,at.y)
 		if id in ["weir","kiln"]:

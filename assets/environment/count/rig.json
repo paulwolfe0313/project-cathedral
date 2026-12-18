@@ -1,0 +1,34 @@
+{ "frames": [
+   {
+    "filename": "rig.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 1024, "h": 512 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 1024, "h": 512 },
+    "sourceSize": { "w": 1024, "h": 512 },
+    "duration": 100
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.7-x64",
+  "image": "rig.png",
+  "format": "RGBA8888",
+  "size": { "w": 1024, "h": 512 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "rig", "from": 0, "to": 0, "direction": "forward", "color": "#000000ff" }
+  ],
+  "layers": [
+   { "name": "Foreground • iron reveal", "opacity": 255, "blendMode": "normal" },
+   { "name": "Interior return • shadow", "opacity": 255, "blendMode": "normal" },
+   { "name": "Doors • freight grille, pressure return", "opacity": 255, "blendMode": "normal" },
+   { "name": "Ladders • travelling rail and guide drum", "opacity": 255, "blendMode": "normal" },
+   { "name": "Counterweight • release and brake", "opacity": 255, "blendMode": "normal" },
+   { "name": "Registry • XLVII keyway and stamp", "opacity": 255, "blendMode": "normal" },
+   { "name": "Wayfinding • broken rail and landings", "opacity": 255, "blendMode": "normal" },
+   { "name": "Spindrift • froth and rim", "opacity": 255, "blendMode": "normal" },
+   { "name": "Warm penumbra and cold aperture", "opacity": 255, "blendMode": "normal" }
+  ]
+ }
+}

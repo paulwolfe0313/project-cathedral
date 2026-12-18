@@ -107,7 +107,7 @@ func cut(area: Rect2) -> void:
 func _physics_process(dt: float) -> void:
 	if not game.playing(): return
 	queue_redraw()
-	if enabled and options.trail and not game.clean_view and game.hero.active_contact():
+	if enabled and options.trail and not game.clean_view and game.gear.weapon not in ["","cudgel"] and game.hero.active_contact():
 		var edge: PackedVector2Array = game.hero.edge()
 		if edge.size()==2:
 			wake.append(edge[1])
@@ -151,6 +151,8 @@ func _physics_process(dt: float) -> void:
 
 func _draw() -> void:
 	var p = game.hero
+	if geometry and game.physical:
+		_footprints(p)
 	var base: Vector2 = p.position-Vector2(0,23)
 	if p.charge>0 and not game.clean_view:
 		glow(base,44,44,Color(1,0.69,0.17,p.charge))
@@ -206,3 +208,22 @@ func _draw() -> void:
 		return
 	for n in numbers:
 		draw_string(ThemeDB.fallback_font,n[0],str(n[1]),0,-1,13,n[3])
+
+func _footprints(p) -> void:
+	var cyan := Color("6aeefc")
+	var amber := Color("ffbc69")
+	var center: Vector2 = p.position
+	var target := "—"
+	for f in game.foes:
+		if not p.Footing.solid(f): continue
+		draw_rect(f.body_area(),amber if f.massive() else cyan,false)
+		if p.crossing==f: target = f.kind
+		if f.state=="strike" and f.motion.active and f.move not in f.SHOTS and f.move not in f.SPELLS:
+			var v: PackedVector2Array = f.attack_edge()
+			line(v[0],v[1],Color("ff4f4fab"),f.contact_radius()*2)
+	draw_rect(p.Footing.bounds(center,p.Footing.PLAYER),cyan,false)
+	if p.rolling>0: draw_rect(p.Footing.bounds(p.roll_exit,p.Footing.PLAYER),amber,false)
+	var protected_ticks := ceili(maxf(p.invulnerable-.00001,0)*60)
+	var label := "%d protected  •  roll %d  •  %s  %s" % [protected_ticks,p.roll_tick,target,p.body_stop]
+	draw_rect(Rect2(center-Vector2(101,92),Vector2(210,15)),Color("110e1be0"))
+	draw_string(ThemeDB.fallback_font,center-Vector2(99,81),label,0,208,10,cyan)

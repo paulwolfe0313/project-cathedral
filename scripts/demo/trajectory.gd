@@ -2,7 +2,7 @@ extends RefCounted
 # A weapon ray is always two-sided, including on jump-through ledges.
 # Physics detects live bodies. The authored rects also catch internal starts,
 # one-way backs, gate bars and lift decks that live in the prop layer.
-const COVER_MASK := 1 | 4 | 16
+const COVER_MASK := 1 | 4 | 16 | 32
 const NONE := 2.0
 
 static func entry(a: Vector2, d: Vector2, r: Rect2) -> float:

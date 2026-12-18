@@ -12,6 +12,15 @@ const ZOOM := [1,2,4,8]
 # Suppress the demo's save/title/inventory flow in the fitting room. The
 # movement, encounters, traversal and physics still run in the actual rooms.
 class TrialSession extends "res://scripts/demo/session.gd":
+	func begin(resume: bool) -> void:
+		# Use the district fixture and its full flask allowance for all ten slots.
+		# A standalone studio must never borrow a campaign or write progress.
+		if physical:
+			resume_data = {}
+			super.begin(true)
+		else:
+			super.begin(resume)
+
 	func book(_number: int,resting:=false) -> void:
 		if not resting:
 			say("P   /   Return to fitting")
@@ -80,6 +89,8 @@ func _ready() -> void:
 	add_child(game)
 	game.begin(false)
 	actor.art.kit = kit
+	kit.revised = actor.variant>0
+	kit.production = actor.art.rig.production
 	actor.scale_body(scale_index)
 	for tag in actor.art.rig.data.tags:
 		names.append(tag[0])
@@ -168,6 +179,14 @@ func _place(index: int,x: float,y: float,k: int,size_index: int,look: int) -> vo
 	node.kit = kit if look<0 else Kit.new()
 	if look>=0:
 		node.kit.dress(look)
+	elif size_index!=1 and kit.production:
+		# The historical 48/64 silhouettes have no Lot 47 or later weapon cels.
+		# Keep the ten live selections intact when inspecting old proportions.
+		node.kit = Kit.new()
+		node.kit.selected = kit.selected.duplicate()
+		for i in 5:
+			if node.kit.selected[i]==3: node.kit.selected[i] = 0
+		if node.kit.selected[5]>3: node.kit.selected[5] = 0
 	node.ink_shadow = true
 	node.isolate = -1
 	node.debug = debug
@@ -251,6 +270,13 @@ func _input(event: InputEvent) -> void:
 	if not event is InputEventKey or not event.pressed or event.echo:
 		return
 	var key: int = event.keycode
+	if key==KEY_F8 and not testing and kit.production:
+		var rehearsal = load("res://scenes/tests/veyr_motion.tscn").instantiate()
+		rehearsal.host = self
+		set_process(false)
+		set_process_input(false)
+		add_child(rehearsal)
+		return
 	if key==KEY_P:
 		play()
 		return
@@ -265,6 +291,14 @@ func _input(event: InputEvent) -> void:
 		isolated = false
 		if not testing:
 			focus()
+	elif kit.production and key in [KEY_4,KEY_5]:
+		kit.prisoner(key==KEY_5)
+		mixed = -1
+		isolated = false
+		if not testing:
+			focus()
+			choose("idle")
+			return
 	elif testing:
 		return
 	elif key==KEY_F1 or (help and key==KEY_ESCAPE):

@@ -1,5 +1,11 @@
 # Technical architecture | From one course to connected rooms
 
+## 4D.3 · Prison state and ownership
+
+[Second Count](../scripts/count/second.gd) is owned by the campaign session. [Layout](../scripts/count/layout.gd) provides district rooms. [Places](../scripts/count/places.gd) owns the moving supports. [The officer](RUSK.md) owns one seeded decision stream and two beds with one falling mass. No parallel player controller. [Descent](COUNT_HERO.md) uses pre-solver speed and real contacts. The shared approach loader prepares adjacent prison textures one at a time, including the deduplicated Rusk page from the Ropewalk. Room exit releases locks, presentation, voices and transient hazards. See [save migrations, timings and test commands](SECOND_COUNT.md). Preserve the 4D.2 disk laboratory. All new persistent trials go to the 4D.3 tree only.
+
+> **4D.2** · [Session, v2 Chronicle and recovery](PRISON_OPENING.md#state-and-recovery) cover production. Use `-- --trial --intake` for an isolated campaign and `-- --trial --intake --intake-slot` for disposable disk testing. Existing v1 characters stay at their district font. The [body solver](WATCHMAN.md#collision-rules) runs on physics ticks.
+
 > **Held Sea update** · The [world review](HELD_SEA.md) describes layered regions, bounded adjacent-room loading and the optional grip. The [audio guide](AUDIO_PIPELINE.md) covers local event playback, the music director, offline recovery and credit controls. Both trial studios use isolated state.
 
 > **Phase 3D and 4A** · [Field guide](VESPER.md) documents live sweeps, posture timers, isolated save guards, the native Vesper controls, optional v1 survey and marker fields, reproducible art exports and profiling. The renderer and world resolution are unchanged. Use `-- --trial` for all development playthroughs.

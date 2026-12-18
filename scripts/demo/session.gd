@@ -3,6 +3,25 @@ extends Node2D
 const District = preload("district.gd")
 const Room = preload("room.gd")
 const Controls = preload("controls.gd")
+const Edition = preload("res://scripts/player/trial_mode.gd")
+var physical := false
+var intake
+var second
+var arrival := ""
+var protected_slot := false
+var occupied := false
+var recovered := false
+
+func _enter_tree() -> void:
+	physical = Edition.production(self)
+	if has_meta(&"intake_campaign"): save_path = ""
+	if save_path==Chronicle.SAVE and (Chronicle.review_run() or get_parent()!=get_tree().root):
+		save_path = ""
+		# A fixed laboratory slot is opt-in and cannot address a personal file.
+		var args := OS.get_cmdline_user_args()
+		if physical and "--trial" in args and "--intake-slot" in args:
+			DirAccess.make_dir_recursive_absolute("res://reviews/held_sea/4d4/lab")
+			save_path = "res://reviews/held_sea/4d4/lab/character.json"
 @onready var hero := $Knight
 @onready var camera: Camera2D = $Camera
 @onready var hud := $HUD/Display
@@ -32,6 +51,7 @@ var foot := Vector2.ZERO
 var track := Vector2.ZERO
 var use_pad := false
 const Opponent = preload("opponent.gd")
+const TrialOpponent = preload("watch_trial.gd")
 const Encounters = preload("encounters.gd")
 const Effects = preload("effects.gd")
 var fx
@@ -80,15 +100,35 @@ func points() -> int:
 	return amount
 
 func save_now() -> void:
-	save_failed = not Chronicle.write(save_path,self)
+	save_failed = protected_slot or not Chronicle.write(save_path,self)
 	if not save_failed and not save_path.is_empty():
 		resume_data = Chronicle.load_slot(save_path)
+		occupied = true
+		recovered = false
+
+func checkpoint_name() -> String:
+	if bound=="lot47": return "Lot 47’s cell"
+	if bound=="witness": return "the Witness Seal"
+	return District.ROOMS[bound].name
+
+func respawn(returning:=false) -> void:
+	hero.rest()
+	if bound in ["lot47","witness"]:
+		enter("intake",bound)
+		if returning and bound=="witness": intake.returned()
+	else:
+		enter(bound,"font")
 
 func begin(resume: bool) -> void:
 	from_font = false
 	selected = "B1"
 	zoom = 1.0
+	if protected_slot: return
 	var snap := resume_data.duplicate(true) if resume else {}
+	if physical and not resume:
+		snap = {"items":[],"gear":{"weapon":"","armor":"","relic":""},"flags":{"intake.lot":true},"bound":"lot47"}
+	found = ""
+	save_failed = false
 	items = snap.get("items",["blade"])
 	gear = snap.get("gear",{"weapon":"blade","armor":"","relic":""})
 	attributes = snap.get("attributes",[0,0,0,0,0,0])
@@ -105,12 +145,15 @@ func begin(resume: bool) -> void:
 	freeze = 0
 	cleared = ""
 	victory_delay = 0
+	hero.flask_capacity = int(snap.get("capacity",0)) if flags.has("intake.lot") else 3
 	Gear.apply_build(self)
-	hero.rest()
-	enter(bound,"font")
+	respawn()
+	if current=="intake": sound.one("lock",null,-6,.89)
 	if not resume:
+		if physical: second.fixture()
 		save_now()
-		say("Explore west for the Foundry Key")
+		if not physical: say("Explore west for the Foundry Key")
+	elif recovered: say("Recovered the previous save")
 
 func award(key: String) -> void:
 	if not items.has(key):
@@ -130,10 +173,13 @@ func equip(key: String) -> void:
 		return
 	if slot=="use":
 		if key=="tonic":
-			if hero.flasks==3:
+			if hero.flask_capacity==0:
+				say("Find an Amber Vial first")
+				return
+			if hero.flasks==hero.flask_capacity:
 				say("Flasks already full")
 				return
-			hero.flasks = 3
+			hero.flasks = hero.flask_capacity
 		else:
 			if hero.health==hero.max_hp:
 				say("Already at full health")
@@ -143,7 +189,7 @@ func equip(key: String) -> void:
 		cursor = maxi(0,cursor-1)
 		say("Used   /   "+entry[1])
 	else:
-		if slot=="weapon": sound.one("draw_sword",null,-3 if gear[slot]==key else 0,.78 if gear[slot]==key else 1.05)
+		if slot=="weapon": sound.one("wood" if key=="cudgel" else "draw_sword",null,-3 if gear[slot]==key else 0,.78 if gear[slot]==key else 1.05)
 		else: sound.one("plate" if key=="plate" else "mail")
 		gear[slot] = "" if gear[slot]==key else key
 		say(("Removed" if gear[slot]=="" else "Equipped")+"   /   "+entry[1])
@@ -196,6 +242,7 @@ func book(number: int, resting:=false) -> void:
 	hud.turn_page()
 
 func _menus() -> void:
+	if mode=="play" and intake and intake.busy() and not Input.is_action_just_pressed("quit_game"): return
 	if mode!="play":
 		hud.navigate()
 	else:
@@ -240,12 +287,15 @@ func _populate() -> void:
 		var uid: String = current+"."+key
 		if fallen.has(uid) or flags.has("boss."+uid):
 			continue
-		var foe := Opponent.new()
+		var foe = new_opponent()
 		foe.setup(self,uid,list[key])
 		room.add_child(foe)
 		foes.append(foe)
 
 func defeated(foe) -> void:
+	if intake and foe==intake.watch:
+		intake.defeated()
+		return
 	fallen[foe.uid] = true
 	brass += foe.base[7]
 	sound.one("coin",foe.global_position,-6)
@@ -261,9 +311,17 @@ func defeated(foe) -> void:
 	else:
 		say("+%d brass" % foe.base[7])
 
+func new_opponent():
+	if hero.variant>0:
+		return TrialOpponent.new()
+	return Opponent.new()
+
 func _ready() -> void:
 	if save_path==Chronicle.SAVE and (Chronicle.review_run() or get_tree().current_scene!=self):
 		save_path = ""
+	second = preload("res://scripts/count/second.gd").new()
+	second.g = self
+	add_child(second)
 	add_child(sound)
 	add_child(orchestra)
 	orchestra.bind(self)
@@ -271,26 +329,29 @@ func _ready() -> void:
 	Controls.install()
 	# The small deduplicated pages are shared by every instance and room.
 	for kind in Opponent.TITLES:
-		Opponent.Motion.read_sheet(kind)
+		Opponent.Motion.read_sheet(kind,TrialOpponent.REELS if hero.variant>0 else Opponent.Motion.PATH)
 	hero.game = self
 	# Warm weapon and vial rig metadata on the title rather than a timed attack.
 	hero.art.rig.select(1,false,true)
 	hero.art.rig.select(1,true)
 	hero.art.rig.select(1)
 	enter("nave","font")
+	occupied = Chronicle.occupied(save_path)
 	resume_data = Chronicle.load_slot(save_path)
+	protected_slot = occupied and resume_data.is_empty()
+	recovered = not resume_data.is_empty() and not Chronicle.primary_ok(save_path)
 	mode = "title"
 	cursor = 1 if resume_data.is_empty() else 0
 	hud.bind(self)
-	get_window().title = "Project Cathedral  |  The Held Sea"+("  |  No saves" if save_path.is_empty() else "")
+	get_window().title = "Project Cathedral"+("  |  No saves" if save_path.is_empty() else "")
 
 func _input(event: InputEvent) -> void:
-	if mode=="play" and event is InputEventKey and event.keycode==KEY_F7 and event.pressed and not event.echo:
+	if (not physical or save_path.is_empty()) and mode=="play" and event is InputEventKey and event.keycode==KEY_F7 and event.pressed and not event.echo:
 		fx.geometry = not fx.geometry
 		hero.art.debug = fx.geometry
 		for foe in foes:
 			foe.art.queue_redraw()
-	if mode=="play" and event is InputEventKey and event.keycode==KEY_K and event.pressed and not event.echo:
+	if (not physical or save_path.is_empty()) and mode=="play" and event is InputEventKey and event.keycode==KEY_K and event.pressed and not event.echo:
 		clean_view = not clean_view
 		shake = 0.0
 		say("Combat effects off" if clean_view else "Combat effects on")
@@ -318,11 +379,13 @@ func say(message: String) -> void:
 func enter(place: String, anchor: String) -> bool:
 	if not District.ROOMS.has(place) or not District.ROOMS[place].marks.has(anchor):
 		return false
+	second.unmount()
 	sound.stop_spots()
 	foley.reset()
 	if room:
 		remove_child(room)
 		room.queue_free()
+	intake = null
 	current = place
 	seen[current] = true
 	room = Room.new()
@@ -332,6 +395,10 @@ func enter(place: String, anchor: String) -> bool:
 	if hud.prefs: hud.prefs.apply_region(room.world)
 	_populate()
 	hero.place(room.marks[anchor]-Vector2(0,0.25))
+	if place=="intake":
+		intake = preload("res://scripts/intake/intake.gd").new()
+		room.add_child(intake)
+		intake.mount(self)
 	hero.facing = 1 if hero.position.x < room.dim.x*0.55 else -1
 	hero.get_node("Art").scale.x = hero.facing
 	mode = "play"
@@ -340,13 +407,16 @@ func enter(place: String, anchor: String) -> bool:
 	camera.limit_bottom = int(room.dim.y)
 	camera.limit_right = int(room.dim.x)
 	$Sky.modulate = Color(room.spec.tint)
-	intro = 2.1
+	intro = 0.0 if intake else 2.1
 	notice_time = 0
+	second.mount(anchor)
 	_track(0,true)
 	approach.plan(self)
 	return true
 
 func blocked(key: String) -> String:
+	if key=="intake" and current=="nave" and physical and not flags.has("intake.lot"): return ""
+	if District.rule(current,key)=="intake.bridge" and not flags.has("intake.bridge"): return "Seat the bridge first"
 	match District.rule(current,key):
 		"gate":
 			if not flags.has("gate"):
@@ -366,6 +436,9 @@ func blocked(key: String) -> String:
 	return ""
 
 func prompt(key: String) -> String:
+	if intake: return intake.prompt(key)
+	if District.WING.has(current): return second.prompt(key)
+	if key=="intake" and physical and not flags.has("intake.lot"): return "Read tag XLVII   ·   Prison landing"
 	if key.is_empty():
 		return ""
 	if key == "font":
@@ -385,17 +458,28 @@ func prompt(key: String) -> String:
 func use(key: String) -> void:
 	if key.is_empty():
 		return
+	if District.WING.has(current):
+		second.use(key)
+		return
+	if intake and key!="nave":
+		intake.use(key)
+		return
+	if hero.tuned: hero.interact_left = .18
 	if key == "font":
 		bound = current
 		sound.one("font")
 		orchestra.sting("rest")
 		fallen.clear()
+		var upgrade: bool = hero.flask_capacity==2 and flags.has("intake.vial")
+		if upgrade:
+			flags["intake.upgrade"] = true
+			hero.flask_capacity = 3
 		enter(current,"font")
 		hero.rest()
 		if bound=="court":
 			flags.court_point = true
 		book(1,true)
-		say("Font bound   /   Health and flasks restored")
+		say("Amber Vial expanded   ·   Three draughts" if upgrade else ("Font bound   /   Health and flasks restored" if hero.flask_capacity else "Font bound   /   Health restored"))
 	elif key == "bell":
 		sound.one("bell")
 		high = not high
@@ -418,6 +502,9 @@ func use(key: String) -> void:
 			sound.one("lock")
 			say(blocked(key))
 	else:
+		if key=="intake" and current=="nave" and physical and not flags.has("intake.lot"):
+			second.legacy()
+		arrival = current
 		hero._cancel()
 		mode = "travel"
 		destination = key
@@ -452,12 +539,12 @@ func _physics_process(delta: float) -> void:
 		if transition <= 0:
 			if mode=="dead":
 				fallen.clear()
-				hero.rest()
-				enter(bound,"font")
+				respawn(true)
 			else:
 				var first_visit := not seen.has(destination)
-				enter(destination,current)
-				if first_visit: orchestra.sting("region")
+				enter(destination,current if arrival=="" else arrival)
+				arrival = ""
+				if first_visit and not District.WING.has(destination): orchestra.sting("region")
 				fade = 0.16
 				save_now()
 		return
@@ -466,6 +553,9 @@ func _physics_process(delta: float) -> void:
 		if victory_delay<=0:
 			mode = "victory"
 			return
+	if mode=="cinema":
+		second.cinema_step(delta)
+		return
 	var was_playing := mode=="play"
 	_menus()
 	if was_playing and mode!="play": hero.clear_intent()
@@ -478,7 +568,13 @@ func _physics_process(delta: float) -> void:
 		if pit.has_point(hero.position):
 			die()
 			return
-	if victory_delay<=0 and Input.is_action_just_pressed("use") and hero.hurt<=0 and hero.rolling<=0 and hero.swing_time<=0 and hero.recovering<=0 and hero.healing<=0 and hero.charge<=0:
+	if second.handle(delta):
+		_track(delta)
+		return
+	if intake and intake.handle():
+		_track(delta)
+		return
+	if victory_delay<=0 and Input.is_action_just_pressed("use") and hero.hurt<=0 and hero.rolling<=0 and hero.swing_time<=0 and hero.recovering<=0 and hero.healing<=0 and hero.charge<=0 and hero.fall_brace<=0:
 		use(room.near(hero.position))
 	_track(delta)
 
@@ -490,9 +586,13 @@ func die() -> void:
 func _track(delta: float, snap := false) -> void:
 	var half := Vector2(320,180) if DisplayServer.get_name()=="headless" else get_viewport_rect().size/2
 	var target: Vector2 = hero.position-Vector2(0,94)
-	if not snap and not hero.is_on_floor() and hero.ladder.is_empty() and mode=="play":
+	if intake: target = intake.frame(target)
+	if physical and settings[0] and not hud.prefs.values[4] and hero.has_method("drop_view"):
+		target.y += hero.drop_view()
+	var descending: bool = physical and hero.fall.active and hero.fall.distance>40
+	if not descending and not snap and not hero.is_on_floor() and hero.ladder.is_empty() and mode=="play":
 		target.y = clampf(track.y,hero.position.y-116,hero.position.y+52)
 	target = target.clamp(half, (room.dim-half).max(half))
-	track = target if snap else track.lerp(target,1-exp(-10*delta))
+	track = target if snap else track.lerp(target,1-exp((-17 if descending else -10)*delta))
 	camera.position = (track+Vector2(sin(shake*200),cos(shake*182))*shake*18*int(settings[0])).round()
 	$Sky.position = ((track-half)*Vector2(0.84,0.83)).round()

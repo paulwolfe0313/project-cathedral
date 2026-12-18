@@ -30,9 +30,9 @@ func run() -> void:
 	g.items = g.Gear.ITEMS.keys()
 	g.brass = 300
 	g.book(0)
-	check(book.list.size()==12 and book.selected()=="blade","all item grid")
+	check(book.list.size()==13 and book.selected()=="blade" and "cudgel" in book.list,"all item grid including cudgel")
 	await pad(JOY_BUTTON_Y)
-	check(book.category==1 and book.list.size()==5 and h.modal=="" and g.use_pad,"Y filters without equipping")
+	check(book.category==1 and book.list.size()==6 and "cudgel" in book.list and h.modal=="" and g.use_pad,"Y filters without equipping")
 	await pad(JOY_BUTTON_X)
 	check(book.order==1 and book.selected()=="blade","X sorts by name")
 	await pad(JOY_BUTTON_A)
@@ -50,6 +50,9 @@ func run() -> void:
 	check(book.category==5 and book.list.is_empty(),"empty materials tab is safe")
 	await tap("accept")
 	check(h.modal=="" and g.gear.weapon=="great","empty tab does not activate stale item")
+	# The all-items UI mock includes a weapon that a v1 district save never held.
+	check(not g.Chronicle._valid(g.Chronicle.snapshot(g)),"v1 rejects injected intake weapon")
+	g.items.erase("cudgel")
 	await tap("cancel")
 	check(p.swing_time==0 and p.rolling==0 and not p.healing and p.flasks==3,"no action leaks on inventory close")
 	g.book(1)

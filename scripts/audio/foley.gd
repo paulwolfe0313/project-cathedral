@@ -20,16 +20,22 @@ func reset() -> void:
 	plate_index = 0
 
 func surface(at: Vector2) -> String:
+	if game.intake and at.y>850: return "stone"
+	if game.current=="cistern" and at.y>465: return "metal"
+	if game.current=="lift" and at.y>=598: return "metal"
 	return game.room.world.material(at) if game.room.world else "stone"
 
 func step(p, gait: String) -> void:
 	var at: Vector2 = p.global_position
 	steps += 1
 	var db: float = {"step":-6,"walk":-2,"run":1}[gait]
-	game.sound.one(surface(at),at,db,1.06 if gait=="run" else 1.0)
+	if game.intake: game.intake.on_floor_beat()
+	if p.barefoot():
+		game.sound.one("wet" if surface(at)=="wet" else "dirt",at,db-2,1.18 if steps%2 else 1.12)
+	else: game.sound.one(surface(at),at,db,1.06 if gait=="run" else 1.0)
 	if game.room.world: game.room.world.ripple(at,1.08 if gait=="run" else .62)
 	if steps%2 or gait=="run":
-		var kit: String = {"plate":"plate","coat":"mail"}.get(game.gear.armor,"cloth" if steps%3 else "leather")
+		var kit: String = {"plate":"plate","coat":"mail"}.get(game.gear.armor,"cloth" if steps%3 or p.barefoot() else "leather")
 		game.sound.one(kit,at,db,1,.18)
 
 func motion(p,dt: float) -> void:
@@ -40,7 +46,7 @@ func motion(p,dt: float) -> void:
 		var direction := int(signf(p.velocity.x))
 		if last_direction!=0 and last_direction!=direction: sound.one("gravel",at,-8,1.12,.35)
 		last_direction = direction
-	if last=="fall" and p.velocity.y>410: sound.one("effort",at,-5,1.06,3)
+	if not game.physical and last=="fall" and p.velocity.y>410: sound.one("effort",at,-5,1.06,3)
 	fall_speed = maxf(fall_speed,p.velocity.y)
 	if clip!=last:
 		match clip:
@@ -52,6 +58,10 @@ func motion(p,dt: float) -> void:
 			"fall":
 				if last!="apex": sound.one("cloth",at,-4)
 			"land":
+				if p.fall_brace>0:
+					last = clip
+					fall_speed = 0
+					return
 				sound.one("land",at,clampf(fall_speed*.025-10,-7,2))
 				sound.one(surface(at),at,-2)
 				if fall_speed>365: sound.one("effort",at,-3,.9)
@@ -70,7 +80,7 @@ func motion(p,dt: float) -> void:
 	if next_breath<=0:
 		if clip=="idle": sound.one("tired" if p.health<p.max_hp*.28 else "breath",at,-4)
 		for foe in game.foes:
-			if is_instance_valid(foe) and foe.hp>0 and at.distance_to(foe.position)<465 and foe.state in ["patrol","idle","return","dormant"]:
+			if is_instance_valid(foe) and foe.kind!="watchman" and foe.hp>0 and at.distance_to(foe.position)<465 and foe.state in ["patrol","idle","return","dormant"]:
 				sound.one(foe.kind+"_idle",foe.position,-1,1,1.8)
 				break
 		next_breath = sound.library.rng.randf_range(4.5,8.5)
@@ -87,6 +97,9 @@ func cut(p) -> void:
 	if id=="knife": effect = "knife"
 	if id=="shears": effect = "shears"
 	if id=="": effect = "cloth"
+	if id=="cudgel":
+		effect = "cloth"
+		game.sound.one("stick",at,-10,.84 if p.heavy else 1.19)
 	if not p.heavy and id=="blade" and strike_index%4==0:
 		game.sound.play_cue(game.sound.Library.SWING,at,{"pitch":pitch})
 	else: game.sound.one(effect,at,0,pitch)
@@ -97,7 +110,7 @@ func cut(p) -> void:
 
 # Resolve only the material under a confirmed contact. Secondary rattles share its position.
 func armor_of(foe) -> String:
-	return {"guardian":"plate","pell":"plate","sentinel":"plate","halberdier":"mail",
+	return {"watchman":"leather","guardian":"plate","pell":"plate","sentinel":"plate","halberdier":"mail",
 		"archer":"leather","sister":"cloth","wraith":"spirit"}.get(foe.kind,"flesh")
 
 func impact(source: String, material: String, at: Vector2, damage: int, speed: float, heavy:=false) -> void:
@@ -107,7 +120,10 @@ func impact(source: String, material: String, at: Vector2, damage: int, speed: f
 	var ranged := source in ["arrow","fire","bolt"]
 	var hard := material in ["plate","mail","metal"]
 	var event := "flesh"
-	if source in ["star","needle","chime","spell","wraith","curse"] or material=="spirit":
+	if source=="cudgel":
+		event = "iron" if hard else "wood" if material in ["wood","stone"] else "flesh"
+		sound.one("stick",at,-3,.72 if heavy else .96,.04)
+	elif source in ["star","needle","chime","spell","wraith","curse"] or material=="spirit":
 		event = "magic"
 	elif source in ["wick","wax"]:
 		event = "wax"
@@ -149,6 +165,9 @@ func contact(p,foe,damage: int) -> void:
 func enemy_step(foe) -> void:
 	var pos: Vector2 = foe.global_position
 	if game.hero.position.distance_to(pos)>520: return
+	if foe.uid=="cistern.raker":
+		game.second.sound("drain_step",pos)
+		return
 	var db := 0 if foe.boss else -8
 	game.sound.one("iron" if foe.armored() else surface(pos),pos,db,.86 if foe.boss else 1,.09,"Bosses" if foe.boss else "Enemies")
 	if game.room.world: game.room.world.ripple(pos,1.83 if foe.boss else .68,foe.boss)

@@ -1,10 +1,12 @@
 extends CharacterBody2D
 
 const Trace := preload("trajectory.gd")
+const Footing := preload("footing.gd")
 const Art = preload("watch_art.gd")
 const Motion = preload("foe_motion.gd")
 # HP, speed, view, reach, damage, tell, recovery, brass, poise
 const STATS := {
+	"watchman":[91,100,221,56,15,.49,.68,0,3.0],
 	"sentinel":[54,74,235,52,17,0.49,0.73,14,1.0],
 	"archer":[41,67,280,240,14,0.66,1.03,16,1.0],
 	"guardian":[124,47,245,81,32,0.89,1.05,32,2.6],
@@ -46,6 +48,7 @@ var caught := false
 
 # Body footprint, torso and head radii. The two latter shapes follow the cels.
 const REGIONS := {
+	"watchman":[22,56,11,15,7],
 	"sentinel":[19,44,10,13,6], "archer":[16,49,9,14,7], "guardian":[34,77,19,22,11],
 	"penitent":[17,46,10,12,6], "halberdier":[20,61,12,15,7], "sister":[18,56,11,16,7],
 	"hound":[43,27,15,9,8], "wraith":[17,48,10,13,7],
@@ -71,6 +74,7 @@ var art: Node2D
 # A posture break creates a timed opening. Re-entry is locked until the
 # defender has had time to stand. Heavy enemies brace late in their tell.
 const RESOLVE := {
+	"watchman":[3.0,.58,.91,true],
 	"sentinel":[1.0,.44,.8,true],"archer":[.8,.51,.84,true],"hound":[.73,.42,.7,false],
 	"penitent":[1.22,.44,.87,true],"wraith":[1.55,.63,.72,false],"sister":[1,.4,1.0,true],
 	"halberdier":[2.65,.68,.89,true],"guardian":[5.15,.86,1.12,true],
@@ -148,8 +152,8 @@ func setup(session, key: String, row: Array) -> void:
 	body.shape = rect
 	body.position.y = -size_px.y/2
 	add_child(body)
-	motion = Motion.new(kind)
-	art = Art.new()
+	motion = create_motion()
+	art = create_art()
 	add_child(art)
 	z_index = 3
 	if kind=="penitent" or (kind=="sister" and game.current=="cell"):
@@ -157,11 +161,23 @@ func setup(session, key: String, row: Array) -> void:
 	else:
 		_pose()
 
+func create_art() -> Node2D:
+	return Art.new()
+
+func create_motion():
+	return Motion.new(kind)
+
 func world_at(socket: Vector2) -> Vector2:
 	return position+socket*Vector2(face,1)
 
 func body_area() -> Rect2:
 	return Rect2(position-Vector2(size_px.x/2,size_px.y),size_px)
+
+func holds_lane() -> bool:
+	return not intangible()
+
+func massive() -> bool:
+	return kind in HEAVIES and state!="stun"
 
 func intangible() -> bool:
 	return (move in ["veil","shift"] and state=="strike") or (state=="dormant" and kind=="sister")
@@ -257,7 +273,7 @@ func receive(amount: int, force: float, execution:=false) -> void:
 	if kind=="sister" and state=="recover":
 		amount = roundi(amount*1.3)
 	hp = maxi(0,hp-amount)
-	if hp>0: game.sound.one(kind+"_pain",global_position)
+	if hp>0 and kind!="watchman": game.sound.one(kind+"_pain",global_position)
 	blink = 0.115 if game.fx.options.reaction else 0.0
 	var where := position-Vector2(0,size_px.y*.61)
 	game.fx.impact(where,Color("ffe9b4") if execution else Color("ffcb70"),amount,2 if execution else int(force>=2.0))
@@ -585,14 +601,15 @@ func _physics_process(delta: float) -> void:
 	if not game.playing():
 		return
 	time += delta
-	if not boss and state in ["idle","patrol","dormant"] and absf(game.hero.position.x-position.x)>498:
+	if not boss and kind!="watchman" and state in ["idle","patrol","dormant"] and absf(game.hero.position.x-position.x)>498:
 		# Cheap distant patrol. No ray casts, AI targeting or animation sampling.
 		if state=="patrol":
 			var next_x: float = position.x+face*base[1]*delta*.38
 			if next_x<patrol.x or next_x>patrol.y or not _floor(next_x):
 				face *= -1
 			else:
-				position.x = next_x
+				if game.physical: position.x += Footing.limit_enemy(self,next_x-position.x)
+				else: position.x = next_x
 		return
 	var before := position
 	var dropping := velocity.y>70
@@ -623,7 +640,7 @@ func _physics_process(delta: float) -> void:
 		last_tip = world_at(motion.tip)
 	_pose()
 	var speed := _act(delta)
-	if not boss and state not in ["strike","tell","dormant","stun"]:
+	if not game.physical and not boss and state not in ["strike","tell","dormant","stun"]:
 		for other in game.foes:
 			if other==self or other.hp==0 or absf(other.position.y-position.y)>26:
 				continue
@@ -633,6 +650,7 @@ func _physics_process(delta: float) -> void:
 	var nx := position.x+speed*delta
 	if nx<patrol.x or nx>patrol.y or not _floor(nx+signf(speed)*size_px.x*.36):
 		speed = 0
+	if game.physical: speed = Footing.limit_enemy(self,speed*delta)/delta
 	velocity.x = speed
 	if kind=="wraith":
 		position.x += speed*delta
@@ -643,6 +661,7 @@ func _physics_process(delta: float) -> void:
 		if dropping and is_on_floor() and state in ["chase","return","patrol"]:
 			change_state("land",.15)
 	position.x = clampf(position.x,patrol.x,patrol.y)
+	if game.physical and holds_lane(): Footing.resolve_hero(game.hero,game.hero.position)
 	var dx := absf(position.x-before.x)
 	if dx>0:
 		var length := (60.0 if absf(speed)>79 else 44.0)*size_px.y/56.0

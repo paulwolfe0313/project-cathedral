@@ -1,5 +1,9 @@
 # The Held Sea · World and sound review
 
+> **4D.3** · The [Second Count](SECOND_COUNT.md) adds an upper and lower approach inside the prison. A duplicate entry and a different print establish the discrepancy. Keep Edrin's death, the identity below and the last reply open. No travel below the freight shaft yet. New recordings are pending under the [audio plan](AUDIO_PIPELINE.md).
+
+> **4D.2** · [The Ninth Intake](PRISON_OPENING.md) precedes the eight-room district for new characters. The bridge opens a service door just west of the Nave font. Existing v1 characters keep their district route. The following records the earlier world pass.
+
 This pass replaces the old runtime scenery in the eight Pilgrimage rooms. The old vaults and the prototype remain available as a fallback. The original combat state machines, actor scale, terrain shapes, room exits, ladder dimensions, gates, tide rules and v1 personal save paths still drive play. The new V grip is optional.
 
 ## Local review

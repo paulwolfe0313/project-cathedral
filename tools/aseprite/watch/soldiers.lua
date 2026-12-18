@@ -39,6 +39,53 @@ return function(D,q,save)
   if m=="return" then g=add(q.arm,key(8,2,17,12),key(10,16,6,-3)) end
   edge=axis(g,theta)(key(32,29,32,19),0)
  end
+ if q.score then
+  local pose=q.score
+  -- The long hold braces both hands overhead. A sweep draws back at
+  -- knee level. Drop the stone head before attempting to pull it free.
+  if guard and q.attack then
+   local arcs={
+    slam={-45,-56,-83,-113,-137,-139,-106,-49,10,21,31,32,31,21,-10,-45},
+    sweep={-45,-19,4,29,61,86,67,36,15,8,5,9,13,2,-17,-45},
+    crush={-45,-62,-74,-84,-98,-104,-92,-31,18,26,32,34,32,24,-4,-45}
+   }
+   theta=arcs[m][q.i]
+   if m=="sweep" then
+    g=add(g,-5*pose.prep,25*pose.prep+7*pose.swing)
+   elseif m=="crush" then
+    g=add(g,13*pose.prep,-2*pose.prep)
+   end
+   edge=axis(g,theta)(key(45,m=="sweep" and 18 or 42,51,46),0)
+   edge[2]=math.min(-11,edge[2])
+   h=mid(g,edge,.36)
+  elseif bow and q.attack then
+   local draw=({0,1,2,5,7,8,8,7,5,3,2,1,0,0,0,0})[q.i]
+   if m=="fire" then
+    g=add(g,-pose.prep*3,-draw)
+    h=add(h,-pose.prep*2,-draw)
+   elseif m=="arrow" then
+    g=add(g,-pose.prep*4,0)
+    h=add(h,2*pose.prep,0)
+   else
+    g=add(g,-pose.prep*3,-draw)
+    h=add(h,-pose.prep*7,draw)
+   end
+  elseif not bow and not guard and m=="delay" then
+   theta=({-31,-20,-9,4,19,18,-9,-35,-6,11,24,39,44,22,-11,-31})[q.i]
+   g=add(g,-pose.prep*5,pose.prep*16)
+   edge=axis(g,theta)(key(32,25,32,18),0)
+  end
+  -- Release the held weapon as the hand hits stone.
+  if q.death>0 then
+   g=mid(g,p(13*z,guard and -10 or -4),q.death)
+   h=mid(h,p(19*z,-5),q.death)
+   if not bow then
+    theta=theta*(1-q.death)
+    edge=axis(g,theta)(guard and 45 or 32,0)
+    if guard then h=mid(g,edge,.34) end
+   end
+  end
+ end
  if edge then edge[2]=math.min(-3,edge[2]) end
  K.cape(at(-4,-14),6*z,26*z,-9-q.stride*2,cloth)
  if bow then
@@ -125,7 +172,14 @@ return function(D,q,save)
  elseif guard then
   local hilt=axis(g,theta)
   stroke(hilt(-10,0),edge,2.8,2.7,"#13467")
-  for i=-9,33,6 do line(hilt(i,-2),hilt(i,2),"D") end
+  if q.score then
+   for j=1,6 do
+    local a=mid(g,edge,j/7)
+    line(add(a,0,-1),add(a,0,1),"D")
+   end
+  else
+   for i=-9,33,6 do line(hilt(i,-2),hilt(i,2),"D") end
+  end
   K.hand(h,false,far,z)
   K.grid(edge,{".......##.......","....#..66..#....","...#E#4552#D#...","..#6643332253#..",".#E5865334564C#.","#65331233312331#","..#34254C3523#..","..#D353EFE43D#..","..#12233C3212#..","#33211323201123#",".#C4322333212C#.","..#3423321112#..","...#D#1331#B#...","....#..22..#....",".......##......."},theta,1.48)
   q.a=add(edge,-3,-3) q.b=add(edge,3,3)

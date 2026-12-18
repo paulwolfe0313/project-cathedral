@@ -1,0 +1,180 @@
+{
+  "effects": [
+    {
+      "key": "fall_cry",
+      "duration": 1.6,
+      "variations": 2,
+      "bus": "Player vocals",
+      "source": "Short rising frightened scream while falling, cut breath",
+      "category": "count",
+      "loop": false,
+      "group": "count"
+    },
+    {
+      "key": "fall_crunch",
+      "duration": 1,
+      "variations": 2,
+      "bus": "Impacts",
+      "source": "Catastrophic body impact on wet stone, cloth and heavy dry bone crunch",
+      "category": "count",
+      "loop": false,
+      "group": "count"
+    },
+    {
+      "key": "slide",
+      "duration": 0.85,
+      "variations": 2,
+      "bus": "Player",
+      "source": "Wet sliding palm and boot scrape",
+      "category": "count",
+      "loop": false,
+      "group": "count"
+    },
+    {
+      "key": "heel",
+      "duration": 0.75,
+      "variations": 2,
+      "bus": "Bosses",
+      "source": "Massive iron heel on a brass tooth",
+      "category": "count",
+      "loop": false,
+      "group": "count"
+    },
+    {
+      "key": "ratchet",
+      "duration": 1,
+      "variations": 1,
+      "bus": "Bosses",
+      "source": "Tight double pawl locking a freight ratchet",
+      "category": "count",
+      "loop": false,
+      "group": "count"
+    },
+    {
+      "key": "weight_hit",
+      "duration": 1.5,
+      "variations": 2,
+      "bus": "Bosses",
+      "source": "Suspended iron block crashes against a slab shield, hard attack",
+      "category": "count",
+      "loop": false,
+      "group": "count"
+    },
+    {
+      "key": "hoist",
+      "duration": 1.6,
+      "variations": 1,
+      "bus": "Bosses",
+      "source": "Harness rope pulled taut, creak then rushing iron overhead",
+      "category": "count",
+      "loop": false,
+      "group": "count"
+    },
+    {
+      "key": "brass_throw",
+      "duration": 0.9,
+      "variations": 2,
+      "bus": "Weapons",
+      "source": "Heavy solid brass weight spinning rapidly past",
+      "category": "count",
+      "loop": false,
+      "group": "count"
+    },
+    {
+      "key": "strain",
+      "duration": 2,
+      "variations": 2,
+      "bus": "Enemy vocals",
+      "source": "Exhausted older living male officer straining against a pinned shield, deep breath",
+      "category": "count",
+      "loop": false,
+      "group": "count"
+    },
+    {
+      "key": "drawer",
+      "duration": 1.2,
+      "variations": 1,
+      "bus": "Environmental Effects",
+      "source": "Rusted ration drawer scraping stone then cord stretching taut",
+      "category": "count",
+      "loop": false,
+      "group": "count"
+    },
+    {
+      "key": "drain_rake",
+      "duration": 2,
+      "variations": 2,
+      "bus": "Enemies",
+      "source": "Iron rake pulls sodden lint over a bronze grate",
+      "category": "count",
+      "loop": false,
+      "group": "count"
+    },
+    {
+      "key": "pipe",
+      "duration": 1.5,
+      "variations": 1,
+      "bus": "Environmental Effects",
+      "source": "Muffled rounded hollow metallic knock through a wet pipe",
+      "category": "count",
+      "loop": false,
+      "group": "count"
+    }
+  ],
+  "music": [
+    {
+      "key": "score.rusk",
+      "title": "The Second Count",
+      "duration": 162,
+      "sections": [
+        6,
+        96,
+        60
+      ],
+      "direction": "Huge low strings, pounding struck iron in two pairs, silence before each downbeat, urgent prison work rhythm.",
+      "finale": "Second plate engages, rising low string ostinato with brass answers."
+    }
+  ],
+  "voice": [
+    [
+      "Rusk",
+      1.15,
+      "Forty-seven."
+    ],
+    [
+      "Rusk",
+      2,
+      "I sealed your cage at dawn."
+    ],
+    [
+      "Rusk",
+      3.2,
+      "If you're here … who did I send below?"
+    ],
+    [
+      "Rusk",
+      1.1,
+      "On the scale."
+    ],
+    [
+      "Mara",
+      1.3,
+      "Wait for the slack."
+    ],
+    [
+      "Mara",
+      1,
+      "Now. Pull."
+    ],
+    [
+      "Mara",
+      2.6,
+      "Take his keys. Leave him his ring."
+    ],
+    [
+      "Mara",
+      2.6,
+      "Palm down. Let the water find you."
+    ]
+  ]
+}

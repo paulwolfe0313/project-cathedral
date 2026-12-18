@@ -36,14 +36,28 @@ func follow(live: bool) -> void:
 		return
 	var region: String = g.current
 	var bed: String = stage.Library.NAVE if region=="nave" else region
-	if not live or g.mode=="travel": bed = ""
+	if region=="intake":
+		bed = "loft" if g.hero.position.y>600 and g.hero.position.x<1100 else "cell"
+	if region in ["office","ropewalk","archive","yard"]: bed = "loft" if region in ["ropewalk","yard"] else "cell"
+	if region in ["cistern","lift"]: bed = "kiln" if region=="cistern" else "loft"
+	if not live: bed = "wind"
+	elif g.mode=="travel": bed = ""
 	if bed!=last_bed:
 		last_bed = bed
 		stage.ambience(bed,1.0)
-		stage.acoustics(.06 if region in ["market","court"] else .18,false)
+		stage.acoustics(.28 if bed=="kiln" else .06 if region in ["market","court"] else .18,false)
 	if live and g.mode=="dead":
 		if previous!="dead": sting("death")
 		previous = "dead"
+		return
+	if live and region=="yard" and g.second:
+		cue_left = 0
+		previous = g.mode
+		var officer = g.second.rusk
+		if not g.second.downbeat or not officer or officer.hp<=0: switch("",.3)
+		else:
+			var music := "score.rusk" if stage.library.available("score.rusk") else "score.pell"
+			switch(music+("#2" if officer.phase==2 else "#1"),.27)
 		return
 	if live and is_instance_valid(g.boss) and g.boss.active and g.boss.hp>0:
 		cue_left = 0
@@ -57,7 +71,13 @@ func follow(live: bool) -> void:
 	previous = g.mode
 	if not live: cue_left = 0
 	if cue_left>0 or g.mode=="travel": return
-	switch("score."+region if live else "score.menu",1.65)
+	if live and region in ["office","archive","ropewalk","lift","cistern"]:
+		switch("score.kiln" if region=="cistern" else "score.loft" if region=="ropewalk" else "",1.2)
+		return
+	if live and region=="intake":
+		switch("" if g.flags.has("intake.dead") else "score.cell",1.7)
+		return
+	switch("score."+region if live else "score.court",1.65)
 
 func switch(key: String, fade: float) -> void:
 	if target==key: return
@@ -112,4 +132,5 @@ func _process(dt: float) -> void:
 					other.player.play(d.start)
 					d.key = "out"
 					speed = 2.1
+		if g and g.current=="yard" and g.second and g.second.rusk and g.second.rusk.pinned: volume -= 12.
 		d.player.volume_db = volume+linear_to_db(maxf(.0001,sin(d.weight*PI*.5)))

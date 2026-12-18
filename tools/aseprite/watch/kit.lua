@@ -57,6 +57,15 @@ return function(D,q)
     x=x+q.key(0,1,6,6)
     lift=math.max(0,1-math.abs(q.i-6)/2)*3
    else x=x-q.key(0,2,4,4) end
+   if q.score then
+    if near then
+     x=8+q.score.step
+     lift=q.score.lift
+     angle=-3*lift
+    else
+     x=-8-q.score.brace
+    end
+   end
   elseif q.tag=="fall" then lift=near and 2 or 9 angle=near and 7 or 48 end
   local hip=add(q.hip,side*2*k,0)
   local ankle=mid(p(x*k,-(5+lift)*k),p((near and -13 or -19)*k,-4*k),q.down)

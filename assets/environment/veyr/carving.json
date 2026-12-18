@@ -1,0 +1,33 @@
+{ "frames": [
+   {
+    "filename": "carving.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 1024, "h": 448 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 1024, "h": 448 },
+    "sourceSize": { "w": 1024, "h": 448 },
+    "duration": 100
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.7-x64",
+  "image": "carving.png",
+  "format": "RGBA8888",
+  "size": { "w": 1024, "h": 448 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "carving", "from": 0, "to": 0, "direction": "forward", "color": "#000000ff" }
+  ],
+  "layers": [
+   { "name": "Mortar and cuts", "opacity": 255, "blendMode": "normal" },
+   { "name": "Vaults and circulation", "opacity": 255, "blendMode": "normal" },
+   { "name": "Forged fittings", "opacity": 255, "blendMode": "normal" },
+   { "name": "Carpentry", "opacity": 255, "blendMode": "normal" },
+   { "name": "Load train", "opacity": 255, "blendMode": "normal" },
+   { "name": "Casting line", "opacity": 255, "blendMode": "normal" },
+   { "name": "Beyond the wall", "opacity": 255, "blendMode": "normal" },
+   { "name": "Surface memory", "opacity": 255, "blendMode": "normal" }
+  ]
+ }
+}

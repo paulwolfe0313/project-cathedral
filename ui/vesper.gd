@@ -19,7 +19,6 @@ const ART := preload("res://assets/ui/hud.png")
 const WINDOW := preload("res://assets/ui/rose_window.png")
 const GLASS := preload("res://assets/ui/skill_nodes.png")
 const PARCHMENT := preload("res://assets/ui/cartography.png")
-const CITY := preload("res://assets/ui/main_menu.png")
 static var book_font: SystemFont
 static var styles := {}
 var g
@@ -89,7 +88,11 @@ func icon(i: int,x,y,tint:=Color.WHITE) -> void:
 	part(GLYPHS,x-8,y-8,i%16*16,floori(i/16.0)*16,16,16,tint)
 
 func item(key: String,x,y,zoom:=1) -> void:
-	var i := (Gear.ITEMS.keys()+["flask","brass"]).find(key)
+	if key=="cudgel":
+		part(preload("res://assets/ui/intake/cudgel.png"),x-12*zoom,y-12*zoom,0,0,24,24,Color.WHITE,float(zoom))
+		return
+	# Keep the original atlas positions stable as new items get their own icons.
+	var i: int = {"flask":12,"brass":13}.get(key,Gear.ITEMS.keys().find(key))
 	if i>=0: part(ICONS,x-12*zoom,y-12*zoom,(i%7)*24,24*floori(i/7.0),24,24,Color.WHITE,float(zoom))
 
 func panel(x,y,w,h,kind:=0) -> void:

@@ -22,13 +22,32 @@ const LOOKS := [
 ]
 const MIXES := ["Vault helm","Plate & leather","Mail & gold","Open watch","Three houses"]
 var selected := LOOKS[0].duplicate()
+var revised := false
+var production := false
+const LOT := [3,3,3,3,3,0,0,0,0,0]
+const LOT_LABELS := ["Lot 47","Prison robe","Worn cuffs","Cut breeches","Bare feet"]
+const CUDGEL := 6
+const WEAPONS := ["Empty","Keeper's Blade","Wick Shears","Sluice Greatsword","Tally Knife","Mirror Tine"]
 var memory := [2,2,2,2,2,1,1,1,2,1]
 
 func dress(index: int) -> void:
 	selected = LOOKS[index].duplicate()
 
+func prisoner(wood:=false) -> void:
+	selected = LOT.duplicate()
+	if wood: selected[5] = CUDGEL
+
+func outfit(armor: String,weapon_id: int,barefoot: bool) -> void:
+	if barefoot and armor.is_empty():
+		prisoner()
+	else:
+		dress({"coat":1,"plate":2}.get(armor,0))
+	selected[5] = weapon_id
+
 func cycle(slot: int,delta: int) -> void:
-	selected[slot] = posmod(selected[slot]+delta,ITEMS[slot].size())
+	var options: Array = WEAPONS if revised and slot==5 else ITEMS[slot]
+	var count := options.size()+int(production and slot<=5)
+	selected[slot] = posmod(selected[slot]+delta,count)
 	if selected[slot]:
 		memory[slot] = selected[slot]
 
@@ -40,10 +59,14 @@ func toggle(slot: int) -> void:
 		selected[slot] = memory[slot]
 
 func choice(slot: int) -> String:
+	if slot==5 and selected[5]==CUDGEL: return "Warden’s Cudgel"
+	if slot<5 and selected[slot]==3: return LOT_LABELS[slot]
+	if revised and slot==5: return WEAPONS[selected[slot]]
 	return ITEMS[slot][selected[slot]]
 
 func visible_part(part: Dictionary) -> bool:
 	if part.slot=="body":
+		if selected[1]==3 and part.key in ["body_0_belt","body_0_tithe_ribbon"]: return false
 		return true
 	var index := SLOTS.find(part.slot)
 	return index>=0 and selected[index]==int(part.id)

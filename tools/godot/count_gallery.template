@@ -1,0 +1,358 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>4D.3 • The Second Count</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a1019;color:#eee0c5;font:15px/1.5 system-ui}main{max-width:1190px;margin:auto;padding:24px 4vw 55px}header{border-bottom:1px solid #64543d;margin:5px 0 25px;padding-bottom:14px;display:flex;align-items:center;gap:24px}header b{font:25px Georgia;color:#e5ac5c;padding:14px;border:1px solid #927046;outline:1px solid #493d32;outline-offset:4px}h1,h2{font:normal 38px/1.22 Georgia;margin:4px 0;color:#ffedc6}h2{font-size:24px;margin:24px 0 14px}small{letter-spacing:.19em;font-size:11px;color:#94cfc6}a{color:#efbf7c}section{display:grid;grid-template-columns:minmax(0,2.6fr) minmax(224px,1fr);gap:22px}#stage{position:relative}#screen{display:block;width:100%;aspect-ratio:16/9;image-rendering:pixelated;background:#151c28}button,select{border:1px solid #5c533f;color:#f4d6a2;background:#141e2f;padding:8px 12px;font:inherit;cursor:pointer}button:hover,button[aria-current=true],button:focus{background:#273b41;color:white;border-color:#6cafaa}nav{display:flex;flex-direction:column;gap:6px}nav button{text-align:left;font-size:14px;line-height:1.2;padding:9px 11px}nav span{color:#95b9b3;font-size:12px;margin-right:9px}input{accent-color:#d39a55;width:100%;margin:16px 0}.bar{display:flex;gap:7px;align-items:center;flex-wrap:wrap}output{margin-left:auto;font:13px monospace}p,figure{color:#afbccc;margin:10px 0}#photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:18px}figure img{width:100%;image-rendering:pixelated}figcaption{font:18px Georgia;margin-top:5px;color:#d9bd89}footer{border-top:1px solid #635039;margin-top:26px;padding-top:18px}#stage.big{position:fixed;z-index:10;inset:0;background:#070c14;padding:3vh 3vw;overflow:auto}#stage.big img{max-height:78vh;object-fit:contain}#stage.native img{width:min(640px,100%);margin:auto}@media(max-width:760px){section{display:block}nav{margin-top:20px}h1{font-size:29px}button{font-size:13px}}
+
+nav{max-height:620px;overflow:auto;scrollbar-color:#558981 #161e2e;padding-right:8px}
+header{margin-bottom:12px}#photos{grid-template-columns:repeat(2,minmax(0,1fr))}
+#photos figure{background:#101b28;padding:10px;margin:0}#photos figcaption{font:16px Georgia;display:flex;align-items:center;gap:12px}
+figcaption button{padding:4px 9px;font:13px system-ui;margin-left:auto}
+dialog{max-width:98vw;max-height:96vh;border:1px solid #a57244;background:#0c121d;color:#f2d7a8;overflow:auto}
+dialog img{display:block;max-width:none;image-rendering:pixelated;margin-top:10px}
+dialog::backdrop{background:#000c}dialog .bar{position:sticky;left:0;top:0;background:#0c121d}
+details{border:1px solid #463e36;background:#111c2b;padding:12px 16px;margin-top:22px}summary{color:#ffcf91;cursor:pointer}
+#sources{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:760px){#photos{grid-template-columns:1fr}nav{max-height:220px}}
+</style><main><header><b>XLVII</b><div><small>THE HELD SEA　 /　 PRIVATE PLAYTEST　 /　 4D.3</small><h1>The Second Count</h1></div></header>
+<p>Local GL capture · simulated controls · 60 Hz physics · select a chapter, then play. <a href="#map">Route</a>　<a href="#audio">Sound</a>　<a href="#still">Stills</a></p><section><div><div id="stage"><img id="screen" src="lantern.png" alt="Gameplay captured from Project Cathedral"><input aria-label="Scrub footage" id="seek" type="range" min="0" step="1" value="0"><div class="bar"><button id="toggle">Play with sound</button><button id="prev" aria-label="Previous frame">−1</button><button id="next" aria-label="Next frame">+1</button><select id="rate" aria-label="Speed"><option value="1">1×</option><option value=".5">½×</option><option value=".25">¼×</option></select><button id="fit">Native</button><button id="large">Expand</button><output id="stamp"></output></div></div>
+<h2 id="chapter"></h2><p id="desc"></p><p><a id="raw">Open original AVI</a>　·　<a id="sound">Stereo mix</a></p></div><nav id="chapters"></nav></section>
+<h2 id="map">Through the prison</h2>
+<p>XLVII → west stair → washhouse and Witness Font → Watchman → east gate → winch → return bridge. The locker and reversible Hollow Nave passage are east of the stair.</p>
+<p><b>Above</b>　East mechanism → Receiving Office → Ropewalk by moving cradle or lower walk → release the stair to the Font → Weigh Yard → freight landing.</p>
+<p><b>Below</b>　Gallery grate → Bell Cistern → handwheel → Lift Pit ⇄ freight landing. This path reaches the name strips without a duel. Return to the washhouse to open the crawl and take its purse.</p>
+<p><b>Behind</b>　Carry the reusable tally to XLVII → hatch → Count Room ⇄ Receiving Office once unbolted. The shaft below the freight landing has no playable continuation.</p>
+<details id="audio"><summary>Listen to the stereo mix and source cues</summary>
+<p>All sounds here come from the existing local library. The short cry, impact and Pell music are temporary. Rusk and Mara have captions. Click an excerpt for four seconds of real playback, or audition one isolated source below it.</p>
+<div id="sources"></div><audio controls preload="none" id="solo" style="width:100%;margin-top:18px"></audio><p id="cue"></p></details>
+<h2 id="still">At gameplay scale</h2><p>Open a frame for nearest-neighbour 1× or 2× inspection. The earlier build ends at the bridge. There is no prior yard. The pose sheets and guide overlays are separate studio views.</p><div id="photos"></div>
+<dialog id="zoom"><div class="bar"><strong id="caption"></strong><button id="one">1×</button><button id="two">2×</button><button id="close">Close</button></div><img alt="" id="plate"></dialog>
+<footer>Godot 4.8 Stable　·　GL Compatibility　·　640 × 360　·　30 FPS recording<p>The stereo track drives playback. A slow disk can skip displayed frames. Step through the captured JPEGs or open the original AVI. Staged positions, a separate lower-route start and combat drills are marked. No human controller session is implied.</p>
+<a href="checks.txt">Test results</a>　·　<a href="changed_files.txt">File manifest</a>　·　<a href="../../../docs/SECOND_COUNT.md">Play guide</a>　·　<a href="rusk/chapters.md">Fight timeline</a></footer></main>
+<script>
+const films=/*FILMS*/;
+const chapters=[
+ [
+  "full",
+  "begin",
+  "New Game • uncut",
+  "Simulated controls. From the title to a return beneath XLVII. Wait for the second lock test, then watch the row lift while the nearer bolt stays shut."
+ ],
+ [
+  "full",
+  "slack",
+  "The drawer",
+  "Look just below the bars. The pull brings the key to Lot 47. Edrin’s ring stays on the far side."
+ ],
+ [
+  "full",
+  "transfer",
+  "First bell",
+  "Look at the stamp, release Mara, take the service stair."
+ ],
+ [
+  "full",
+  "wash_count",
+  "Worn ash & amber",
+  "Take the cudgel, two draughts and the Witness mark."
+ ],
+ [
+  "full",
+  "duel",
+  "The first watch",
+  "Follow the short check and the heavier swing through the roll and punish."
+ ],
+ [
+  "full",
+  "east_stair",
+  "Answering knocks",
+  "The pass, the gate, a return over the well and a patch of brick."
+ ],
+ [
+  "full",
+  "rubbing",
+  "The upper route",
+  "Follow the indented paper to the Ropewalk. This run uses the slower fixed walk."
+ ],
+ [
+  "full",
+  "shortcut_open",
+  "The first approach",
+  "A last chance to turn back. Watch the shoe catch the block. The camera returns before the cast. Captions carry the dialogue."
+ ],
+ [
+  "full",
+  "scene_voice2",
+  "The discrepancy",
+  "Listen for the change from the brake to the existing local score."
+ ],
+ [
+  "full",
+  "control",
+  "First dodge",
+  "The simulated player rolls after aim lock, then deliberately walks into danger until death."
+ ],
+ [
+  "hit",
+  "scene_brake",
+  "No dodge • trial",
+  "Same throw from a direct yard start. Standing still costs 17 health."
+ ],
+ [
+  "full",
+  "boss_death",
+  "Death and return",
+  "A real defeat, a bound hand, the folded stair. 215 physics ticks from retry movement to a live attempt."
+ ],
+ [
+  "full",
+  "retry",
+  "The cudgel wins",
+  "Same character and starting wood, level one. Two pins, two plates, no forced damage or immunity."
+ ],
+ [
+  "full",
+  "new_plate",
+  "The second plate",
+  "One rule, both sides. Watch the empty plate while the other resets."
+ ],
+ [
+  "full",
+  "victory_count",
+  "The upper seal",
+  "Claim the tally, open the freight gate, come back to the hatch."
+ ],
+ [
+  "rusk/yard",
+  "begin",
+  "Two pins • full duel",
+  "Direct trial start. Real intro, damage, stamina, item use and death rules. The staggered player can miss a heavy counter."
+ ],
+ [
+  "rusk/yard",
+  623,
+  "The pin & full drink",
+  "Listen for the latch and falling mass. The sip spends one charge during the pin."
+ ],
+ [
+  "rusk/yard",
+  797,
+  "Under his boots",
+  "Watch for daylight between officer and floor. The low crossing uses the normal dodge input."
+ ],
+ [
+  "rusk/stone",
+  "begin",
+  "No pins • full duel",
+  "Direct retry. An alternate strategy with the starting weapon, no trap and both charges remaining."
+ ],
+ [
+  "wash",
+  "begin",
+  "The lower route",
+  "Direct Witness start after the bridge. Use the upper grating over the worker, then turn the handwheel."
+ ],
+ [
+  "wash",
+  "pit",
+  "Up to the same cage",
+  "Ride the lift. The name strips can be read before defeating Rusk. The seal stays shut."
+ ],
+ [
+  "wash",
+  "seal",
+  "Back to the dry shelf",
+  "Ride down again. Look for pale cloth back in the washhouse. Take sixteen brass, then open a separate return route."
+ ],
+ [
+  "return",
+  "begin",
+  "The Count Room",
+  "Direct post-victory return with tally, Mara still locked up. This time the hatch opens first."
+ ],
+ [
+  "return",
+  "paper1",
+  "A short tail",
+  "Edrin’s hand, two taps and three answers. Release the inside bolt."
+ ],
+ [
+  "return",
+  "count_map",
+  "Field notes",
+  "From the map, open the record. Read the question and compare the prints."
+ ],
+ [
+  "return",
+  "mara_knows",
+  "What Mara heard",
+  "Keep walking for a late rescue, a second exit through the office and the service passage to Hollow Nave and back."
+ ],
+ [
+  "hero/ropewalk_mix",
+  "begin",
+  "A short drop • trial",
+  "Direct descent test. Compare an ordinary jump and shelf with the next descent."
+ ],
+ [
+  "hero/ropewalk_mix",
+  "edge",
+  "476 pixels",
+  "Listen for wind, a brief local grunt, then impact. 19 HP remain. A dodge cancels a first drink before the sip."
+ ],
+ [
+  "hero/ropewalk_mix",
+  635,
+  "602 pixels",
+  "Lethal landing. Listen for a low impact beneath the clang, then the transition back to the Font."
+ ],
+ [
+  "rusk/drills",
+  0,
+  "Controlled drills",
+  "Staged positions, resources and states for diagnosis. Compare stand, roll, Stone and sprint."
+ ],
+ [
+  "rusk/drills",
+  587,
+  "Both sides & corner",
+  "Staged. Check which boot clears, then the wall exit."
+ ],
+ [
+  "rusk/drills",
+  911,
+  "Too early, too late",
+  "Staged. Early inward dodge, late contact and planted shield."
+ ],
+ [
+  "rusk/drills",
+  1442,
+  "Miss, heal, inspect",
+  "Staged. Late heavy, full drink and the F7 display."
+ ],
+ [
+  "rusk/drills",
+  1775,
+  "Drink bait",
+  "Staged. A visible drink can prompt a throw or go unanswered."
+ ],
+ [
+  "rusk/drills",
+  2096,
+  "Whistle • lab only",
+  "Staged. Interrupt the call or let the guard enter while Rusk yields. Disabled in the campaign."
+ ]
+];
+const $=id=>document.getElementById(id),track=new Audio(),seek=$('seek'),screen=$('screen');
+let name='',pos=-1,buttons=[],active=0,lastUrl='',warm=[];
+function show(f){
+ let n=films[name],j=Math.max(0,Math.min(n.frames-1,f));if(j===pos)return;pos=j;
+ const src=k=>'clips/'+name+'/'+String(k).padStart(5,'0')+'.jpg';
+ screen.src=src(j);seek.value=j;$('stamp').textContent=(j/n.fps).toFixed(2)+' s · '+j;
+ if(j%6===0){warm=[];for(let k=j+1;k<Math.min(j+9,n.frames);k++){let im=new Image();im.src=src(k);warm.push(im)}}
+}
+function set(f){let n=films[name];f=Math.max(0,Math.min(n.frames-1,f));track.currentTime=f/n.fps;show(f)}
+function change(k){
+ let [id,mark,title,desc]=chapters[k],n=films[id];track.pause();active=k;
+ if(name!==id){name=id;track.src='clips/'+name+'/mix.wav';seek.max=n.frames-1;$('raw').href=name+'.avi';$('sound').href=track.src;pos=-1}
+ track.playbackRate=+$('rate').value;
+ set(typeof mark==="number"?mark:n.marks[mark]);$('chapter').textContent=title;$('desc').textContent=desc;buttons.forEach((b,i)=>b.setAttribute('aria-current',i===k))
+}
+chapters.forEach(([name,key,title],k)=>{let e=document.createElement('button');e.innerHTML='<span>'+String(k+1).padStart(2,'0')+'</span>'+title;e.onclick=()=>{location.hash='take-'+(k+1);change(k)};buttons.push(e);$('chapters').appendChild(e)});
+$('toggle').onclick=()=>{if(track.paused)track.play();else track.pause()};
+track.onpause=()=>{$('toggle').textContent='Play with sound'};track.onplay=()=>{$('toggle').textContent='Pause'};
+$('rate').onchange=()=>track.playbackRate=+$('rate').value;
+seek.oninput=()=>set(+seek.value);$('prev').onclick=()=>{track.pause();set(pos-1)};$('next').onclick=()=>{track.pause();set(pos+1)};
+$('large').onclick=()=>{$('large').textContent=$('stage').classList.toggle('big')?'Close':'Expand'};
+$('fit').onclick=()=>{$('fit').textContent=$('stage').classList.toggle('native')?'Fit':'Native'};
+document.onkeydown=e=>{if(e.key==='Escape'&&$('stage').classList.contains('big'))$('large').click()};
+function tick(){if(!track.paused)show(Math.floor(track.currentTime*films[name].fps));requestAnimationFrame(tick)}
+function route(){let id=Number(location.hash.slice(6))-1; if(location.hash.startsWith('#take-')&&chapters[id]){change(id);buttons[id].scrollIntoView({block:'nearest'})}}
+change(0);route();window.onhashchange=route;tick();
+const sheet=$('plate'),zoom=$('zoom');
+function scale(k){sheet.style.width=(sheet.naturalWidth*k)+'px';zoom.scrollTo(0,0)}
+$('one').onclick=()=>scale(1);$('two').onclick=()=>scale(2);$('close').onclick=()=>zoom.close();
+const photos={
+ "baseline/title": "4D.2 • title",
+ "title_count": "4D.3 • New Game",
+ "baseline/empty_journal": "4D.2 • empty",
+ "hero/empty_journal": "4D.3 • robe",
+ "baseline/wood_journal": "4D.2 • wood",
+ "hero/wood_journal": "4D.3 • equipped",
+ "baseline/looks": "4D.2 • outfits",
+ "hero/count": "4D.3 • both directions",
+ "hero/cloth": "Torn hem study",
+ "hero/cudgel_guides": "Sockets • diagnostic",
+ "hero/counter_guides": "Depth • diagnostic",
+ "hero/heavy_guides": "Heavy • diagnostic",
+ "baseline/patrol": "4D.2 • cell",
+ "lantern": "4D.3 • first bell",
+ "slack": "Bar up, door shut",
+ "drawer_pull": "Drawer",
+ "taking_keys": "Search",
+ "key_turn": "Key at the jamb",
+ "transfer": "The torn corner",
+ "quiet_pad": "Through masonry • simulated pad",
+ "long_pad": "Large captions • staged",
+ "notes_pad": "Heard lines • staged",
+ "baseline/washhouse": "4D.2 • washhouse",
+ "wash_count": "4D.3 • washhouse",
+ "baseline/binding": "4D.2 • binding",
+ "mark_count": "4D.3 • binding",
+ "baseline/check": "4D.2 • Watchman",
+ "check": "4D.3 • Watchman",
+ "roll_through": "Through the guard",
+ "baseline/bridge": "4D.2 • return",
+ "patch": "4D.3 • return",
+ "places/office_revised": "Office • staged",
+ "rubbing": "The impression",
+ "places/ropewalk_cross_revised": "Deck • staged",
+ "catwalk": "Fixed path",
+ "shortcut_open": "Stair released",
+ "hero/jump_high": "Short jump",
+ "hero/fatal_cry": "Falling",
+ "hero/fatal_contact": "Contact",
+ "scene_voice2": "The question",
+ "test_weight": "Test shoe",
+ "standing": "Standing still",
+ "first_response": "Dodge",
+ "rusk/yard_latch": "Ratchet",
+ "rusk/yard_drop": "Committed weight",
+ "rusk/yard_pin1": "Left pin",
+ "rusk/yard_sip": "Amber Vial",
+ "rusk/yard_under": "Clearance",
+ "rusk/yard_phase": "Second plate",
+ "rusk/yard_pin2": "Second pin",
+ "victory_count": "The stamp",
+ "landing": "Coming from above",
+ "places/drain_revised": "Worker • staged",
+ "places/hook_revised": "Hook • staged",
+ "places/bell_revised": "Bell • staged",
+ "sluice": "Handwheel",
+ "pit": "Sheared rope",
+ "cage": "Lift in motion",
+ "names": "Name strips",
+ "seal": "Lower approach",
+ "dry_shelf": "Exposed shelf",
+ "lower_latch": "New shortcut",
+ "thumbprints": "Two hands",
+ "paper1": "Edrin’s note",
+ "three_replies": "The pipe",
+ "count_map": "Chart",
+ "evidence": "Field notes",
+ "mara_knows": "Mara",
+ "district_count": "Hollow Nave",
+ "surveyed": "Hidden and explored • staged",
+ "character_studio": "Character Studio",
+ "enemy_studio": "Enemy Studio",
+ "environment_studio": "Environment Studio",
+ "audio_studio": "Audio Studio"
+};
+for(const [key,title] of Object.entries(photos)){
+ let e=document.createElement('figure');e.innerHTML='<a href="'+key+'.png"><img loading="lazy" src="'+key+'.png" alt="'+title+'"></a><figcaption>'+title+'<button>Inspect</button></figcaption>';
+ e.onclick=ev=>{ev.preventDefault();track.pause();$('caption').textContent=title;sheet.onload=()=>scale(1);sheet.src=key+'.png';zoom.showModal()};$('photos').appendChild(e)
+}
+const cues=/*CUES*/;
+for(const [key,url] of Object.entries(cues)){
+ let el=document.createElement('button');el.textContent=key;el.onclick=()=>{track.pause();$('cue').textContent=key;$('solo').src=url;$('solo').play()};$('sources').appendChild(el)
+}
+$('solo').onplay=()=>track.pause();track.addEventListener('play',()=>$('solo').pause())
+</script></html>

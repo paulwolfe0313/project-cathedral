@@ -17,13 +17,16 @@ local p,add,mid,axis=D.p,D.add,D.lerp,D.axis
 local ink=app.pixelColor
 local ids={"Train","Far leg","Near leg","Far arm","Cuirass","Mask","Weapon","Sword arm","Trim","Sparks","Heart","Crown","Hilt","Tip"}
 local old=I=="sentinel" and app.open(root.."/art_source/characters/enemies/fallen_sentinel.aseprite")
-local s=Sprite(cfg.w,cfg.h,ColorMode.RGB)
+local study=app.params.trial=="1" and dofile(dir.."timing.lua")
+local source=study and assert(app.open(root.."/art_source/characters/enemies/watch/"..I..".aseprite"))
+local s=study and Sprite(source) or Sprite(cfg.w,cfg.h,ColorMode.RGB)
 D.paper(cfg.w,cfg.h,cfg.x,cfg.y)
 local put=D.put
 D.put=function(a,color) if a[2]<0 then put(a,color) end end
 local layers={}
 for i,k in ipairs(ids) do
- local l=i==1 and s.layers[1] or s:newLayer()
+ local l=study and assert(s.layers[i]) or (i==1 and s.layers[1] or s:newLayer())
+ assert(not study or l.name==k,"Layer mismatch")
  l.name=k
  l.isVisible=i<=10
  layers[i]=l
@@ -43,8 +46,18 @@ local function socket(index,a,live)
 end
 local function frame(name,idx,count,ms,attack)
  f=f+1
- if f>1 then s:newEmptyFrame() end
- s.frames[f].duration=ms/1000
+ if study then
+  -- Reuse saved locomotion and ambient cels verbatim. Repose combat on the
+  -- duplicate only, preserving timing, tag order and visibility conventions.
+  if not (attack or name=="hurt" or name=="stagger" or name=="death" or name=="corpse") then return end
+  for _,l in ipairs(layers) do
+   local cel=l:cel(f)
+   if cel then s:deleteCel(cel) end
+  end
+ else
+  if f>1 then s:newEmptyFrame() end
+  s.frames[f].duration=ms/1000
+ end
  local cycle=(idx-1)/count
  local t=(idx-1)/math.max(1,count-1)
  local travel=name=="march" or name=="run"
@@ -71,6 +84,11 @@ local function frame(name,idx,count,ms,attack)
  if name=="fall" then lean=16 end
  local rise=name=="emerge" and ease(t) or 1
  local down=math.max(death,1-rise,name=="dormant" and .91 or 0)
+ local score=study and study(I,name,idx)
+ if score then
+  hip=add(hip,score.x*size,score.y*size)
+  lean=lean+score.pitch
+ end
  if down>0 then
   hip=mid(hip,p(-5*size,-7*size),down)
   lean=lean*(1-down)+88*down^1.4
@@ -79,7 +97,7 @@ local function frame(name,idx,count,ms,attack)
  if not travel and not attack then lean=lean+breathe*1.4 end
  local torso=axis(hip,lean)
  local function at(x,y) return torso(x*size,y*size) end
- q={id=I,h=height,k=size,i=idx,n=count,t=t,cycle=cycle,tag=name,attack=attack,
+ q={id=I,score=score,h=height,k=size,i=idx,n=count,t=t,cycle=cycle,tag=name,attack=attack,
     cut=cut,wind=wind,follow=follow,back=recover,snap=snap,death=death,down=down,
     alert=notice,look=watch,brace=brace,stride=stride,move=travel,turn=turn,yaw=yaw,
     lag=wave(cycle-.2),breath=breathe,hip=hip,lean=lean,at=at,arm=at(6*yaw,-15),far=at(-6*yaw,-15),
@@ -146,9 +164,20 @@ app.transaction(function()
  clip("death",16,boss and 85 or 45)
  clip("corpse",1,500)
  for _,row in ipairs(tags) do
-  local tag=s:newTag(row[2],row[3])
-  tag.name=row[1]
-  tag.repeats=row[4] and 0 or 1
+  if study then
+   local found=false
+   for _,tag in ipairs(s.tags) do
+    if tag.name==row[1] then
+     assert(tag.fromFrame.frameNumber==row[2] and tag.toFrame.frameNumber==row[3],row[1])
+     found=true
+    end
+   end
+   assert(found,row[1])
+  else
+   local tag=s:newTag(row[2],row[3])
+   tag.name=row[1]
+   tag.repeats=row[4] and 0 or 1
+  end
  end
 end)
 app.frame=1

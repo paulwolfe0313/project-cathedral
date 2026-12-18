@@ -165,7 +165,7 @@ func geometry(index: int) -> void:
 	var clear := true
 	for id in g.District.ROOMS:
 		for anchor in g.District.ROOMS[id].marks:
-			if not g.District.ROOMS.has(anchor):
+			if not g.District.ROOMS.has(anchor) or "intake" in [id,anchor]:
 				continue
 			g.enter(id,anchor)
 			await wait_ticks(4)

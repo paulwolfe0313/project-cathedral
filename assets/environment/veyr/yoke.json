@@ -1,0 +1,130 @@
+{ "frames": [
+   {
+    "filename": "yoke 0.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 112, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 112, "h": 64 },
+    "sourceSize": { "w": 112, "h": 64 },
+    "duration": 220
+   },
+   {
+    "filename": "yoke 1.aseprite",
+    "frame": { "x": 112, "y": 0, "w": 112, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 112, "h": 64 },
+    "sourceSize": { "w": 112, "h": 64 },
+    "duration": 140
+   },
+   {
+    "filename": "yoke 2.aseprite",
+    "frame": { "x": 224, "y": 0, "w": 112, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 112, "h": 64 },
+    "sourceSize": { "w": 112, "h": 64 },
+    "duration": 180
+   },
+   {
+    "filename": "yoke 3.aseprite",
+    "frame": { "x": 336, "y": 0, "w": 112, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 112, "h": 64 },
+    "sourceSize": { "w": 112, "h": 64 },
+    "duration": 160
+   },
+   {
+    "filename": "yoke 4.aseprite",
+    "frame": { "x": 0, "y": 64, "w": 112, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 112, "h": 64 },
+    "sourceSize": { "w": 112, "h": 64 },
+    "duration": 300
+   },
+   {
+    "filename": "yoke 5.aseprite",
+    "frame": { "x": 112, "y": 64, "w": 112, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 112, "h": 64 },
+    "sourceSize": { "w": 112, "h": 64 },
+    "duration": 120
+   },
+   {
+    "filename": "yoke 6.aseprite",
+    "frame": { "x": 224, "y": 64, "w": 112, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 112, "h": 64 },
+    "sourceSize": { "w": 112, "h": 64 },
+    "duration": 220
+   },
+   {
+    "filename": "yoke 7.aseprite",
+    "frame": { "x": 336, "y": 64, "w": 112, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 112, "h": 64 },
+    "sourceSize": { "w": 112, "h": 64 },
+    "duration": 230
+   },
+   {
+    "filename": "yoke 8.aseprite",
+    "frame": { "x": 0, "y": 128, "w": 112, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 112, "h": 64 },
+    "sourceSize": { "w": 112, "h": 64 },
+    "duration": 180
+   },
+   {
+    "filename": "yoke 9.aseprite",
+    "frame": { "x": 112, "y": 128, "w": 112, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 112, "h": 64 },
+    "sourceSize": { "w": 112, "h": 64 },
+    "duration": 170
+   },
+   {
+    "filename": "yoke 10.aseprite",
+    "frame": { "x": 224, "y": 128, "w": 112, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 112, "h": 64 },
+    "sourceSize": { "w": 112, "h": 64 },
+    "duration": 240
+   },
+   {
+    "filename": "yoke 11.aseprite",
+    "frame": { "x": 336, "y": 128, "w": 112, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 112, "h": 64 },
+    "sourceSize": { "w": 112, "h": 64 },
+    "duration": 240
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.7-x64",
+  "image": "yoke.png",
+  "format": "RGBA8888",
+  "size": { "w": 448, "h": 192 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "carry_and_regrip", "from": 0, "to": 11, "direction": "forward", "color": "#000000ff" }
+  ],
+  "layers": [
+   { "name": "01 • Senn / settled feet and shin binding", "opacity": 255, "blendMode": "normal" },
+   { "name": "02 • Rib cages / puppet follows the stirrup", "opacity": 255, "blendMode": "normal" },
+   { "name": "03 • Timber and frayed pads", "opacity": 255, "blendMode": "normal" },
+   { "name": "04 • Regrip / linen / bread", "opacity": 255, "blendMode": "normal" },
+   { "name": "05 • Sharp wrist / hold / slack", "opacity": 255, "blendMode": "normal" },
+   { "name": "06 • Courier / brass pin and split wax", "opacity": 255, "blendMode": "normal" }
+  ]
+ }
+}

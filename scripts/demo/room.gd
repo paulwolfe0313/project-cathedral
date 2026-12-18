@@ -11,6 +11,7 @@ static var vaults := {}
 static func warm() -> void:
 	if vaults.is_empty():
 		for key in District.ROOMS:
+			if key=="intake" or District.WING.has(key): continue
 			vaults[key] = load("res://assets/environment/vaults/"+key+".png")
 
 var world
@@ -31,12 +32,23 @@ func build(session, key: String, bake:=false) -> void:
 	id = key
 	spec = District.ROOMS[id]
 	dim = spec.size
-	ground = int(dim.y)-80
-	marks = spec.marks
+	ground = 300 if id=="yard" else int(dim.y)-80
+	marks = spec.marks.duplicate()
+	if id=="nave" and not game.flags.has("intake.bridge") and not (game.physical and not game.flags.has("intake.lot")): marks.erase("intake")
 	for k in marks:
 		if District.ROOMS.has(k): doorways.append(k)
 	ladders = spec.ladders
-	if baking:
+	if id=="intake":
+		add_child(props)
+		props.visible = false
+		for n in range(1,12):
+			var y := roundi(302+51.5*n)
+			_stone(Rect2(660-45*n,y,53,10))
+			_stone(Rect2(1610+45*(n-1),y,53,10))
+	elif District.WING.has(id):
+		add_child(props)
+		props.visible = false
+	elif baking:
 		var backdrop := Ornament.new()
 		backdrop.z_index = -4
 		add_child(backdrop)
@@ -76,7 +88,7 @@ func build(session, key: String, bake:=false) -> void:
 		start = gap[0]+gap[1]
 	_stone(Rect2(start,ground,dim.x-start,118))
 	for ledge in spec.ledges:
-		_stone(Rect2(ledge[0],ledge[1],ledge[2],12))
+		_stone(Rect2(ledge[0],ledge[1],ledge[2],52 if id=="intake" else 12))
 	_solid(Rect2(-20,-150,45,dim.y+320),false)
 	_solid(Rect2(dim.x-25,-150,45,dim.y+320),false)
 
@@ -102,6 +114,8 @@ func _solid(r: Rect2, platform: bool) -> void:
 	add_child(body)
 
 func near(p: Vector2) -> String:
+	if id=="intake": return game.intake.near(p) if game.intake else ""
+	if game.second and District.WING.has(id): return game.second.near(p)
 	var best := 43.0
 	var result := ""
 	for key in marks:

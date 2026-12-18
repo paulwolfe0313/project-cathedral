@@ -1,0 +1,34 @@
+{ "frames": [
+   {
+    "filename": "signatures.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 640, "h": 384 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 640, "h": 384 },
+    "sourceSize": { "w": 640, "h": 384 },
+    "duration": 100
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.7-x64",
+  "image": "signatures.png",
+  "format": "RGBA8888",
+  "size": { "w": 640, "h": 384 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "signatures", "from": 0, "to": 0, "direction": "forward", "color": "#000000ff" }
+  ],
+  "layers": [
+   { "name": "Thresholds • beyond raised portcullises", "opacity": 255, "blendMode": "normal" },
+   { "name": "Haze in the arch", "opacity": 255, "blendMode": "normal" },
+   { "name": "Fallen • shaft and torn handhold", "opacity": 255, "blendMode": "normal" },
+   { "name": "The brass seam • inlaid shoe, scuffed toes", "opacity": 255, "blendMode": "normal" },
+   { "name": "Spent bell • tide markers, foam and weir", "opacity": 255, "blendMode": "normal" },
+   { "name": "Shaft traces and scoring", "opacity": 255, "blendMode": "normal" },
+   { "name": "Cell • sightlines through revised angle", "opacity": 255, "blendMode": "normal" },
+   { "name": "Ticket, floor grit and reedpen", "opacity": 255, "blendMode": "normal" },
+   { "name": "Ragged line • split purchase and splinters", "opacity": 255, "blendMode": "normal" }
+  ]
+ }
+}

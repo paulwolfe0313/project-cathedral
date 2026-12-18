@@ -1,5 +1,7 @@
 # Development roadmap | Earn the next expansion
 
+> **4D.3 checkpoint** · The prison routes and [Weigh Yard](RUSK.md) are playable. Next verify the [human playtest questions](PLAYTEST.md), finish the protected audio pass, review frame-level legibility and smooth room entries. Keep the caster, Severin’s strand and expansion below the lift deferred.
+
 > **Phase 3D and 4A** · [Combat and interface implementation](VESPER.md) adds six balance drills, continuous projectile obstruction and the illustrated journal. Review the [current status](PROJECT_STATUS.md) for outstanding hardware, content and balance work.
 
 > **Phase 3B** · The approved 56 px soldier and Fallen Sentinel are live. [Motion review](MOTION.md) records M07 progress and the proposed remaining sprite order. Human evaluation, guard design and a dedicated audio pass remain open.

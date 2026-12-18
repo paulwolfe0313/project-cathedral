@@ -1,0 +1,33 @@
+{ "frames": [
+   {
+    "filename": "ropewalk.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 1360, "h": 900 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 1360, "h": 900 },
+    "sourceSize": { "w": 1360, "h": 900 },
+    "duration": 100
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.7-x64",
+  "image": "ropewalk.png",
+  "format": "RGBA8888",
+  "size": { "w": 1360, "h": 900 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "ropewalk", "from": 0, "to": 0, "direction": "forward", "color": "#000000ff" }
+  ],
+  "layers": [
+   { "name": "Winch pier • shaft", "opacity": 255, "blendMode": "normal" },
+   { "name": "Service viaduct • shelter above the drop", "opacity": 255, "blendMode": "normal" },
+   { "name": "The chain well • broken rail and teeth", "opacity": 255, "blendMode": "normal" },
+   { "name": "High cable walk • suspended tackle", "opacity": 255, "blendMode": "normal" },
+   { "name": "Transfer deck • worn loading shed", "opacity": 255, "blendMode": "normal" },
+   { "name": "Capstan platform • winding drum", "opacity": 255, "blendMode": "normal" },
+   { "name": "Vestibule • glimpse of the trap and brake", "opacity": 255, "blendMode": "normal" },
+   { "name": "Held light • soot and vapor", "opacity": 255, "blendMode": "normal" }
+  ]
+ }
+}

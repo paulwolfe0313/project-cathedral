@@ -1,0 +1,32 @@
+{ "frames": [
+   {
+    "filename": "cistern.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 1240, "h": 572 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 1240, "h": 572 },
+    "sourceSize": { "w": 1240, "h": 572 },
+    "duration": 100
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.7-x64",
+  "image": "cistern.png",
+  "format": "RGBA8888",
+  "size": { "w": 1240, "h": 572 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "cistern", "from": 0, "to": 0, "direction": "forward", "color": "#000000ff" }
+  ],
+  "layers": [
+   { "name": "Bellhouse • recessed wall", "opacity": 255, "blendMode": "normal" },
+   { "name": "The oil works • lower race", "opacity": 255, "blendMode": "normal" },
+   { "name": "High water bell • spent and sealed", "opacity": 255, "blendMode": "normal" },
+   { "name": "Bell collar • pitting, crown and chalk measure", "opacity": 255, "blendMode": "normal" },
+   { "name": "Spillway • wall steps and pressure pipes", "opacity": 255, "blendMode": "normal" },
+   { "name": "Mouth of a covered race", "opacity": 255, "blendMode": "normal" },
+   { "name": "Held light • soot and vapor", "opacity": 255, "blendMode": "normal" }
+  ]
+ }
+}

@@ -44,7 +44,8 @@ func _ready() -> void:
 	game.set_script(Arena)
 	game.save_path = ""
 	add_child(game)
-	game.begin(false)
+	# Use an empty district fixture. Production New Game belongs to Pilgrimage.
+	game.begin(game.physical)
 	player = game.hero
 	reference = Wanderer.new()
 	reference.kit.dress(0)
@@ -80,7 +81,7 @@ func select(actor: String) -> void:
 	game.hud.visible = false
 	game.fx.visible = false
 	player.art.visible = false
-	foe = Foe.new()
+	foe = game.new_opponent()
 	foe.setup(game,"study",[id,0,-500,500])
 	foe.set_physics_process(false)
 	foe.collision_layer = 0
@@ -137,7 +138,7 @@ func encounter(actor: String,room: String,x: int,enemy_x: int) -> void:
 	player.facing = 1 if x<enemy_x else -1
 	player.rest()
 	player.inspect_safe = safe
-	foe = Foe.new()
+	foe = game.new_opponent()
 	foe.setup(game,"trial."+actor,[actor,enemy_x,66,game.room.dim.x-66])
 	game.room.add_child(foe)
 	game.foes.append(foe)

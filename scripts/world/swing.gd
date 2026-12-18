@@ -30,7 +30,7 @@ func move_rider(p,dt: float) -> bool:
 	if not held: return false
 	angular_velocity += Input.get_axis("move_left","move_right")*dt*5.0
 	p.velocity = Vector2.ZERO
-	if p.move_and_collide(grip-p.position):
+	if (p.game.physical and not p.Footing.can_step(p,grip)) or p.move_and_collide(grip-p.position):
 		held = false
 		lock = .22
 		return false
@@ -49,6 +49,8 @@ func _physics_process(dt: float) -> void:
 
 func _draw() -> void:
 	var tip := end_point()
+	# Match the raised hands while preserving the rider's root and collision arc.
+	if get_parent().game.hero.tuned: tip.y -= 27
 	for i in 22:
 		var pos := tip*i/22.0
 		var sway := sin(PI*i/22)*angular_velocity*2

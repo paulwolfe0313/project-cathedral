@@ -27,7 +27,7 @@ func _ready() -> void:
 	game.set_script(Visit)
 	game.save_path = ""
 	add_child(game)
-	game.begin(false)
+	game.begin(game.physical)
 	game.hud.visible = false
 	visit(index)
 	get_window().title = "Project Cathedral  |  Environment Studio"

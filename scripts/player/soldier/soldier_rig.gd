@@ -11,6 +11,8 @@ var index := 1
 var motion := false
 var vial := false
 var forms := false
+var revised := false
+var production := false
 var data: Dictionary
 var texture: Texture2D
 # Per actor only. Cached metadata is never modified, including when two
@@ -20,9 +22,10 @@ var correction := 0.0
 var leg_pose := -1
 var step_first := 0
 
-func _init(size_index:=1,animated:=false) -> void:
+func _init(size_index:=1,animated:=false,defer_sheet:=false) -> void:
 	motion = animated
-	select(size_index)
+	index = size_index
+	if not defer_sheet: select(size_index)
 
 func select(size_index: int,drink:=false,extra:=false) -> void:
 	vial = drink
@@ -32,6 +35,8 @@ func select(size_index: int,drink:=false,extra:=false) -> void:
 	if vial:
 		stem = "res://assets/characters/soldier/amber_vial"
 	if extra: stem = "res://assets/characters/soldier/blade_forms"
+	if (revised or production) and motion and index==1:
+		stem = stem.get_base_dir()+("/count/" if production else "/trial/")+stem.get_file()
 	if not cache.has(stem):
 		var document = JSON.parse_string(FileAccess.get_file_as_string(stem+"_rig.json"))
 		assert(document and document.version==1 and int(document.size)==HEIGHTS[index])
@@ -124,6 +129,11 @@ func blade(frame: int,id: int,stretch:=1.0) -> PackedVector2Array:
 			var grip := joint(frame,"main_grip")
 			var offset := vec(part.tip)-grip
 			offset.x = roundf(offset.x*stretch)
+			if id==6:
+				# The weighted end of the cudgel is dangerous. The narrow
+				# handle beside the fingers never resolves as a blade.
+				var head := minf(8.0,offset.length()*.45)
+				return PackedVector2Array([grip+offset-offset.normalized()*head,grip+offset])
 			return PackedVector2Array([grip+offset.normalized()*5,grip+offset])
 	return PackedVector2Array()
 

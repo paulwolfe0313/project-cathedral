@@ -1,0 +1,34 @@
+{ "frames": [
+   {
+    "filename": "returns.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 640, "h": 256 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 640, "h": 256 },
+    "sourceSize": { "w": 640, "h": 256 },
+    "duration": 100
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.7-x64",
+  "image": "returns.png",
+  "format": "RGBA8888",
+  "size": { "w": 640, "h": 256 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "returns", "from": 0, "to": 0, "direction": "forward", "color": "#000000ff" }
+  ],
+  "layers": [
+   { "name": "Shelter • the pier", "opacity": 255, "blendMode": "normal" },
+   { "name": "Odran • salt-worn profile and armor", "opacity": 255, "blendMode": "normal" },
+   { "name": "Members of the sheltered company", "opacity": 255, "blendMode": "normal" },
+   { "name": "Cells • lights and lead", "opacity": 255, "blendMode": "normal" },
+   { "name": "Gutter chamber and occupied bay", "opacity": 255, "blendMode": "normal" },
+   { "name": "Hanging ashlar • foreground reveal", "opacity": 255, "blendMode": "normal" },
+   { "name": "Step returns • frost and lime", "opacity": 255, "blendMode": "normal" },
+   { "name": "Gutter • mouth, spout and rinse", "opacity": 255, "blendMode": "normal" },
+   { "name": "Inlaid return glyphs", "opacity": 255, "blendMode": "normal" }
+  ]
+ }
+}

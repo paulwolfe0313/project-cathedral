@@ -15,6 +15,16 @@ func plan(game) -> void:
 	wanted.clear()
 	waiting.clear()
 	var order: Array = game.room.doorways.duplicate()
+	# The three prison approaches use a single backdrop per room, not the district
+	# facade pair. The shortest return after death is straight up the folded stair.
+	if game.current=="intake" and game.flags.has("intake.bridge"):
+		order = ["ropewalk" if game.second.has("stair") else "office","cistern"]
+	elif game.current=="intake": order = []
+	elif game.current=="office": order = ["ropewalk","archive"]
+	elif game.current=="ropewalk": order = ["yard","office"]
+	elif game.current=="cistern": order = ["lift"]
+	elif game.current=="lift": order = ["yard","cistern"] if game.second.has("freight") else ["cistern"]
+	elif game.current=="yard": order = ["lift"] if game.second.has("dead") else []
 	# Market and Loft share the western route. Put the early path first.
 	if order.has("market"):
 		order.erase("market")
@@ -23,6 +33,15 @@ func plan(game) -> void:
 	if order.size()>2: order.resize(2)
 	for id in order:
 		var paths := [PATH+"architecture/"+id+".png",PATH+"backgrounds/"+id+"_horizon.png"]
+		if game.District.WING.has(id):
+			paths = [PATH+"count/"+id+".png"]
+			if game.current=="intake" and id==order[0]:
+				for common in ["rig","crew","signatures","scales"]:
+					paths.append(PATH+"count/"+common+".png")
+			if id=="yard":
+				paths.append("res://assets/characters/enemies/count/rusk.page.png")
+			elif id=="cistern":
+				paths.append("res://assets/characters/enemies/count/raker.png")
 		if id=="market": paths.append(PATH+"architecture/market_row.png")
 		for key in ["score."+id,id]:
 			var row: Dictionary = game.sound.library.entries.get(key,{})

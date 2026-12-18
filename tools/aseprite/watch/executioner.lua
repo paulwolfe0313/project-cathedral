@@ -46,9 +46,23 @@ return function(D,q,save)
   angle=key(-24,-65,-34,0)
   by=key(24,-9,9,19)
  end
+ if q.score and q.tag=="shears" then
+  -- The threat passes below the knee. Jaws converge before withdrawal.
+  angle=({-24,-17,-13,-10,-8,-7,-4,1,6,7,7,6,4,0,-13,-24})[q.i]
+  by=by+q.score.prep*4+q.score.swing*5
+ end
  local hinge=add(q.arm,bx,by)
+ if q.score and q.death>0 then
+  hinge=mid(hinge,p(37,-8),q.death)
+  angle=angle*(1-q.death)
+ end
  hinge[2]=math.min(-9,hinge[2])
  local gape=key(9,24,3,1)
+ if q.score and q.tag=="shears" then
+  gape=({9,10,12,16,19,21,17,8,3,1,1,1,2,4,7,9})[q.i]
+ elseif q.score and q.death>0 then
+  gape=9-8*q.death
+ end
  local a,b=axis(hinge,angle-gape),axis(hinge,angle+gape)
  local g,h=a(-21,0),b(-19,0)
  if waxcast then h=add(q.far,key(9,1,24,16),key(18,-26,-14,2)) end

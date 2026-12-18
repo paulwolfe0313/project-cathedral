@@ -79,7 +79,8 @@ func _draw() -> void:
 	if s.mode==1:
 		txt("W / S   Slot       A / D   Change       Space   Toggle       X   Isolate       Arrows   Pan       P   Play",320,350,11,GOLD)
 	else:
-		txt("Tab   Views      1–3   Outfit      M   Mix      B   Backdrop      Z   Zoom      V   Contact      [ ]   Height",320,350,11,SILVER)
+		var sets := "1–3   Outfit    4/5   Lot 47" if s.kit.production else "1–3   Outfit"
+		txt("Tab   Views    "+sets+"    M   Mix    B   Backdrop    Z   Zoom    V   Contact    [ ]   Height",320,350,11,SILVER)
 	if s.help:
 		_help()
 
@@ -185,6 +186,8 @@ func _help() -> void:
 		["L   /   N   /   Shift N","Pause, advance or reverse one frame"],
 		["P","Enter a 56 px test run or return"],
 		["Play mode","G and J guides, 1–3 outfit, K combat FX. No saves."]]
+	if s.kit.production:
+		rows[1] = ["1–3   /   M   /   4   5","Tier, mix, Lot 47 unarmed or with a cudgel"]
 	for i in rows.size():
 		txt(rows[i][0],78,76+22*i,11,TEAL,false)
 		txt(rows[i][1],224,76+22*i,11,PALE,false)

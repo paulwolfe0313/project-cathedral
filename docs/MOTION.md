@@ -1,5 +1,9 @@
 # Motion review | The Held Sea
 
+> **4D.2** · Version 4, 22 ticks at 60 Hz, is now the campaign default. Read [Lot 47](LOT_47.md) and [the physical crossing rules](WATCHMAN.md#collision-rules). The earlier comparison below is retained for reference.
+
+> **4D.1 comparison** · [Combat Review](COMBAT_REVIEW_4D1.md) isolates the revised 56 px reels, enemy pages, foot plants, dodge clocks, hit sampling, buffered inputs and miss recovery in a trial. The controls below describe the original. [Pose notes](POSES_4D1.md) and [recordings](PROOF_4D1.md) distinguish authored changes and measured outcomes.
+
 > **Phase 3D** · [Blade forms](../art_source/characters/soldier/blade_forms.aseprite) adds eight 16-frame tags to the same 56 px rig. See [attack keys](../tools/aseprite/hero/forms.lua), [playback and contact rules](VESPER.md) and [recordings](../reviews/phase_4a/index.html#combat).
 
 > **Phase 3C** · [Enemy Studio and the Amber Vial](ENEMY_STUDIO.md) supersede the earlier drinking, enemy and timing notes. The original 56 px movement and sword masters remain the production reference.

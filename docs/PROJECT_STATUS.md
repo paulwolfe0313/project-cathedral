@@ -1,5 +1,25 @@
 # Project Cathedral | Repository status
 
+## Phase 4D.3 · The Second Count
+
+Use the [current handoff and safe launch commands](SECOND_COUNT.md) and [private film index](../reviews/held_sea/4d3/index.html). The previous opening, uncommitted at the start of this phase, is included in this tree. Do not rebuild from the last commit. The Office, Ropewalk, Bell Cistern, Lift Pit, yard and Count Room are now playable. The [art direction](ART_DIRECTION.md), [audio plan](AUDIO_PIPELINE.md), [rooms](COUNT_PLACES.md), [hero](COUNT_HERO.md) and [Rusk](RUSK.md) record what shipped locally. Local fallback music and vocals remain temporary. No ElevenLabs usage this phase. The [counted configurations](../reviews/held_sea/4d3/checks.txt) passed 2,695 assertions. Keep the 4D.3 lab under its own ignored directory. The next step is a real first-time playtest with the reinforcement off. Earlier status below is historical.
+
+## The Held Sea · Phase 4D.2 · The Ninth Intake
+
+New Game starts in the prison. Version 4 (367 ms) is the production baseline. [Play, test Continue and review measurements](PRISON_OPENING.md). For disposable gameplay use `-- --trial --intake`. F5 uses the personal character. The title, Godot 4.8 GL Compatibility, 640 × 360 viewport and existing district remain in place.
+
+- [Physical combat](WATCHMAN.md), [Lot 47](LOT_47.md) and [prison artwork](INTAKE_ART.md) describe the new work, shared motion and saved-master export paths. The 4D.1 comparison stays separate.
+- 1,641 checks passed across baseline and opening scenarios. Isolated disk tests exercised both legacy fonts, replacement, backup recovery, unsupported future data and write failure. Private [footage and stills](../reviews/held_sea/4d2/index.html) use simulated controls. Keep the entire review tree out of Git.
+- Review first-time pacing, overlap during through-rolls, hardware input, laptop sound, cold title load and frame times in Hollow Nave at 2×. The next wing remains a proposal.
+
+## The Held Sea · Phase 4D.1 · Archived local combat comparison
+
+Open [Combat Review](../scenes/tests/combat_review.tscn) and press F6. The [playtest route and measured timings](COMBAT_REVIEW_4D1.md) cover the original, revised poses on original rules, and two separate gameplay trials. **Key 4** is the recommended first playtest. At this milestone the ordinary campaign still used the original rules and assets. The comparison creates disposable instances with empty save and preference paths.
+
+- [Wanderer](POSES_4D1.md) and [Watch](WATCH_4D1.md) describe the separate layered masters, saved-source exports and remaining shared poses. Re-export with the trial switch only. Keep original masters and private audio intact.
+- [Simulated fights and captures](PROOF_4D1.md) cover the fifteen combat forms, traversal and fitting trials. The [private gallery](../reviews/held_sea/4d1/proof/index.html) and logs are excluded from Git. Two complete Watch reruns passed after an unexplained native process exit. Manual input comfort, sustained frame pacing and uninterrupted boss victories still need review.
+- The player subsequently chose Version 4 for 4D.2.
+
 ## The Held Sea · World and audio pass · 17 December 2026
 
 Read the [world review](HELD_SEA.md) and [audio pipeline](AUDIO_PIPELINE.md). The workstation has a private gallery at `reviews/held_sea/index.html`. The project still starts at Pilgrimage in GL Compatibility at 640 × 360. The original prototype, character and enemy masters, room links, attack timing and save format are intact. The work began on `b210dfb`. A pre-overhaul copy outside the checkout verified 576 files.

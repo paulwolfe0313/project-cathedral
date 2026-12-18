@@ -9,7 +9,11 @@ for _,l in ipairs(s.layers) do guides[l.name]=l end
 local frames={}
 for f,frame in ipairs(s.frames) do
  local row={}
- for _,name in ipairs{"Heart","Crown","Hilt","Tip"} do
+ local names={"Heart","Crown","Hilt","Tip"}
+ if I=="watchman" then
+  for _,k in ipairs{"Light","Grip","Near sole","Far sole"} do names[#names+1]=k end
+ end
+ for _,name in ipairs(names) do
   local cel=assert(guides[name]:cel(f),name..f)
   local rect=cel.image:shrinkBounds()
   assert(rect.width==1 and rect.height==1 and not guides[name].isVisible)

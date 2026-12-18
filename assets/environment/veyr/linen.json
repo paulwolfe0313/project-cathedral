@@ -1,0 +1,41 @@
+{ "frames": [
+   {
+    "filename": "linen.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 2240, "h": 1000 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 2240, "h": 1000 },
+    "sourceSize": { "w": 2240, "h": 1000 },
+    "duration": 100
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.7-x64",
+  "image": "linen.png",
+  "format": "RGBA8888",
+  "size": { "w": 2240, "h": 1000 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "linen", "from": 0, "to": 0, "direction": "forward", "color": "#000000ff" }
+  ],
+  "layers": [
+   { "name": "Deep foundations • wall returns", "opacity": 255, "blendMode": "normal" },
+   { "name": "Pressure tower • weathered collars", "opacity": 255, "blendMode": "normal" },
+   { "name": "Cell 47 • uneven brick, iron niches", "opacity": 255, "blendMode": "normal" },
+   { "name": "East landing • cracked XLVII", "opacity": 255, "blendMode": "normal" },
+   { "name": "Dry dock • chain channel and socket", "opacity": 255, "blendMode": "normal" },
+   { "name": "Lower cloister • recesses and laundry back wall", "opacity": 255, "blendMode": "normal" },
+   { "name": "Flue collars", "opacity": 255, "blendMode": "normal" },
+   { "name": "Service stairs • channels, buttresses", "opacity": 255, "blendMode": "normal" },
+   { "name": "Causeway • cracked lips and undersides", "opacity": 255, "blendMode": "normal" },
+   { "name": "Witness • dry recess and climbing salts", "opacity": 255, "blendMode": "normal" },
+   { "name": "Counting gallery • cutters' desk and lamp stands", "opacity": 255, "blendMode": "normal" },
+   { "name": "Protector • shelter carved above gang tallies", "opacity": 255, "blendMode": "normal" },
+   { "name": "Sally port • passage behind the well", "opacity": 255, "blendMode": "normal" },
+   { "name": "Overhang and grime", "opacity": 255, "blendMode": "normal" },
+   { "name": "Iron banding and kiln-red standards", "opacity": 255, "blendMode": "normal" },
+   { "name": "Gloam • pools of cold light", "opacity": 255, "blendMode": "normal" }
+  ]
+ }
+}

@@ -7,8 +7,14 @@ local out=assert(app.params.dest)..(arts and "/blade_forms.aseprite" or vial and
 assert(not app.fs.isFile(out),"Refusing to overwrite "..out)
 local D=dofile(path.."pixel.lua")
 local P=dofile(path.."layout.lua")
-local s=assert(app.open(root.."/art_source/characters/soldier/wanderer_56.aseprite"))
-assert(#s.frames==6 and s.width==192 and s.height==160)
+local trial=app.params.trial=="1" and dofile(path.."trial_motion.lua")
+local lot=app.params.intake=="1" and dofile(path.."lot_47.lua")
+local count=app.params.count=="1" and dofile(path.."second_count.lua")
+assert(not count or lot,"Count uses the Intake stack")
+assert(not lot or trial,"The Intake uses the 367 ms campaign rig")
+local base=count and "intake/"..app.fs.fileName(out) or "wanderer_56.aseprite"
+local s=assert(app.open(root.."/art_source/characters/soldier/"..base))
+assert((count or #s.frames==6) and s.width==192 and s.height==160)
 local p,add,mid,axis,put,grid,line,dot=D.p,D.add,D.lerp,D.axis,D.put,D.grid,D.line,D.dot
 local stroke,band=D.stroke,D.band
 D.paper(192,160,96,48)
@@ -21,24 +27,27 @@ local function scan(group)
 end
 scan(s)
 local function extra(key,peer,visible)
+ if count and layers[key] then return end
  local l=s:newLayer()
  l.name=key
  l.parent=layers[peer].parent
  l.isVisible=visible or false
  layers[key]=l
 end
-for i=1,4 do
+for i=1,(trial and 5 or 4) do
  extra("weapon_"..i.."_far","cloak_0_back",i==1)
  extra("Tip"..i,"Sockets",true)
 end
 extra("weapon_4_knife","weapon_1_levy_sword")
+if trial then extra("weapon_5_tine","weapon_1_levy_sword") end
 extra("Sockets2","Sockets",true)
 extra("Sockets3","Sockets",true)
 extra("body_0_flask","off_1_buckler",true)
 for i=1,2 do extra("off_"..i.."_far","cloak_0_back") end
+if count then count.layers(extra) elseif lot then lot.layers(extra,layers) end
 -- Keep the back plane enabled even if the empty cloak itself is hidden.
 layers.cloak_0_back.parent.isVisible=true
-local weapon={"weapon_1_levy_sword","weapon_2_sentinels_edge","weapon_3_vesper","weapon_4_knife"}
+local weapon={"weapon_1_levy_sword","weapon_2_sentinels_edge","weapon_3_vesper","weapon_4_knife","weapon_5_tine"}
 local head={"head_0_head","head_1_sallet","head_2_vault"}
 local off={"off_1_buckler","off_2_votive_shield"}
 local grip={"arms_0_front_hand","arms_1_gauntlet","arms_2_gauntlet"}
@@ -184,6 +193,7 @@ local function arm(q,near)
    band(elbow,hand,.28,2.6,"h")
    band(elbow,hand,.38,2.7,"l")
   end
+  if trial and near then trial.rim(D,q,tier,shoulder) end
   save("arms_"..tier..side.."arm")
   D.clear()
   if near then
@@ -212,6 +222,9 @@ local function trunk(q)
  j[3],j[7]=at(-turn*5,12),at(turn*5,12)
  j[2]=at(1,8)
  j[1]=add(at(q.back and 0 or 3,4),0,q.head_y or 0)
+ if q.head then j[1]=q.head end
+ if q.nape then j[2]=q.nape end
+ if q.shoulder then j[7]=q.shoulder end
  j[8],j[10]=q.elbow,q.hand
  j[6]=q.off or add(j[3],8,7)
  local m=mid(j[3],j[6],.5)
@@ -225,7 +238,10 @@ local function trunk(q)
  save("body_0_neck")
  for tier=0,2 do
   local key=head[tier+1]
-  if q.back then
+  if q.crown then
+   trial.crown(D,q,tier)
+   save(key)
+  elseif q.back then
    D.clear()
    local color=tier==0 and "#vwwwy" or "#01234567"
    stroke(add(j[1],-1,0),add(j[1],1,0),tier==2 and 6 or 4.3,4.6,color,true)
@@ -250,7 +266,9 @@ local function trunk(q)
  local function cloth(key,w,warp)
   panel(key,{0,15},at(0,15),q.lean,w,fold,warp)
  end
- if rear then
+ if q.shell then
+  trial.shell(D,q,save)
+ elseif rear then
   for tier,key in ipairs{"chest_0_clothing","chest_1_mail","chest_2_underplate"} do
    D.clear()
    local mat=tier==1 and "#hijkkl" or "#0123456"
@@ -273,11 +291,16 @@ local function trunk(q)
    cloth(key,wide,seam)
   end
  end
- cloth("chest_0_cowl",wide)
+ if not q.shell then cloth("chest_0_cowl",wide) end
  local tilt=q.tuck and q.lean or q.lean*.4
  if q.name=="death" then tilt=q.lean end
  panel("body_0_belt",{0,24},j[12],tilt,.94,fold,function(r) return math.max(0,r-3)*q.lag/24 end)
- panel("body_0_tithe_ribbon",{-6,26},at(-6,26),tilt-q.lag*4,1,q.tuck and .65 or 1)
+ if trial then
+  trial.ribbon(D,q,at)
+  save("body_0_tithe_ribbon")
+ else
+  panel("body_0_tithe_ribbon",{-6,26},at(-6,26),tilt-q.lag*4,1,q.tuck and .65 or 1)
+ end
  for _,key in ipairs{"amulet_1_copper_vow","amulet_2_reliquary"} do
   if not rear then panel(key,{5,14},at(-turn*4,14),q.lean,.95,fold) end
  end
@@ -287,6 +310,7 @@ local function trunk(q)
  end
  if vial then
   vial.paint(D,q)
+  if trial then trial.vial(D,q) end
   save("body_0_flask")
  elseif q.flask then
   D.clear()
@@ -295,6 +319,14 @@ local function trunk(q)
  end
 end
 local function blade(q,i)
+ if trial then
+  local tip=trial.blade(D,q,i)
+  save(q.behind and "weapon_"..i.."_far" or weapon[i])
+  D.clear()
+  put(tip,P.marker(i))
+  save("Tip"..i)
+  return
+ end
  local origin=q.hand
  local v=axis(origin,q.deg)
  local len=({36,49,57,23})[i]*q.depth
@@ -351,24 +383,68 @@ local function emit(name,ms,q)
  s.frames[f].duration=ms/1000
  if tags[#tags][1]~=name then tags[#tags+1]={name,f,f} end
  tags[#tags][3]=f
- clipFloor=not (name=="plunge" or name=="air_cut" or name=="ladder" or name=="jump" or name=="apex" or name=="fall")
+ clipFloor=not (name=="plunge" or name=="air_cut" or name=="ladder" or name=="jump" or name=="apex" or name=="fall" or name=="plummet")
  q.name=name
+ if trial then q=trial.adjust(D,q,f-tags[#tags][2]+1) end
  q.j={}
  trunk(q)
  leg(q,true)
  leg(q,false)
  arm(q,true)
  arm(q,false)
- for i=1,4 do blade(q,i) end
+ if not q.empty_hands then
+  for i=1,(trial and 5 or 4) do blade(q,i) end
+ end
+ if lot then lot.paint(D,P,q,save) end
+ if count then count.dress(D,q.j,name,q.idx,save) end
  guide(q)
 end
 app.transaction(function()
+ if count then
+  -- Read every previous anchor from the saved masters. Existing pixels,
+  -- tags, artist revisions and hidden variants stay intact.
+  for _,tag in ipairs(s.tags) do
+   local start=tag.fromFrame.frameNumber
+   for index=start,tag.toFrame.frameNumber do
+    f=index
+    count.dress(D,count.read(layers,f),tag.name,f-start+1,save)
+   end
+  end
+  if not arts and not vial then
+   f=#s.frames
+   local last=s.tags[#s.tags]
+   local lastIndex=f
+   count.extra(D,emit)
+   last.toFrame=s.frames[lastIndex]
+   for i=2,#tags do
+    local row=tags[i]
+    local tag=s:newTag(row[2],row[3])
+    tag.name=row[1]
+    tag.repeats=1
+   end
+  end
+  return
+ end
  for i=1,6 do
   f=i
   local x,y=P.point(56,10,i)
-  blade({hand={x-96,y-48},deg=17,depth=1},4)
+  if trial then
+   -- Keep the approved breathing cycle and ease the resting point by
+   -- the same pixels as the wrist. Do not touch the original idle.
+   for j=1,3 do
+    s:deleteCel(layers[weapon[j]]:cel(i))
+   end
+   for j=1,5 do blade({name="idle",hand={x-96,y-48},deg=17,depth=1,idx=i},j) end
+   if lot and not arts and not vial then
+    lot.idle(D,P,i,save)
+   end
+  else
+   blade({hand={x-96,y-48},deg=17,depth=1},4)
+  end
  end
  if arts then dofile(path.."forms.lua")(D,emit) elseif vial then vial.draw(D,emit) else dofile(path.."poses.lua")(D,emit) end
+ if trial and not vial and not arts then trial.extra(D,emit) end
+ if lot and not vial and not arts then lot.extra(D,emit) end
  s:deleteTag(s.tags[1])
  if vial or arts then
   for i=1,6 do s:deleteFrame(1) end
@@ -384,4 +460,4 @@ app.transaction(function()
 end)
 app.frame=1
 s:saveAs(out)
-print("MOTION",out,#tags,#s.frames)
+print("MOTION",out,#s.tags,#s.frames)

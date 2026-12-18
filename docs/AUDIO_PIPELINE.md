@@ -1,5 +1,15 @@
 # Recording and playback for The Held Sea
 
+## The Second Count · current scope
+
+The 4D.3 allowance is capped at 4,376 credits across effects, score and speech. No requests, reservations, imported takes or charges in this phase. An offline readiness check found no usable protected credential or complete private archive and ledgers. No TLS generation check was made. The historical budgets below are closed. Do not spend against them.
+
+Run the [offline calculation](../tools/audio/plan_count.py) against [second_count.json](../tools/audio/second_count.json). Twenty effects across twelve IDs reserve 1,060 credits. One 162 s two-phase original piece reserves 2,916. Eight caption lines have a separate 400-credit maximum pending licensed original voices, actual pricing, service access and a speech adapter. These are ceilings. Actual account balance and provider usage remain unknown. Restore the private archive, both ledgers, protected setup and access before enabling any generation. Do not share keys in chat or inspect an unrelated project.
+
+The [cue table](../scripts/count/count_mix.gd) names every substitute, pitch and gain. [Score routing](../scripts/audio/orchestra.gd) uses the local Pell composition until a new track exists. See [the handoff](SECOND_COUNT.md) for cue priorities. Audition each new source alone, then through its real bus and in the game with music, damage, voice priorities, room beds and ducking together. Include captions, quiet modes, a disconnected device, physical headphones and laptop speakers in the listening pass. Keep raw files and receipts private. Rehearse join points, draw the player’s attention to the first cast, and retain silence after the machinery stops.
+
+> **4D.2** · The prison reuses the private catalog with three acoustic spaces, timed foley, distant lock checks and silence after the watchman. See [cue substitutions and listening checks](PRISON_OPENING.md#sound-and-listening-notes). Keep recordings and capture output local.
+
 The playable game, Audio Studio and Environment Studio use locally imported Godot resources. The only development network client lives inside [tools/audio](../tools/audio), behind a `.gdignore`. Keep export presets restricted to resources. Do not publish the local listening room or distribute the individual recordings.
 
 ## Access and recovery

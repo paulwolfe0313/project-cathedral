@@ -17,10 +17,10 @@ var hilt := Vector2.ZERO
 var tip := Vector2.ZERO
 var cell: Rect2
 
-static func read_sheet(id: String) -> Dictionary:
-	if library.has(id):
-		return library[id]
-	var path := PATH+id
+static func read_sheet(id: String, directory:=PATH) -> Dictionary:
+	var path := directory+id
+	if library.has(path):
+		return library[path]
 	var meta = JSON.parse_string(FileAccess.get_file_as_string(path+".json"))
 	var guides = JSON.parse_string(FileAccess.get_file_as_string(path+".points.json"))
 	var tags := {}
@@ -36,12 +36,12 @@ static func read_sheet(id: String) -> Dictionary:
 		tags[item.name] = {"start":int(item.from),"times":times,"ms":times[-1],"count":times.size()-1}
 	var texture: Texture2D = load(path+".page.png")
 	assert(texture and cells.size()==guides.frames.size())
-	library[id] = {"cells":cells,"texture":texture,"tags":tags,"marks":guides.frames,
+	library[path] = {"cells":cells,"texture":texture,"tags":tags,"marks":guides.frames,
 		"anchors":anchors,"unique":guides.unique,"moves":guides.moves,"height":guides.height}
-	return library[id]
+	return library[path]
 
-func _init(id: String) -> void:
-	data = read_sheet(id)
+func _init(id: String,directory:=PATH) -> void:
+	data = read_sheet(id,directory)
 	seek("idle",0)
 
 func seek(tag: String,t: float) -> void:

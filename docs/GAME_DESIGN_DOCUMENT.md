@@ -1,5 +1,7 @@
 # Project Cathedral | Game design document
 
+> **Current campaign** · [The Second Count](SECOND_COUNT.md) extends the Ninth Intake. Follow its save, discovery and physical traversal rules for the playable prison. The two original district bosses retain their existing AI.
+
 > **Current slice** · [The Held Sea combat and interface guide](VESPER.md) describes the implemented 15 attack forms, posture, the redesigned HUD and journal, the 15-pane Rose Window and eight-location map. [Playtest](PLAYTEST.md) lists active inputs.
 
 > **Phase 2 implementation** · The Held Sea demo is now the default scene. All eight district rooms, two bosses, two fonts, equipment, six attributes, a 15-node Rose Window and a single local slot are playable. The single-room Nave remains a regression fixture. See the [playtest guide](PLAYTEST.md) for the current build. The original design notes follow.

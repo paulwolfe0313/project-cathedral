@@ -1,0 +1,33 @@
+{ "frames": [
+   {
+    "filename": "yard.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 640, "h": 360 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 640, "h": 360 },
+    "sourceSize": { "w": 640, "h": 360 },
+    "duration": 100
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.7-x64",
+  "image": "yard.png",
+  "format": "RGBA8888",
+  "size": { "w": 640, "h": 360 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "yard", "from": 0, "to": 0, "direction": "forward", "color": "#000000ff" }
+  ],
+  "layers": [
+   { "name": "Ash • rain behind the scales", "opacity": 255, "blendMode": "normal" },
+   { "name": "Weighhouse • receding load bays", "opacity": 255, "blendMode": "normal" },
+   { "name": "The brass sun • clerestory and standard", "opacity": 255, "blendMode": "normal" },
+   { "name": "Far platform • servants of the count", "opacity": 255, "blendMode": "normal" },
+   { "name": "Cable shadows • old waterline", "opacity": 255, "blendMode": "normal" },
+   { "name": "The doors • cut off returns", "opacity": 255, "blendMode": "normal" },
+   { "name": "Scale bed • neutral seam and heel catches", "opacity": 255, "blendMode": "normal" },
+   { "name": "Held light • soot and vapor", "opacity": 255, "blendMode": "normal" }
+  ]
+ }
+}

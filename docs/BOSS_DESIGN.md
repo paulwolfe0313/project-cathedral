@@ -1,5 +1,7 @@
 # Boss design | Five encounters worth returning to
 
+> **4D.3** · [Rusk, the Weighmaster](RUSK.md) is an additional prison officer. Only the isolated comparison enables the optional reinforcement. His reusable tally opens the freight gate and Count Room in either order. The Bell Cistern reflection cast and Severin's wrist-first raising are plans only.
+
 > **Phase 3C** · [Both live encounters](ENEMY_STUDIO.md) use layered masters, authored contact and second-phase head ornaments. Pell has closing shears, a chop, wax pools and paired severable wicks. The Antler has a reflected eruption, a delayed rush, an open ring of tines, a six-needle fan and a drainable pier. The grapple, wax-block shield, mural and crafting drops below remain proposals.
 
 **Proposal** · No boss is implemented. The live [ward](../scripts/ward.gd) is a stationary hazard. The first two designs below belong to the proposed slice. The others test what the framework must eventually allow.

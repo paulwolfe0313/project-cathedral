@@ -30,7 +30,7 @@ end
 visit(sprite)
 assert(known.Sockets and known.Anatomy_reference and known.cloak_0_back)
 local images={}
-local width,left,top,tall=1024,1,1,0
+local width,left,top,tall=app.params.intake=="1" and 1536 or 1024,1,1,0
 local cache={}
 local function place(img)
  local key=string.pack("<II",img.width,img.height)..img.bytes
@@ -101,7 +101,7 @@ for f,fr in ipairs(sprite.frames) do
 end
 -- Group the new attacks by height to avoid reserving a blade-sized row
 -- for every small socket. Keep stable ties and all legacy page coordinates.
-if app.params.arts=="1" then
+if app.params.arts=="1" or app.params.trial=="1" then
  table.sort(images,function(a,b)
   if a[1].height==b[1].height then return a[4]<b[4] end
   return a[1].height>b[1].height

@@ -1,0 +1,61 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Project Cathedral · The city beyond the gate</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1190px;padding:25px;background:#0d1019;color:#c4c7cc;font:15px/1.48 system-ui}a,button{color:#eab879}h1,h2,h3{font-family:Georgia,serif;font-weight:normal;color:#ffe1ab;margin:6px 0}h1{font-size:31px}h2{font-size:27px}h3{font-size:21px}small,.key{color:#99c6bc;font-size:12px;letter-spacing:1.5px;text-transform:uppercase}.key{display:block;margin-top:14px}.frame{border:1px solid #534436;background:#151722}section{display:grid;grid-template-columns:644px 1fr;gap:24px;margin-top:16px}figure{margin:0}img{display:block;max-width:100%;image-rendering:pixelated}button{cursor:pointer;background:#1a1b27;font:inherit;font-size:14px;border:1px solid #55473b;padding:6px 11px}button:hover,button:focus-visible,.selected{background:#443429;color:#fff1cc}nav,.controls{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:7px 0}input{accent-color:#c99d68;flex:1 1 120px}#legend{margin-top:20px}#legend a{display:inline-block;width:25%;padding:5px;color:#ded4ba;line-height:1.2;text-decoration:none}#legend a:hover{text-decoration:underline}#legend a span{color:#94aaad;font-family:monospace;display:inline-block;width:65px}#details{font-size:14px;line-height:1.55}#details p{margin:6px 0}.faint{color:#98a1ad}#moments{display:flex;gap:8px;flex-wrap:wrap}#moments a{width:calc(33% - 5px)}#moments a img{width:100%}hr{border:none;border-bottom:1px solid #55473b;margin:16px 0}a{text-underline-offset:4px}output{min-width:72px;font-size:13px}#level{width:85px;flex:none}
+@media(max-width:1050px){section{display:block}#legend a{width:50%}figure{max-width:644px}}@media(max-width:590px){#legend a{width:100%}}
+</style>
+<small>Project Cathedral &nbsp; / &nbsp; Private enemy studies &nbsp; / &nbsp; Veyr</small>
+<h1>Beyond the work gates</h1>
+<div>24 proposals for the city inside the wall. These four-second performances use the actual 56 px player as a scale reference. Each is staged in Enemy Studio with a scripted response. No gameplay, damage or artificial intelligence.</div>
+<nav id="first"></nav>
+<section>
+<figure>
+<div class="frame"><img id="shot" width="640" height="360" alt="Godot studio capture"></div>
+<audio id="audio" preload="metadata"></audio>
+<div class="controls"><button id="play">Play</button><button id="back">−1</button><button id="next">+1</button><input id="time" type="range" min="0" max="119" value="0" aria-label="Captured frame"><output id="frame"></output><button id="mute">Mute</button><input id="level" type="range" value="80" aria-label="Volume"></div>
+<div id="moments"></div><p class="faint">Open any still at native scale. The recording uses Godot’s 30 fps movie output and stereo mix. Frame steps follow the recording. Use N in the studio to inspect individual Aseprite cels.</p>
+</figure>
+<div id="details"></div>
+</section>
+<hr>
+<h3>Company roll</h3><a href="lineup.png">Keyed lineup</a> &nbsp; <a href="signals.json">Mix measurements</a> &nbsp; <a href="cast.avi">Original recording</a> &nbsp; <a href="../../../../docs/veyr/cast.json">Production register</a>
+<div id="legend"></div>
+<script>
+const entries=/*ENTRIES*/[], el=k=>document.getElementById(k), audio=el("audio"), shot=el("shot"), slider=el("time");
+const families=["Royal soldiers","Archers and ranged guards","Controlled workers","Apparitions","Rats","Dogs"];
+let active, last=-1;
+function display(j){
+ if(last===j)return;
+ last=j; slider.value=j;
+ shot.src=active.stem+"/"+String(j).padStart(3,"0")+".jpg";
+ el("frame").textContent=(j+1)+" / 120";
+}
+function draw(){if(!audio.paused){display(Math.min(119,Math.floor(audio.currentTime*30)));requestAnimationFrame(draw)}}
+function scrub(j){audio.pause();j=Math.max(0,Math.min(119,j));audio.currentTime=j/30;display(j)}
+el("play").onclick=()=>{if(!audio.paused){audio.pause();return}if(last===119)audio.currentTime=0;audio.play()};
+audio.onplay=()=>{el("play").textContent="Pause";draw()};
+audio.onpause=()=>el("play").textContent="Play";
+audio.onended=()=>display(119);
+el("back").onclick=()=>scrub(last-1);
+el("next").onclick=()=>scrub(last+1);
+slider.oninput=()=>scrub(Number(slider.value));
+el("mute").onclick=()=>{audio.muted=!audio.muted;el("mute").textContent=audio.muted?"Hear":"Mute"};
+audio.volume=.8;
+el("level").oninput=e=>audio.volume=e.target.value/100;
+function choose(){
+ const r=active=entries.find(e=>e.stem===location.hash.slice(1))||entries[16];
+ audio.pause();audio.src=r.stem+"/mix.wav";last=-1;display(0);
+ const link="../../../../art_source/characters/enemies/veyr_cast/"+r.stem+".aseprite", dedicated=r.heard.includes(r.audio_id);
+ let marks=r.heard.map((h,i)=>h+" · "+r.starts[r.cues[i][0]-1]+" ms").join(" &nbsp; / &nbsp; ");
+ el("details").innerHTML='<small>'+r.id+' &nbsp; · &nbsp; '+r.site+'</small><h2>'+r.name+'</h2><p>'+r.profile+'</p><span class="key">First cue · '+r.tell+'</span><p>'+r.action+'</p><span class="key">Proposed response</span><p>'+r.response+'</p><span class="key">'+(dedicated?"Dedicated sound":"Local cue study · dedicated take pending")+'</span><p>'+r.sound+'</p><div class="faint">'+marks+'</div><p><a href="'+link+'">Master</a> &nbsp; <a href="'+link.replace("art_source","assets").replace(".aseprite",".png")+'">Sheet</a> &nbsp; <a href="'+r.stem+'/mix.wav">Stereo mix</a> &nbsp; <a href="#'+r.stem+'">Clip link</a></p>';
+ let moments=["","_load","_strike"], labels=["Work","Hold","Strike"];
+ if(entries.indexOf(r)%4===0){moments.push("_shape","_detail","_studio");labels.push("Silhouette","Detail","Studio")}
+ el("moments").innerHTML=moments.map((m,i)=>'<a href="'+r.stem+m+'.png"><img alt="'+labels[i]+'" src="'+r.stem+m+'.png">'+labels[i]+'</a>').join("");
+ for(let b of el("first").children)b.classList.toggle("selected",b.textContent===r.name)
+}
+for(let j of [16,0,4,20,8,12]){let button=document.createElement("button");button.textContent=entries[j].name;button.onclick=()=>location.hash=entries[j].stem;el("first").append(button)}
+el("legend").innerHTML=entries.map((e,i)=>(i%4?"":'<span class="key">'+families[i/4]+'</span>')+'<a href="#'+e.stem+'"><span>'+e.id+'</span>'+e.name+'</a>').join("");
+window.onhashchange=choose;choose();
+</script>
