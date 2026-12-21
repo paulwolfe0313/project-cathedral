@@ -1,0 +1,35 @@
+# Veyr · prison masonry and doors
+
+These files dress the original 640 × 360 campaign in 56 px character proportions. The first playable camera, local world origins, collision bodies, inputs, action timers, drops, earned flags and route graph remain with the original room and encounter scripts. The working label *Bell Foundry* keeps the internal key `cistern`. `sluice` remains the screen release. Existing district rooms outside this route retain their original visuals.
+
+## Editable map
+
+| Saved master under `art_source/environment/veyr/` | Native layout | Production method |
+| --- | --- | --- |
+| `carving.aseprite` | 1024 × 448, 16 columns of 64 × 64, rows STN, ARC, IRN, TIM, RIG, ASH, DEP | 112 construction cuts. Separate material beds plus surface wear and a hidden registration guide |
+| `passages.aseprite` | 768 × 1344, eight columns of 96 × 128, two rows per pass | DOR-01 to 16 have separate open reveals, face, turned, narrow and edge cuts. FIT-01 to 16 register in 48 × 40 boxes at y1280 |
+| `traces.aseprite` | 1152 × 256, twelve columns of 96 × 64, four rows | 48 detail beds. Columns follow LOT, MAR, WIT, GAL, BRG, OFF, ROP, YRD, FDR, LFT, CNT, NAV |
+| `linen.aseprite` | 2240 × 1000 | Derivative of the saved Intake plate. The old basin and wet press layers are disabled, not flattened. Carries the original stair positions, gallery carving and cracked numeral |
+| `foundry.aseprite` | 1240 × 572 | Derivative of the saved cistern. Empty casting, darker mineral deposits and dry stoking floor. Working screen and fire are separate cuts |
+
+Each is one tagged still sheet. The scripts, data, cels, repeated ornaments, registration points and scene placements do not add animation files to the count. Production used Aseprite Lua. Rib geometry, bearings, trusses, chains, wood grain and masonry use parameterized drawing routines. The iron latches, crest, threshold profiles, perspective widths, contacts, wear, specific props and arrangements are pixel-coordinate instructions. The copies were made from opened originals. There is no claim of an additional hand-painted pass in the desktop editor.
+
+Use the saved masters for editing. Re-export with `& .\tools\export_art.ps1 -Asset environment/veyr/carving -Columns 1 -ExportOnly` and replace the basename as needed. Import through Godot 4.8. Never re-run generators over an edited master. The Lua sources in `tools/aseprite/veyr/` are `print_bed.lua`, `mason.lua`, `portals.lua`, `marks.lua` and `dry_plates.lua`. Their normal destination is guarded against overwrites. The private bench is also guarded.
+
+## Connections
+
+The [320 constituent decisions](doors.json) include the shared room pieces and hardware. The group names and complete briefs are in [the main register](targets.json). The same cut can serve several purposes. The still named for a trigger locates the mechanism, even when its action is only visible in the film. Visual approval is reserved for human review.
+
+- [stones.gd](../../scripts/veyr/stones.gd) holds the one-to-one atlas cuts. Place ordinary stone, castings and mechanisms at (32,60). Repeat masonry horizontally every 56 px with a 14 px nominal course, four courses per cut. A floor section ARC-10 through 16 registers the contact line at (32,44). The projected deck is behind that line. The darker undercut is below. The 53 px noses use the existing 45 px run and 51.5 px alternating rise.
+- Passage center and tread are (48,124). Per-family `HALF` and `HEIGHT` define the inner guides. Hinge side is the right leaf edge before reversal. Pivot and strike sit 28 px above the tread. Moving shutters clip below the actual pocket. The slide and four perspective cuts follow the current transaction. No leaf is scaled through zero. The return approach reverses the same surround. Fit the hardware center at (24,17). The 40 px high hardware row has spare bottom margin.
+- Room details use (48,60). The sky stays behind fixed walls. The shaft and arch use reused excerpts of the menu city and its working silhouettes. Darker distant tiers, cage rails and the observed changing press are behind the player. Foreground chains stay short. The pier fades at an attack. Active landing hardware tracks the real traveling deck and car. The Yard power train reads the live scale index and age. The effective plate, impact rim and harness retain the original scale artwork synchronized by the boss.
+- [cell.gd](../../scripts/veyr/cell.gd) composes the west range, east stair, Linen Hall and counting post. [aisles.gd](../../scripts/veyr/aisles.gd) handles Office, Ropewalk, Yard, Foundry, Lift and Count Room. [wing.gd](../../scripts/intake/wing.gd) and [gallery.gd](../../scripts/count/gallery.gd) retain existing actor and world clocks. The district receives a single matching portal only when the established return marker exists.
+- In Environment Studio press **J**. Use **A/D** or the arrows for all 16 families, **Space** to cycle the mechanism, **R** to inspect the opposite face, **J** to return. The demonstration draws the actual atlas cuts with an independent progress value. It cannot alter a campaign lock or save.
+
+## Evidence and limits
+
+Private folder `reviews/held_sea/4d4/doors/` contains the paired gallery, trigger survey `index.json`, `before/placements.json`, `after/placements.json`, Environment Studio proof and `checks/report.json`. The actor coordinate, facing, room and image key matched in all 57 paired placements. These are real native GL captures made with directly staged flags and positions in a muted trial. They are distinct from uninterrupted input footage. The tested uses of the wicket and east gate are in `motion.json`. Their 60 Hz script starts with a staged keyring or pass and uses the real interaction method. It checked duplicate use, both released cell barriers, settled room rebuild, gate release and frame captures. Room rebuild is separate from loading a save file.
+
+All five saved masters reopened through Aseprite and yielded matching staged and project PNG SHA256 values. Imports are lossless with mipmaps off. The runtime cut scripts use nearest sampling. The assembly check selected all sixteen families, changed direction and returned to the live studio.
+
+Known approximations include the repeated skyline perspective, tiny inspection slot and shared cabinet fronts. The Count Room slit shows a static reference to the cell. The action clocks and safe collision release are authoritative. The remote screen flag authorizes travel on wheel use while the local screen finishes its existing 2.63 s travel. The intervening distance and ladder provide clearance in ordinary play. A script can teleport to a door during that interval. The locker grants travel clothing and the packed blade in one existing pickup. The practice stores, shutter, Mara's wicket and lift panel do not create additional player transitions. The cue through the open linen partition is lantern light. The rear workers are drawn from the existing crew sheet. Some background tools are small at native scale. Review both the 1× and 2× sheets before approving silhouette or wear.

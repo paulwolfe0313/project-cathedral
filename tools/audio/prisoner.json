@@ -1,0 +1,242 @@
+{
+  "phase": "4D.5",
+  "mode": "offline",
+  "permission": "Use only the authorized existing allowance for 4D.5. No purchases, plan changes or overages. Confirm available balance and reconcile any pending receipts before a separate generation pass.",
+  "carry": [
+    "drawer",
+    "brass_turn",
+    "ward_shake",
+    "chalk_heel"
+  ],
+  "effects": [
+    {
+      "key": "distant_winch",
+      "duration": 1.7,
+      "variations": 1,
+      "bus": "Environmental Effects",
+      "source": "A far chain hoist winding behind heavy stone, low axle tension fading into hush",
+      "loop": false,
+      "category": "prisoner",
+      "group": "prisoner"
+    },
+    {
+      "key": "caught_whisper",
+      "duration": 0.85,
+      "variations": 1,
+      "bus": "Enemy vocals",
+      "source": "Human captive drawing breath through teeth before cutting off a whisper, no words",
+      "loop": false,
+      "category": "prisoner",
+      "group": "prisoner"
+    },
+    {
+      "key": "velvet_train",
+      "duration": 0.7,
+      "variations": 2,
+      "bus": "Equipment",
+      "source": "Weighted velvet hem sweeping in a single stride across worn limestone",
+      "loop": false,
+      "category": "prisoner",
+      "group": "prisoner"
+    },
+    {
+      "key": "turnkey_ring",
+      "duration": 0.55,
+      "variations": 3,
+      "bus": "Equipment",
+      "source": "Three uneven iron keys swing on a small belt hook, bright double chime against a dull link",
+      "loop": false,
+      "category": "prisoner",
+      "group": "prisoner"
+    },
+    {
+      "key": "common_beam",
+      "duration": 0.78,
+      "variations": 1,
+      "bus": "Environmental Effects",
+      "source": "A long iron locking beam rising from stone sockets with a weighted muted clunk",
+      "loop": false,
+      "category": "prisoner",
+      "group": "prisoner"
+    },
+    {
+      "key": "wicket_hinge",
+      "duration": 0.62,
+      "variations": 1,
+      "bus": "Environmental Effects",
+      "source": "Short iron wicket hinge rasp opening under load, ends abruptly before the catch",
+      "loop": false,
+      "category": "prisoner",
+      "group": "prisoner"
+    },
+    {
+      "key": "wrap_tight",
+      "duration": 0.5,
+      "variations": 1,
+      "bus": "Weapons",
+      "source": "A gloved hand compressing two tight leather windings around a slender wooden baton",
+      "loop": false,
+      "category": "prisoner",
+      "group": "prisoner"
+    },
+    {
+      "key": "baton_pass",
+      "duration": 0.5,
+      "variations": 2,
+      "bus": "Weapons",
+      "source": "Fast short rounded wooden baton passes through air, warm compact whistle with no contact",
+      "loop": false,
+      "category": "prisoner",
+      "group": "prisoner"
+    },
+    {
+      "key": "knuckle_air",
+      "duration": 0.5,
+      "variations": 2,
+      "bus": "Weapons",
+      "source": "One compact bare fist moving through air beside a loose linen cuff, no contact",
+      "loop": false,
+      "category": "prisoner",
+      "group": "prisoner"
+    },
+    {
+      "key": "quilt_stop",
+      "duration": 0.52,
+      "variations": 3,
+      "bus": "Impacts",
+      "source": "A single bare knuckle punch absorbed by padded cloth over the chest, close low compression and linen tick",
+      "loop": false,
+      "category": "prisoner",
+      "group": "prisoner"
+    },
+    {
+      "key": "cheek_stop",
+      "duration": 0.5,
+      "variations": 2,
+      "bus": "Impacts",
+      "source": "Quick glancing fist contact against a jaw, sharper dry palm snap and tight low resonance",
+      "loop": false,
+      "category": "prisoner",
+      "group": "prisoner"
+    },
+    {
+      "key": "turnkey_winded",
+      "duration": 0.7,
+      "variations": 2,
+      "bus": "Enemy vocals",
+      "source": "Adult male losing his breath with one involuntary grunt after a blow to the chest",
+      "loop": false,
+      "category": "prisoner",
+      "group": "prisoner"
+    },
+    {
+      "key": "ash_flesh",
+      "duration": 0.55,
+      "variations": 2,
+      "bus": "Impacts",
+      "source": "Solid ash baton knocks into a linen covered shoulder with a short deep note and suppressed cloth slap",
+      "loop": false,
+      "category": "prisoner",
+      "group": "prisoner"
+    },
+    {
+      "key": "ash_board",
+      "duration": 0.58,
+      "variations": 2,
+      "bus": "Impacts",
+      "source": "Rounded ash baton strikes a padded wooden practice post, dry compact thock with a low wooden ring",
+      "loop": false,
+      "category": "prisoner",
+      "group": "prisoner"
+    },
+    {
+      "key": "ash_iron",
+      "duration": 0.53,
+      "variations": 2,
+      "bus": "Impacts",
+      "source": "A rounded ash stick hits fixed iron cell bars, woody chip and brief metallic chatter",
+      "loop": false,
+      "category": "prisoner",
+      "group": "prisoner"
+    },
+    {
+      "key": "padded_fall",
+      "duration": 0.85,
+      "variations": 1,
+      "bus": "Impacts",
+      "source": "A padded coat and shoulder hit cold stone, muffled body weight and short cloth scrape",
+      "loop": false,
+      "category": "prisoner",
+      "group": "prisoner"
+    },
+    {
+      "key": "ash_drop",
+      "duration": 0.81,
+      "variations": 1,
+      "bus": "Impacts",
+      "source": "Short ash baton hits stone nearly flat, rebounds once and stops on the wrapped grip",
+      "loop": false,
+      "category": "prisoner",
+      "group": "prisoner"
+    },
+    {
+      "key": "ash_take",
+      "duration": 0.53,
+      "variations": 1,
+      "bus": "Equipment",
+      "source": "Stubby ash handle raised from flagstones with a short wooden clack against a bare palm",
+      "loop": false,
+      "category": "prisoner",
+      "group": "prisoner"
+    },
+    {
+      "key": "hook_free",
+      "duration": 0.74,
+      "variations": 1,
+      "bus": "Equipment",
+      "source": "Three small iron keys lifted off a flat brass hook, two metallic pitches settle in a closed hand",
+      "loop": false,
+      "category": "prisoner",
+      "group": "prisoner"
+    }
+  ],
+  "music": [],
+  "voice": [
+    {
+      "id": "collect0",
+      "actor": "Masked Man",
+      "line": "How many are left on my list?",
+      "direction": "Close, calm inquiry. A faint ceramic mask resonance, no theatrical menace."
+    },
+    {
+      "id": "collect1",
+      "actor": "Guard",
+      "line": "One, sir. Forty-seven.",
+      "direction": "Answer quietly and precisely during the step."
+    },
+    {
+      "id": "collect2",
+      "actor": "Masked Man",
+      "line": "Bring me the last prisoner.",
+      "direction": "Order without raising the volume."
+    },
+    {
+      "id": "collect3",
+      "actor": "Masked Man",
+      "line": "I need him alive for the experiment.",
+      "direction": "Keep the same calm mask resonance. Stress alive, then let the sentence fall."
+    },
+    {
+      "id": "collect4",
+      "actor": "Guard",
+      "line": "Forty-seven. On your feet.",
+      "direction": "Direct the order into the cell in two short clauses."
+    },
+    {
+      "id": "collect5",
+      "actor": "Guard",
+      "line": "Come out. Hands where I can see them.",
+      "direction": "Impatient, measured and close. Leave room to release control immediately."
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Project Cathedral · Private review</title>
+<style>
+:root{color-scheme:dark;--paper:#f2e3c8;--gold:#e8bb79;--ash:#b4b2be;--line:#433744;--coal:#12131d}
+*{box-sizing:border-box}
+body{margin:0;color:var(--paper);background:linear-gradient(#1e1a27,#0e1019 70vh);font:15px/1.48 system-ui,sans-serif}
+main,header,nav{max-width:1420px;margin:auto;padding:0 4vw}
+header{padding-top:2rem;padding-bottom:1.25rem}
+h1,h2,h3{font:normal 34px/1.1 Georgia,serif;margin:.4em 0;color:var(--paper)}
+h1{font-size:clamp(32px,5vw,68px);letter-spacing:-1px}h3{font-size:23px}
+p{max-width:90ch;margin:.6em 0;color:var(--ash)}
+a{color:var(--gold);text-decoration-color:#996839;text-underline-offset:3px}a:hover{color:white}
+nav{position:sticky;top:0;background:#15141efa;border-block:1px solid var(--line);z-index:3;padding-block:.78rem}
+nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.row{margin:10px 0}
+nav a{font-size:14px;text-decoration:none;margin-right:8px}
+section{scroll-margin-top:90px;border-bottom:1px solid var(--line);padding:28px 0 32px}
+small,.tag{font-size:12px;color:var(--gold);letter-spacing:2px;text-transform:uppercase}
+button,select,input{font:inherit;font-size:14px;background:#22202b;border:1px solid #5a5056;color:var(--paper);padding:.55em .82em;border-radius:3px;max-width:100%}
+button{cursor:pointer}button:hover,button:focus-visible,.hot{border-color:var(--gold);background:#722d35;color:white}
+input{accent-color:var(--gold)}input[type=range]{padding:0;width:100%}
+img{display:block;image-rendering:pixelated;width:100%;object-fit:contain}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,24%);gap:22px}
+#screen{position:relative;background:#090a10;text-align:center}
+#film{width:100%;aspect-ratio:16/9;margin:auto}
+.native img{max-width:640px}.mono img{filter:grayscale(1)}.ink img{filter:grayscale(1) contrast(300%)}
+#chapters{max-height:53vh;overflow:auto;padding-right:.5em}
+#chapters button{text-align:left;display:block;width:100%;border-width:0 0 1px;border-radius:0;background:none}
+#chapters .hot{color:var(--gold);background:#34232c}
+#seconds{font:14px monospace;color:var(--gold);margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(480px,100%),1fr));gap:16px}
+figcaption{margin:.7em 0;font-family:Georgia,serif;color:var(--gold);font-size:18px}
+figure{margin:0}.cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr))}
+article{border:1px solid var(--line);background:var(--coal);padding:15px}
+article h3{margin:12px 0 7px}article img{aspect-ratio:16/9;background:#080910}audio{width:min(100%,620px)}
+.scroll{overflow:auto;max-height:65vh}
+table{border-collapse:collapse;width:100%;font-size:13px}td,th{text-align:left;padding:9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#211d2a;position:sticky;top:0;z-index:2}td{min-width:110px;overflow-wrap:anywhere}td:nth-child(2){min-width:245px}
+td:nth-child(3){min-width:190px}strong{color:var(--gold)}
+#gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:14px}#gallery figure img{aspect-ratio:16/9}
+details summary{cursor:pointer}
+@media(max-width:780px){.stage{display:block}#chapters{max-height:24vh}nav{position:relative}section{scroll-margin-top:10px}#seconds{margin:0}}
+</style></head><body>
+<header><span class="tag">Private development review &nbsp; / &nbsp; 4D.4 &nbsp; / &nbsp; 640 × 360</span>
+<h1>Project Cathedral</h1><p>Veyr and the Ninth Intake. Follow the circle above the gate to the number on the cuff and the print in the ledger.</p>
+</header>
+<nav><a href="#watch">Replay</a><a href="#compare">Before &amp; after</a><a href="doors/index.html">Door pairs</a><a href="motion/index.html">Actors &amp; magic</a><a href="cast/index.html">24 enemy studies</a><a href="#sound">Listen</a><a href="#plates">Stills</a><a href="#index">Register</a></nav>
+<main>
+<section id="watch"><div class="stage"><div><div id="screen"><img id="film" src="front.png" alt="Frame from a Godot capture"></div>
+<input type="range" id="seek" min="0" max="1" value="0" aria-label="Frame">
+<div class="row"><button id="toggle" class="hot">Play</button><button id="prev">−1</button><button id="next">+1</button>
+<select id="speed" aria-label="Playback speed"><option value=".25">¼ speed</option><option value=".5">½ speed</option><option selected value="1">1× speed</option><option value="1.5">1½ speed</option></select>
+<button id="mute">Mute</button><button id="size">Native</button>
+<select id="filter" aria-label="Contrast"><option value="">Color</option><option value="mono">Grayscale</option><option value="ink">Contrast test</option></select><span id="seconds"></span></div>
+<audio id="track" preload="metadata"></audio><p id="caption"></p><a id="original" href="title.avi">Original Godot AVI</a> &nbsp; · &nbsp; <a id="wave" href="clips/title/mix.wav">Full stereo mix</a></div>
+<aside><small>Live Godot captures</small><div class="row"><select id="movies" aria-label="Recording"></select></div><div id="chapters"></div></aside></div>
+<p>Use the chapter list to inspect the first readable tell. The player follows the local soundtrack and can skip displayed frames if disk access is slow. Pause and step for the exact contacts. Open the AVI for uninterrupted playback.</p>
+</section>
+<section id="compare"><small>At the same scale</small><h2>The opening, then and now</h2>
+<div class="row"><select id="pair" aria-label="Paired view"></select><button id="gray">Grayscale</button><button id="swap">Next view</button></div>
+<div class="grid" id="compareGrid"><figure><figcaption>Before · 4D.3</figcaption><a id="oldA"><img id="old" alt="Before"></a></figure><figure><figcaption>Current pass · 4D.4</figcaption><a id="newA"><img id="new" alt="After"></a></figure></div>
+<p>Door views use matched camera fixtures. The continuous playback uses scripted player input in a disposable game. Compare the window behind the key, the palm above the press and the space below Rusk’s boots.</p>
+<div class="cards">
+<article><a href="doors/index.html"><img loading="lazy" src="doors/after/01_cell.png" alt="Lot 47’s cell"><h3>Doors and circulation</h3></a><p>Compare the hardware on both sides. <a href="doors/joinery.png">Assembly wall</a> · <a href="doors/index.json">Connections</a></p></article>
+<article><a href="motion/index.html"><img loading="lazy" src="scene_voice2.png" alt="Rusk"><h3>Movement and equipment</h3></a><p><a href="motion/weapons.png">Fifteen forms</a> · <a href="motion/weapons_debug.png">Sweeps</a> · <a href="motion/fittings.png">Gear</a> · <a href="motion/rites.png">Spells</a></p></article>
+<article><a href="cast/index.html"><img loading="lazy" src="doors/after/16_east_open.png" alt="Inside Veyr"><h3>Beyond the prison</h3></a><p>Soldiers, bowmen, compelled laborers, ghosts, rats and hounds. All twenty-four are isolated performances for review.</p></article>
+</div></section>
+<section id="sound"><small>Local playback</small><h2>Sound and timing</h2>
+<audio src="listen.wav" controls preload="none"></audio><p id="playlist"></p>
+<p>Each excerpt uses the full mix. The wall uses an existing cello and horn cue. Dialogue is captioned. New voices and bespoke scores await provider access. No credits spent.</p>
+<div class="row"><a href="sound_log.json">Cue map</a><a href="queue.json">Offline job estimates</a><a href="../../../tools/audio/veyr.json">Recording brief</a><a href="listen.wav">Listening reel</a></div></section>
+<section id="plates"><small>Inspection</small><h2>Native captures</h2><div class="row"><select id="category"></select><input id="find" type="search" placeholder="Find a still" aria-label="Filter photos"></div><div id="gallery"></div></section>
+<section id="index"><small>Workshop ledger</small><h2>768 production targets</h2><p id="summary"></p>
+<div class="row"><input id="q" placeholder="ID, object, scene or cue" aria-label="Search production targets"><select id="state"><option value="">Every state</option></select><span id="total"></span><a href="register.json">JSON</a><a href="checks.json">Test log</a><a href="frame_times.json">Frame times</a><a href="masters.json">Master inventory</a><a href="changed_files.txt">File changes</a><a href="../../../docs/veyr/HANDOFF.md">Handoff</a></div>
+<div class="scroll"><table><thead><tr><th>Target</th><th>Direction</th><th>Source &amp; output</th><th>Decision &amp; review</th><th>Where to look</th></tr></thead><tbody id="ledger"></tbody></table></div></section>
+</main>
+<script>
+const d=__BUNDLE__;
+const $=id=>document.getElementById(id),media=$('track'),pic=$('film'),slider=$('seek');
+const labels={title:['The wall at dusk','Real boot and menu branches. Includes staged backups and a damaged slot. First 24 seconds cover a full watch.'],full:['New Game to the freight gate','Continuous input trace. Early rescue, Seal, guard, bridge, Office, Yard, real defeat, retry and victory.'],return:['The second print','Starts from a return fixture. Evidence, answering taps, late rescue and the district passage.'],wash:['Below the press','Starts at the checkpoint fixture. Follow the lower path, ash raker, screen wheel, lift and shelf.'],hit:['Stand in the throw','Yard fixture. The opener is deliberately taken.'], 'hero/ropewalk_mix':['Contact and descent','Scripted placements illustrate impact, swallow, cancellation and return.'], 'rusk/yard':['First audience','Scripted input from the Yard.'], 'rusk/stone':['Skipping Stone','Retry with the alternative loadout.'], 'rusk/drills':['Plate drills','Isolated combat fixtures. No progression.']};
+const el=(name,txt)=>{const e=document.createElement(name);e.textContent=txt;return e};
+function option(id,k,s){let a=el('option',s);a.value=k;$(id).append(a)}
+const nice=x=>x.split('/').pop().replaceAll('_',' ').replace(/^./,m=>m.toUpperCase());
+let info,folder,frame=-1,mode='',zoom=false;
+for(let k of Object.keys(d.clips))option('movies',k,labels[k][0]);
+function show(i){i=Math.max(0,Math.min(info.frames-1,i));if(i==frame)return;frame=i;slider.value=i;pic.src=folder+String(i).padStart(5,'0')+'.jpg';$('seconds').textContent=(i/info.fps).toFixed(2)+' s · '+i;
+let list=Array.from($('chapters').children),cur=list.filter(b=>Number(b.value)<=i).pop();for(let a of list)a.classList.toggle('hot',a===cur)}
+function go(n){media.pause();media.currentTime=Math.max(0,Math.min(n,info.frames-1))/info.fps;show(n)}
+function movie(k){media.pause();folder='clips/'+k+'/';info=d.clips[k];frame=-1;media.src=folder+'mix.wav';media.playbackRate=Number($('speed').value);$('wave').href=media.src;$('original').href=k+'.avi';$('caption').textContent=labels[k][1];slider.max=info.frames-1;$('chapters').replaceChildren();
+for(let [name,i] of Object.entries(info.marks).sort((a,b)=>a[1]-b[1])){if(name==='title_count')continue;let btn=el('button',(i/info.fps).toFixed(1)+'  ·  '+nice(name));btn.value=i;btn.onclick=()=>go(i);$('chapters').append(btn)}show(0)}
+$('movies').onchange=e=>movie(e.target.value);movie('title');
+function loop(){if(media.paused)return;show(Math.floor(media.currentTime*info.fps));requestAnimationFrame(loop)}
+media.onplay=()=>{$('toggle').textContent='Pause';loop()};media.onpause=()=>{$('toggle').textContent='Play'};
+$('toggle').onclick=()=>media.paused?media.play():media.pause();$('prev').onclick=()=>go(frame-1);$('next').onclick=()=>go(frame+1);slider.oninput=()=>go(+slider.value);$('speed').onchange=e=>media.playbackRate=+e.target.value;
+$('mute').onclick=()=>{media.muted=!media.muted;$('mute').textContent=media.muted?'Unmute':'Mute'};
+function view(){$('screen').className=(zoom?'native ':'')+mode;$('size').textContent=zoom?'Fit':'Native'}
+$('size').onclick=()=>{zoom=!zoom;view()};$('filter').onchange=e=>{mode=e.target.value;view()};
+$('playlist').textContent=d.takes.map(nice).join('  ·  ');
+const pairs=[['baseline/front','front','Title'],...d.stills.filter(v=>v.startsWith('doors/after/')).map(v=>[v.replace('/after/','/before/'),v,nice(v)]),...d.photos.filter(v=>v!=='front'&&v!=='title_count').map(v=>['baseline/'+v,v,nice(v)])].filter(([a,b])=>d.stills.includes(a)&&d.stills.includes(b));
+pairs.forEach((v,i)=>option('pair',i,v[2]));
+function compare(){let p=pairs[+$('pair').value];['old','new'].forEach((n,i)=>{$(n).src=p[i]+'.png';$(n+'A').href=$(n).src})}
+$('pair').onchange=compare;compare();$('gray').onclick=()=>$('compareGrid').classList.toggle('mono');$('swap').onclick=()=>{$('pair').selectedIndex=($('pair').selectedIndex+1)%pairs.length;compare()};
+const types={'Front end':'front unlettered still pressed options mixer bindings long_key credits quit_focus break to_title valid replace recovered protected remapped','Cell and Seal':'west_count lantern slack drawer_pull taking_keys key_turn mara_freed mark_count quiet_bound dry_shelf','Control and equipment':'armed_pack robe_pack loadout character_page rose_page surveyed notes_pad long_pad quiet_pad west_large empty two three','Yard':'test_weight scene_voice2 scene_order control aim first_response standing boss_death respawn retry_pin new_plate victory_count silent_throw','Foundry and return':'nave_clerestory court_view double_wax press_board bell worker sluice cage lower_latch count_map thumbprints three_replies evidence district_count','Studios':'character_studio enemy_studio audio_studio environment_studio','Wide':'wide/front wide/bindings wide/options double/front double/replace','All root captures':d.photos.join(' ')};
+for(let k in types)option('category',k,k);
+function photos(){let query=$('find').value.toLowerCase();$('gallery').replaceChildren();for(let src of (query?d.stills:types[$('category').value].split(' '))){if(!d.stills.includes(src)||!src.includes(query))continue;let a=el('a','');a.href=src+'.png';let f=el('figure',''),image=el('img','');image.loading='lazy';image.src=a.href;image.alt=src;f.append(image,el('figcaption',nice(src)));a.append(f);$('gallery').append(a)}}
+$('find').oninput=photos;$('category').onchange=()=>{$('find').value='';photos()};photos();
+$('summary').textContent=Object.values(d.summary).map(t=>Object.entries(t).map(([k,n])=>n+' '+k).join(' · ')).join('   /   ');
+for(let v of new Set(d.reg.flatMap(t=>[t.decision,t.integration,t.review,t.scope])))if(v)option('state',v,v);
+function register(){let q=$('q').value.toLowerCase(),s=$('state').value;let rows=d.reg.filter(t=>(!s||Object.values(t).includes(s))&&JSON.stringify(t).toLowerCase().includes(q));$('total').textContent=rows.length+' entries';let frag=document.createDocumentFragment();for(let t of rows){let tr=el('tr','');let name=el('td',''),a=el('a',t.id);a.href=t.evidence||'register.json';name.append(a,el('p',t.scope));let work=el('td','');work.append(el('strong',t.name),el('p',t.direction));let place=el('td',t.scene);place.append(el('p',t.condition),el('p',t.notes||''));tr.append(name,work,el('td',t.source+' · '+t.export),el('td',[t.decision,t.integration,t.review].join(' · ')),place);frag.append(tr)}$('ledger').replaceChildren(frag)}
+$('q').oninput=register;$('state').onchange=register;register();
+</script></body></html>

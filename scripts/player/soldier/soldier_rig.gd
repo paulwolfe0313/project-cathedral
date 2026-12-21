@@ -2,6 +2,7 @@ extends RefCounted
 
 # Geometry is in native pixels, relative to the planted feet. Regions change
 # with the pose/scale, never the cosmetic surface or the shield silhouette.
+const Last = preload("last_baton.gd")
 const HEIGHTS := [48,56,64]
 const PATH := "res://assets/characters/soldier/wanderer_%d"
 const MOTION := "res://assets/characters/soldier/motion_56"
@@ -21,6 +22,8 @@ var support := ""
 var correction := 0.0
 var leg_pose := -1
 var step_first := 0
+var stitch := {}
+var stitch_at := -1
 
 func _init(size_index:=1,animated:=false,defer_sheet:=false) -> void:
 	motion = animated
@@ -28,6 +31,8 @@ func _init(size_index:=1,animated:=false,defer_sheet:=false) -> void:
 	if not defer_sheet: select(size_index)
 
 func select(size_index: int,drink:=false,extra:=false) -> void:
+	stitch = {}
+	stitch_at = -1
 	vial = drink
 	forms = extra
 	index = size_index
@@ -54,6 +59,10 @@ static func rect(a: Array) -> Rect2:
 	return Rect2(a[0],a[1],a[2],a[3])
 
 func joint(frame: int,key: String) -> Vector2:
+	# Fists have a dedicated braced wrist and elbow. The same marker
+	# positions the glove, diagnostic circle and the swept contact.
+	if frame==stitch_at and not stitch.is_empty() and key in Last.GRIPS:
+		return vec(stitch.joints[key])
 	var leg := key.ends_with("_foot") or key.ends_with("_ankle") or key.ends_with("_knee")
 	var index_pose := leg_pose if leg and leg_pose>=0 else frame
 	var point := vec(data.frames[index_pose].joints[key])
@@ -124,7 +133,10 @@ func takes_hit(frame: int,target: Rect2) -> bool:
 func blade(frame: int,id: int,stretch:=1.0) -> PackedVector2Array:
 	if id==0:
 		return PackedVector2Array()
-	for part in data.frames[frame].parts:
+	var parts: Array = data.frames[frame].parts
+	if id==6 and frame==stitch_at and not stitch.is_empty():
+		parts = stitch.parts
+	for part in parts:
 		if part.slot=="weapon" and int(part.id)==id:
 			var grip := joint(frame,"main_grip")
 			var offset := vec(part.tip)-grip

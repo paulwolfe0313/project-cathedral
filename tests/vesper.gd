@@ -34,7 +34,7 @@ func run() -> void:
 	await pad(JOY_BUTTON_Y)
 	check(book.category==1 and book.list.size()==6 and "cudgel" in book.list and h.modal=="" and g.use_pad,"Y filters without equipping")
 	await pad(JOY_BUTTON_X)
-	check(book.order==1 and book.selected()=="blade","X sorts by name")
+	check(book.order==1 and book.selected()=="great" and book.list[1]=="blade","X sorts Greatsword of the Gate before Keeper’s Blade")
 	await pad(JOY_BUTTON_A)
 	check(h.modal=="equip" and g.gear.weapon=="blade","equip requests confirmation")
 	await pad(JOY_BUTTON_A)

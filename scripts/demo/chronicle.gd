@@ -92,6 +92,12 @@ static func _intake_valid(d: Dictionary) -> bool:
 	if d.get("bound") not in ["lot47","witness","nave","court"] or not f.has("intake.lot"): return false
 	for key in f:
 		if str(key).begins_with("intake.") and f[key]!=true: return false
+	if f.has("last.revision"):
+		if f["last.revision"]!=1: return false
+		if f.has("intake.keys")!=f.has("intake.cudgel"): return false
+		for pair in [["subdued","wicket"],["keys","subdued"],["service","keys"],["vial","service"],["bound","service"],["dead","service"]]:
+			if f.has("intake."+pair[0]) and not f.has("intake."+pair[1]): return false
+		if f.has("last.rest_x") and typeof(f["last.rest_x"]) not in [TYPE_INT,TYPE_FLOAT]: return false
 	if d.bound=="witness" and not f.has("intake.bound"): return false
 	if d.bound in ["nave","court"] and not f.has("intake.bridge"): return false
 	if f.has("intake.clothes")!=d.items.has("blade") or f.has("intake.cudgel")!=d.items.has("cudgel"): return false

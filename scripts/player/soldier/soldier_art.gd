@@ -22,6 +22,10 @@ var tuned := false
 var isolate := -1
 var ink_shadow := true
 var glow_enabled := true
+var presentation
+const Last = preload("last_baton.gd")
+var rear_hurt := false
+var wound_lift := 0
 
 var clip := "idle"
 var loop := true
@@ -64,8 +68,13 @@ func seek(progress: float) -> void:
 	while pose<last_pose and elapsed>=rig.data.frames[pose].ms-0.0001:
 		elapsed -= rig.data.frames[pose].ms
 		pose += 1
+	_thread()
 	live_edge = clip in ATTACKS and Forms.contact(clip if tuned else "",phase)
 	queue_redraw()
+
+func _thread() -> void:
+	rig.stitch = Last.sample(self)
+	rig.stitch_at = pose
 
 func sample(id: String,progress: float) -> void:
 	if clip!=id and not select_clip(id):
@@ -89,15 +98,32 @@ func _part(part: Dictionary) -> void:
 	if not glow_enabled and part.key=="body_0_spray": return
 	if not kit.visible_part(part) or (isolate>=0 and part.slot!=kit.SLOTS[isolate]):
 		return
+	var page: Texture2D = rig.texture
+	if not rig.stitch.is_empty():
+		var cuts: Dictionary = rig.stitch.cuts
+		# Charging on the move samples a planted step under the upper action.
+		if rig.leg_pose>=0 and part.slot in ["legs","boots"]:
+			var step: int = Last.tracks.step[0]+rig.leg_pose-rig.step_first
+			cuts = Last.data.frames[step].cuts
+		var key: String = "baton" if part.slot=="weapon" and int(part.id)==6 else part.key
+		if key=="arms_3_cuff" and cuts.has("arms_0_front_arm"): return
+		if key in cuts:
+			part = cuts[key]
+			page = Last.atlas
 	var source := Rig.rect(part.box)
 	var dest := Rect2(Rig.vec(part.at),source.size)
+	if clip=="hurt" and part.slot=="head":
+		dest.position.y += wound_lift
+	if presentation:
+		dest.position += presentation.offset(part.slot,part.key)
+		if presentation.lead_head(self,part,dest): return
 	if part.slot in ["legs","boots"] and rig.support!="" and part.key.contains("_"+rig.support+"_"):
 		dest.position.x += rig.correction
 	if part.slot=="weapon" and stretch!=1.0:
 		var point := rig.joint(pose,"main_grip")
 		draw_set_transform(point,0,Vector2(stretch,1))
 		dest.position -= point
-	draw_texture_rect_region(rig.texture,dest,source)
+	draw_texture_rect_region(page,dest,source)
 	if part.slot=="weapon" and stretch!=1.0:
 		draw_set_transform(Vector2.ZERO)
 
@@ -118,9 +144,17 @@ func _amber_light() -> void:
 		draw_rect(Rect2(at.round(),Vector2(1,1+i%2)),Color(1,.8,.32,sin(t*PI)))
 
 func _draw() -> void:
+	presentation = null
+	var owner_actor = get_parent()
+	if rig.production and owner_actor.has_method("contact_rig") and owner_actor.get("game") and owner_actor.game.get("fx") and not debug:
+		var layer = owner_actor.game.fx.get("contact_art")
+		if layer and layer.chamber!="" and layer.chamber==owner_actor.game.current:
+			presentation = layer
 	if ink_shadow and isolate<0:
 		draw_line(Vector2(-15,-0.5),Vector2(14,-0.5),Color("070512a4"),1)
+	_thread()
 	var placed := false
+	var taking: bool = clip=="take" and kit.selected[5]==Kit.CUDGEL and not rig.stitch.is_empty()
 	for part in rig.data.frames[pose].parts:
 		if rig.leg_pose>=0 and part.slot in ["legs","boots"]:
 			if not placed:
@@ -129,7 +163,11 @@ func _draw() -> void:
 						_part(piece)
 				placed = true
 			continue
+		if taking and part.key=="arms_0_front_arm" and rig.stitch.cuts.has("baton"):
+			_part(rig.stitch.cuts.baton)
 		_part(part)
+	if taking and rig.stitch.cuts.has("body_0_key"):
+		_part(rig.stitch.cuts.body_0_key)
 	if clip=="drink" and glow_enabled and isolate<0:
 		_amber_light()
 	if debug:

@@ -3,6 +3,13 @@ const Records = preload("res://scripts/count/records.gd")
 
 # Short conversations never suspend combat. The speaker pointer follows a world anchor.
 const LINES := {
+	"collect0":["Masked Man","How many are left on my list?"],
+	"collect1":["Guard","One, sir. Forty-seven."],
+	"collect2":["Masked Man","Bring me the last prisoner."],
+	"collect3":["Masked Man","I need him alive for the experiment."],
+	"collect4":["Guard","Forty-seven. On your feet."],
+	"collect5":["Guard","Come out. Hands where I can see them."],
+	"fragment":["Torn transfer","XLVII. Lowered at first bell in a cage sealed by Rusk.","Then who was in the cage? I’m still here."],
 	"visitor":["The checkpoint desk","The only tag left is stamped XLVII.","The landing is open. The ward still sees a number."],
 	"wait":["Mara","Wait for the slack."],
 	"now":["Mara","Now. Pull."],
@@ -75,11 +82,24 @@ func dismiss() -> void:
 
 func handle() -> bool:
 	if i.danger(): return false
+	# A live direction can be sampled a physics tick before just_pressed.
+	# Reserve it immediately, then turn the caption page on the edge below.
+	if i.last and g.use_pad:
+		if speech!="" and Input.is_action_pressed("hush") and Input.is_action_pressed("move_left"):
+			p.caption_press = "hush"
+		elif last!="" and Input.is_action_pressed("recall") and Input.is_action_pressed("move_right"):
+			p.caption_press = "recall"
 	if Input.is_action_just_pressed("hush"):
 		dismiss()
 		return true
 	if Input.is_action_just_pressed("recall") and last!="":
-		read(last)
+		if i.last and last.begins_with("collect"):
+			var n := last.right(1).to_int()
+			if speech.begins_with("collect"):
+				n -= 1
+				if n<0: n = i.last.order
+			if n>=0 and g.second.has("heard.collect"+str(n)+".1"): read("collect"+str(n))
+		else: read(last)
 		return true
 	if speech!="" and (Input.is_action_just_pressed("accept") or (Input.is_action_just_pressed("use") and i.near(p.position)=="")):
 		p.block_input_tick()
@@ -112,7 +132,7 @@ func update(dt: float) -> void:
 		left -= dt
 		if i.danger() or p.position.distance_to(source)>165: dismiss()
 		elif left<=0: next()
-	if i.shift==0 and elapsed>1.25 and not known("wait") and not i.busy():
+	if not i.last and i.shift==0 and elapsed>1.25 and not known("wait") and not i.busy():
 		read("wait")
 		learn("wait")
 	if i.has("shutter") and not i.has("bound") and not known("mark") and p.position.distance_to(Vector2(855,920))<134 and not i.busy():
@@ -133,6 +153,10 @@ func advice() -> String:
 	var x: float = p.position.x
 	var y: float = p.position.y
 	if i.busy() or p.hurt>0: return ""
+	if i.last and y<360 and x<1003:
+		if not i.has("subdued"): return ""
+		if not i.has("keys"): return "Find the keys on his belt."
+		if not i.has("service"): return "West stair   ‹   The brass lock"
 	if not i.has("keys") and y<360: return device("A / D","Left stick")+"   Move to the bars"
 	if i.danger():
 		if p.body_stop!="" and not known("through"): return device("Ctrl","B")+"   Roll past him when there’s room."
@@ -161,7 +185,10 @@ func draw(h) -> void:
 		if id=="post": prompt = device("Left / right click","RB / RT")+"   Strike the post   ·   "+device("E","Y")+"   Inspect"
 
 	var guidance := prompt if prompt!="" else hint
-	if not i.has("keys") and i.clock<4.0 and not i.busy() and p.position.y<360:
+	if i.last and preload("res://scripts/last/letter.gd").duel(h,i.last):
+		if speech!="": bubble(h)
+		return
+	if not i.last and not i.has("keys") and i.clock<4.0 and not i.busy() and p.position.y<360:
 		h.heading("The Ninth Intake",320,85,18,h.IV)
 		h.rule(320,93,156)
 		h.text_at("VEYR   ·   YEAR 19 AFTER THE HOMECOMING",320,108,10,h.GOLD)
@@ -175,7 +202,7 @@ func draw(h) -> void:
 		h.text_at(note,320,302,11,h.GOLD)
 	if i.message_timer>0 and not g.save_failed and p.position.distance_to(Vector2(855,920))<90:
 		guidance = "Bound for this session   ·   Trial" if g.save_path.is_empty() else "Progress saved"
-	if speech!="" or i.busy() or note_time>0 and id=="" or (not i.has("keys") and i.clock<.78): return
+	if speech!="" or i.busy() or note_time>0 and id=="" or (not i.last and not i.has("keys") and i.clock<.78): return
 	if guidance!="":
 		h.panel(129,309,382,38,4)
 		h.text_at(guidance,320,333,12,h.IV if prompt!="" else h.TEAL,0,353)

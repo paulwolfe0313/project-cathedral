@@ -1,6 +1,7 @@
 extends "res://assets/paint.gd"
 
 const PATH := "res://assets/environment/count/scales.png"
+const Marks := preload("res://scripts/veyr/marks.gd")
 @onready var f := get_parent()
 var sheet: Texture2D
 
@@ -83,7 +84,23 @@ func _draw() -> void:
 	if f.move=="drive" and f.state=="strike": at(21,f.aim.x,305)
 	glow(Vector2(f.position.x,300),39,5,Color("080708bd"))
 	draw_set_transform(Vector2.ZERO,0,Vector2(f.face,1))
-	f.motion.paint(self)
+	var turning: bool = f.state=="listen" and f.cinema_t>.57 and f.cinema_t<.79
+	if turning:
+		# Replay the existing loaded turn around the authored facing change.
+		var j := clampi(floori((f.cinema_t-.57)*10./.22),0,9)
+		var idx: int = f.motion.data.tags.turn.start+j
+		var rect: Rect2 = f.motion.data.cells[idx]
+		draw_texture_rect_region(f.motion.data.texture,Rect2(-f.motion.data.anchors[idx],rect.size),rect)
+	else: f.motion.paint(self)
+	if not turning and f.state in ["listen","recognize","order"] and f.game.second:
+		var scene = f.game.second
+		var syllable := 0
+		if scene.line>=0:
+			var start: float = [8.54,9.92,11.60,13.86][scene.line]
+			var beat := floori((scene.elapsed-start)*14)
+			if beat>=0 and beat<15:
+				syllable = [1,2,3,4,5,6,7,0,0,2,3,4,2,1,0][beat]
+		Marks.acting(self,5,f.motion.head,syllable)
 	draw_set_transform(-f.position)
 	if f.blink>0 and f.game.fx.enabled and not f.game.clean_view:
 		glow(f.world_at(f.motion.heart),28,28,Color(1,.6,.38,f.blink*3.3))
@@ -98,3 +115,16 @@ func _draw() -> void:
 		if b.dust>0 and not f.game.clean_view and f.game.fx.enabled:
 			at(12+clampi((15-b.dust)/4,0,3),px,304)
 	if f.game.fx.geometry and f.game.save_path.is_empty(): _diagnostic()
+	if not f.game.fx.enabled or f.game.clean_view or f.game.hud.prefs.values[4]: return
+	if f.flying and f.tick-f.first_tick<6:
+		Marks.contact(self,12,f.projectile-f.position,f.tick-f.first_tick,f.face)
+	if b.index>=0:
+		var x: float = b.X[b.index]-f.position.x
+		if b.age<13:
+			Marks.contact(self,13,Vector2(x,300-f.position.y),floori(b.age/2.2))
+		if b.age>=24 and b.age<43:
+			Marks.contact(self,14,Vector2(x,77-f.position.y),5-floori((b.age-24)/3.2))
+		if b.dust>0:
+			Marks.contact(self,15,Vector2(x,b.height()-f.position.y),floori((15-b.dust)/2.5))
+	elif f.move=="drive" and f.state=="recover" and f.elapsed<12 and absf(f.motion.tip.y)<5:
+		Marks.contact(self,13,Vector2(f.motion.tip.x*f.face,0),floori(f.elapsed*.5))

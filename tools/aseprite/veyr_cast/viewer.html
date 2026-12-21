@@ -50,7 +50,7 @@ function choose(){
  const link="../../../../art_source/characters/enemies/veyr_cast/"+r.stem+".aseprite", dedicated=r.heard.includes(r.audio_id);
  let marks=r.heard.map((h,i)=>h+" · "+r.starts[r.cues[i][0]-1]+" ms").join(" &nbsp; / &nbsp; ");
  el("details").innerHTML='<small>'+r.id+' &nbsp; · &nbsp; '+r.site+'</small><h2>'+r.name+'</h2><p>'+r.profile+'</p><span class="key">First cue · '+r.tell+'</span><p>'+r.action+'</p><span class="key">Proposed response</span><p>'+r.response+'</p><span class="key">'+(dedicated?"Dedicated sound":"Local cue study · dedicated take pending")+'</span><p>'+r.sound+'</p><div class="faint">'+marks+'</div><p><a href="'+link+'">Master</a> &nbsp; <a href="'+link.replace("art_source","assets").replace(".aseprite",".png")+'">Sheet</a> &nbsp; <a href="'+r.stem+'/mix.wav">Stereo mix</a> &nbsp; <a href="#'+r.stem+'">Clip link</a></p>';
- let moments=["","_load","_strike"], labels=["Work","Hold","Strike"];
+ let moments=["","_load","_strike","_value"], labels=["Work","Hold","Strike","Values"];
  if(entries.indexOf(r)%4===0){moments.push("_shape","_detail","_studio");labels.push("Silhouette","Detail","Studio")}
  el("moments").innerHTML=moments.map((m,i)=>'<a href="'+r.stem+m+'.png"><img alt="'+labels[i]+'" src="'+r.stem+m+'.png">'+labels[i]+'</a>').join("");
  for(let b of el("first").children)b.classList.toggle("selected",b.textContent===r.name)

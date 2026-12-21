@@ -17,6 +17,7 @@ const GLYPHS := preload("res://assets/ui/illuminations.png")
 const PROMPTS := preload("res://assets/ui/controller_prompts.png")
 const ART := preload("res://assets/ui/hud.png")
 const WINDOW := preload("res://assets/ui/rose_window.png")
+const SIGNET := preload("res://assets/environment/veyr/signet.png")
 const GLASS := preload("res://assets/ui/skill_nodes.png")
 const PARCHMENT := preload("res://assets/ui/cartography.png")
 static var book_font: SystemFont
@@ -81,6 +82,9 @@ func prose(s: String,x,y,w,sz:=11,c:=FAINT) -> void:
 		else: row = candidate
 	text_at(row,x,y,sz,c,-1)
 
+func stamp(i: int,x,y) -> void:
+	part(SIGNET,x-8,y-8,i*16,0,16,16)
+
 func part(tex,x,y,u,v,w,h,tint:=Color.WHITE,scale_by:=1.0) -> void:
 	draw_texture_rect_region(tex,Rect2(roundf(x),roundf(y),w*scale_by,h*scale_by),Rect2(u,v,w,h),tint)
 
@@ -89,7 +93,8 @@ func icon(i: int,x,y,tint:=Color.WHITE) -> void:
 
 func item(key: String,x,y,zoom:=1) -> void:
 	if key=="cudgel":
-		part(preload("res://assets/ui/intake/cudgel.png"),x-12*zoom,y-12*zoom,0,0,24,24,Color.WHITE,float(zoom))
+		if zoom==1: preload("res://scripts/player/soldier/last_baton.gd").icon(self,Vector2(x,y))
+		else: part(preload("res://assets/characters/last_hero/baton.png"),x-11*zoom,y-11*zoom,0,0,22,22,Color.WHITE,float(zoom))
 		return
 	# Keep the original atlas positions stable as new items get their own icons.
 	var i: int = {"flask":12,"brass":13}.get(key,Gear.ITEMS.keys().find(key))

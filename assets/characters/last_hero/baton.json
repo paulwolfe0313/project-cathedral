@@ -1,0 +1,27 @@
+{ "frames": [
+   {
+    "filename": "baton.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 22, "h": 22 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 22, "h": 22 },
+    "sourceSize": { "w": 22, "h": 22 },
+    "duration": 100
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.7-x64",
+  "image": "baton.png",
+  "format": "RGBA8888",
+  "size": { "w": 22, "h": 22 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "equipped", "from": 0, "to": 0, "direction": "forward", "color": "#000000ff" }
+  ],
+  "layers": [
+   { "name": "Worn ash and leather", "opacity": 255, "blendMode": "normal" },
+   { "name": "Diagonal nick", "opacity": 255, "blendMode": "normal" }
+  ]
+ }
+}

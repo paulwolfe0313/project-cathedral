@@ -20,6 +20,11 @@ var slide := false
 var low_slide := false
 var story_locked := false
 var blocked_input := -1
+# Only an axis already in use at the collection handoff waits for recentering.
+var await_neutral := false
+# The caption actions share D-pad left/right with walking. Only the direction
+# that handled the caption is consumed, ending when the button is released.
+var caption_press := ""
 var drink_cancel_enabled := true
 var drink_cancels := 0
 var crossing
@@ -116,6 +121,52 @@ var low_stamina := 0.0
 var recovering := 0.0
 var missed := false
 var hit_stone := false
+var hurt_age := 1.0
+var hurt_side := 1
+var hurt_high := false
+var hurt_low := false
+# Each currently supported form owns one strike. A paid continuation is
+# another action. Object identity is essential for identical combatants.
+var action_id := 0
+var strike_point := Vector2.INF
+var edge_sweep := PackedVector2Array()
+var live_edge := PackedVector2Array()
+var contact_radius := 0.0
+var sample_action := -1
+var last_contact := {}
+
+func _forget_edge() -> void:
+	sample_action = -1
+	live_edge.clear()
+	edge_sweep.clear()
+	strike_point = Vector2.INF
+
+func _edge_sample() -> void:
+	if sample_action!=action_id: _forget_edge()
+	edge_sweep = live_edge
+	var slot: int = $Art.kit.selected[5]
+	if slot==0:
+		var hand: Vector2 = position+$Art.rig.joint($Art.pose,"main_grip")*Vector2(facing,1)
+		live_edge = PackedVector2Array([hand,hand])
+		contact_radius = 4.0
+	else:
+		live_edge = edge()
+		contact_radius = 3.0 if slot==6 else 1.5
+	sample_action = action_id
+
+func melee_contact(foe,bounds: Rect2) -> bool:
+	if health<=0 or foe.hp<=0 or struck.has(foe) or not active_contact() or hit_stone:
+		return false
+	if sample_action!=action_id: _edge_sample()
+	var regions: Array[Rect2] = []
+	for area: Rect2 in foe.hurt_regions():
+		if area.intersects(bounds):
+			regions.append(area.intersection(bounds))
+	if regions.is_empty(): return false
+	var point := Trace.swept_contact(game.room,position-Vector2(0,27),edge_sweep,live_edge,regions,contact_radius)
+	if not point.is_finite(): return false
+	strike_point = point
+	return true
 var swing_heard := false
 var game
 var ladder: Array = []
@@ -196,8 +247,22 @@ func hit(amount: int, direction: int, source: String="strike", at:=Vector2.INF, 
 	_cancel()
 	ladder = []
 	fresh_jump = false
-	velocity = Vector2(direction*177,-141)
-	game.fx.impact(position-Vector2(0,20),Color("ff5645"),taken)
+	if game.physical:
+		hurt_age = 0
+		hurt_side = direction if direction!=0 else -facing
+		var point := at if at.is_finite() else position-Vector2(0,28)
+		hurt_high = point.y<=position.y-39
+		hurt_low = point.y>=position.y-18
+		# Keep soles on stone and preserve existing descent in air. Injury
+		# never gives a jump or refunds the previous swing's cost.
+		# The short check compresses inside the cell. Keep the existing
+		# heavier lateral shove elsewhere so a ledge remains a real risk.
+		var push := 96.0 if source=="cudgel" else 177.0
+		velocity = Vector2(hurt_side*push if game.fx.options.knockback else 0.0,0.0 if is_on_floor() else velocity.y)
+		game.fx.wounded(point,taken,hurt_side)
+	else:
+		velocity = Vector2(direction*177,-141)
+		game.fx.impact(position-Vector2(0,20),Color("ff5645"),taken)
 	if health <= 0:
 		game.die()
 
@@ -209,6 +274,12 @@ func clear_intent() -> void:
 	jump_buffer = 0
 
 func _cancel() -> void:
+	_forget_edge()
+	if tuned:
+		struck.clear()
+		combo = 0
+		heavy = false
+		attack_line = 0
 	if crossing!=null: Footing.abort(self,"interrupted")
 	slide = false
 	_lower_body(false)
@@ -260,7 +331,7 @@ func _select(strong: bool) -> String:
 func _strike(force: float) -> void:
 	heavy = force>0
 	airborne = not is_on_floor()
-	attack_line = int(signf(Input.get_axis("north","south")))
+	attack_line = 0 if await_neutral else int(signf(Input.get_axis("north","south")))
 	var next := _select(heavy)
 	var move: Array = Forms.DATA[next]
 	var paid := clampf((force-.30)/.70,0,1) if next=="heavy" else 0.0
@@ -274,6 +345,8 @@ func _strike(force: float) -> void:
 	recovery = Forms.RECOVERY
 	if stamina<Forms.DATA.cross[1]: exhausted = true
 	form = next
+	action_id += 1
+	_forget_edge()
 	swing_heard = false
 	last_roll = 0
 	combo = 1 if not heavy else 0
@@ -327,6 +400,7 @@ func _attack_step(delta: float) -> void:
 	swing_time = maxf(0,swing_time-delta)
 	swinging = SWING_TIME*swing_time/swing_total
 	if swing_time<=0:
+		_forget_edge()
 		critical = null
 		if heavy and (not game.physical or $Art.kit.selected[5] not in [0,6]):
 			game.sound.one("draw_sword",global_position,-7,.85)
@@ -339,27 +413,38 @@ func _attack_step(delta: float) -> void:
 		swing_heard = true
 		game.foley.cut(self)
 	if not active_contact():
+		_forget_edge()
 		missed = (1.0-swing_time/swing_total>Forms.window(form).y if tuned else swing_time<swing_total*.36) and struck.is_empty()
 		return
 	game.break_seal()
 	var area := blade()
+	if game.physical:
+		if hit_stone: return
+		_edge_sample()
+	var paid_id := action_id
 	for foe in game.foes:
+		if action_id!=paid_id or swing_time<=0 or health<=0: return
 		if foe.hp<=0 or struck.has(foe) or (critical and critical!=foe) or not foe.touched_by(self,area):
 			continue
-		struck[foe] = true
+		struck[foe] = paid_id
 		var damage := swing_damage
 		if form=="plunge" and foe.is_on_floor(): damage = roundi(damage*1.22)
 		var previous_hp: int = foe.hp
 		foe.receive(damage,poise_force,form=="mercy")
 		if foe.hp<previous_hp:
+			last_contact = {"action":paid_id,"strike":0,"form":form,"target":foe.get_instance_id(),
+				"at":strike_point,"amount":previous_hp-foe.hp,"tick":Engine.get_physics_frames()}
 			game.foley.contact(self,foe,previous_hp-foe.hp)
 	if not hit_stone and struck.is_empty():
-		var edge: PackedVector2Array = self.edge()
+		var edge: PackedVector2Array = live_edge if game.physical else self.edge()
 		if edge.size()>1:
 			var hit := Trace.terrain(game.room,position-Vector2(0,24),edge[1])
 			if not hit.is_empty():
 				hit_stone = true
-				if $Art.kit.selected[5]!=6: game.fx.surface(hit,"blade",Vector2(facing,0))
+				if game.physical:
+					game.fx.clatter(hit,facing)
+				elif $Art.kit.selected[5]!=6:
+					game.fx.surface(hit,"blade",Vector2(facing,0))
 				game.foley.impact(game.gear.weapon,hit.surface,hit.at,0,reach/maxf(.1,swing_total*.62),heavy)
 	if game.physical and $Art.kit.selected[5] in [0,6]:
 		# Trap triggers check a rectangle. Restrict it to the fist or ash knot.
@@ -419,6 +504,10 @@ func sip(delta: float) -> void:
 			game.sound.one("heal",global_position)
 
 func place(at: Vector2) -> void:
+	await_neutral = false
+	caption_press = ""
+	hurt_age = 1.0
+	last_contact.clear()
 	fall.reset(self)
 	fall_brace = 0
 	fatal_impact = false
@@ -457,8 +546,20 @@ const TIMERS := ["rolling","invulnerable","hurt","recovery","dropping","jump_buf
 func _physics_process(delta: float) -> void:
 	if not game or not game.playing() or story_locked:
 		return
+	hurt_age = minf(1.0,hurt_age+delta)
 	var axis := Input.get_axis("move_left","move_right")
 	var vertical := Input.get_axis("north","south")
+	if caption_press!="":
+		if not Input.is_action_pressed(caption_press):
+			caption_press = ""
+		elif caption_press=="hush":
+			axis = maxf(axis,0)
+		else:
+			axis = minf(axis,0)
+	if await_neutral:
+		await_neutral = absf(axis)>.05 or absf(vertical)>.05
+		axis = 0
+		vertical = 0
 	var finishing_roll := tuned and rolling>0 and rolling<=delta+.00001
 	for field in TIMERS:
 		set(field,maxf(0,get(field)-delta))

@@ -18,6 +18,7 @@ var silent := false
 var show_panel := true
 var compare := false
 var solo := false
+var joinery
 
 func _ready() -> void:
 	ui.set_script(Vesper)
@@ -53,6 +54,20 @@ func _input(event: InputEvent) -> void:
 	if not event is InputEventKey or not event.pressed: return
 	var code: int = event.keycode
 	if event.echo and code not in [KEY_BRACKETLEFT,KEY_BRACKETRIGHT]: return
+	if code==KEY_J or (joinery and code==KEY_ESCAPE):
+		if joinery:
+			game.process_mode = joinery.restore
+			joinery = null
+		else:
+			joinery = load("res://scenes/tests/veyr_joinery.gd").new()
+			joinery.restore = game.process_mode
+			game.process_mode = Node.PROCESS_MODE_DISABLED
+		get_viewport().set_input_as_handled()
+		return
+	if joinery:
+		joinery.key(code)
+		get_viewport().set_input_as_handled()
+		return
 	if code>=KEY_1 and code<=KEY_8:
 		visit(code-KEY_1)
 		return
@@ -86,11 +101,15 @@ func _input(event: InputEvent) -> void:
 			game.sound.muted.Music = silent
 			game.sound.mix_levels(.7,.55,.8)
 
-func _process(_dt: float) -> void:
+func _process(dt: float) -> void:
+	if joinery: joinery.tick(dt)
 	if game.room.world!=world: world = game.room.world
 	ui.queue_redraw()
 
 func display() -> void:
+	if joinery:
+		joinery.draw(ui)
+		return
 	if not show_panel or not is_instance_valid(world): return
 	ui.panel(8,7,218,94)
 	ui.text_at("ENVIRONMENT   /   %02d"%[index+1],21,27,10,ui.GOLD,-1)
@@ -99,4 +118,4 @@ func display() -> void:
 	ui.text_at("C   "+NAMES[selected]+"   [  %.1f  ]"%world.get(OPTIONS[selected]),20,84,11,ui.IV,-1)
 	ui.box(0,317,640,43,Color("080a14ed"))
 	ui.text_at("1–8  Rooms     A/D  Walk     Space  Jump     Z  Weather     G  Wind     H  Tide     L  Reduce lightning",320,334,11,ui.IV)
-	ui.text_at("B  Effects "+("off" if compare else "on")+"    P  Parallax    O  Solo ambience    M  Music    Tab  Hide panel    Esc  Exit",320,350,11,ui.GOLD)
+	ui.text_at("B  Effects "+("off" if compare else "on")+"    P  Parallax    O  Solo     M  Music     Tab  Hide    J  Joinery    Esc  Exit",320,350,11,ui.GOLD)

@@ -1,6 +1,7 @@
 extends RefCounted
 # All cuts are native. Portals register on the foot plane, not at the top of their arch.
 const WORKS = preload("res://assets/environment/veyr/carving.png")
+const DETAILS = preload("res://assets/environment/veyr/traces.png")
 const GATES = preload("res://assets/environment/veyr/passages.png")
 const CITY = preload("res://assets/environment/veyr/ring.png")
 const STREET = preload("res://scripts/veyr/street.gd")
@@ -69,7 +70,7 @@ static func vista(n,origin:Vector2,tint:Color,quiet:bool) -> void:
 
 static func worker(n: Node2D,x:int,y:int,idx:int,phase:float) -> void:
 	var frame := posmod(floori(phase),8)
-	n.draw_texture_rect_region(CREW,Rect2(x-32,y-55,64,64),Rect2(frame*192+idx*64,0,64,64),Color("898699"))
+	n.draw_texture_rect_region(CREW,Rect2(x-32,y-55,64,64),Rect2(frame*192+idx*64,0,64,64),Color("ccbcc5"))
 
 static func rear(n,intake:bool,quiet:bool) -> void:
 	var v: Vector2 = n.view
@@ -78,11 +79,34 @@ static func rear(n,intake:bool,quiet:bool) -> void:
 	# Anchor every visible tower in world space. Damp the shafts behind combat.
 	if intake and v.y<444:
 		if bounds.position.x<752: vista(n,Vector2(9,40),Color("78748f"),quiet)
-		if bounds.end.x>710 and bounds.position.x<1420: vista(n,Vector2(730,60),Color("676783"),quiet)
-		if bounds.end.x>1500: vista(n,Vector2(1478,49),Color("bf9c9b"),quiet)
+		if bounds.end.x>710 and bounds.position.x<1420:
+			# The inner opening reads along the adjoining run of the outer wall.
+			# Keep the sun in the service arch. A pier closes the return joint
+			# between the left reach of roofs and the high court.
+			var haze := Color("786f83")
+			vista(n,Vector2(730,60),haze,quiet)
+			n.draw_texture_rect_region(CITY,Rect2(960,60,145,290),Rect2(142,0,145,290),haze)
+			for y in range(59,371,56):
+				place(n,"STN",10,1106,y,Color("514656"))
+			place(n,"ARC",8,1106,113,Color("6c6174"))
+			place(n,"DEP",10,1106,185,Color("806f70"))
+			place(n,"DEP",4,1061,236,DARK)
+			place(n,"DEP",4,1005,236,DARK)
+		if bounds.end.x>1500:
+			# Only one sun. Frame the Rose, the tower and the crane together as the
+			# service arch clears, then drift into the high wall at the last stair.
+			var pale := Color("ba9896")
+			var at := Vector2(1268,54)
+			n.draw_texture_rect_region(CITY,Rect2(1468,54,440,360),Rect2(200,0,440,360),pale)
+			STREET.vista(n,at,pale,quiet)
+			n.draw_texture_rect_region(CITY,Rect2(1908,54,260,360),Rect2(0,0,260,360),Color("6c6077"))
 	elif not intake and v.y<382:
 		if bounds.position.x<208: vista(n,Vector2(-378,-55),Color("7b7d93"),quiet)
-		if bounds.end.x>230: vista(n,Vector2(148,-18),Color("948789"),quiet)
+		if bounds.end.x>230: vista(n,Vector2(148,-18),Color("796c80"),quiet)
+	if not intake and bounds.end.x>766:
+		for x in range(816,1360,56):
+			for y in [114,170,226,282,338]:
+				place(n,"DEP",3,x,y,DARK)
 	var y0 := 376 if intake else 310
 	if bounds.end.y>y0:
 		var low := clampi(int(v.x/56.)-1,-1,39)
@@ -98,12 +122,57 @@ static func rear(n,intake:bool,quiet:bool) -> void:
 				if y<bounds.position.y or y>bounds.end.y: continue
 				place(n,"STN",10,x+24,y,Color("626679"))
 	if intake and bounds.intersects(Rect2(953,120,430,485)):
-		for j in 3:
-			place(n,"DEP",1,1040+j*108,357,DARK)
-			place(n,"DEP",2,1120+j*78,347,DARK)
+		for j in 5:
+			place(n,"DEP",1,1038+j*56,367,Color("585778"))
 		for x in [1043,1198,1247]:
+			n._chain(x,0,214+(x%48),false,0,DARK)
 			place(n,"DEP",8,x,257+(x%48),SMOKE)
 		if not quiet:
 			var lantern := Vector2(roundf(1184+112*sin(n.t*.39)),332)
 			n._fire(lantern,66,.31)
 			place(n,"DEP",10,int(lantern.x),345,SMOKE)
+
+static func prop(n: CanvasItem,room: int,id: int,x: int,y: int,tint:=Color.WHITE) -> void:
+	n.draw_texture_rect_region(DETAILS,Rect2(x-48,y-60,96,64),Rect2((room-1)*96,(id-1)*64,96,64),tint)
+
+# Called by each wing's view. These spring, shoe and leaf travels are cosmetic.
+# The existing interaction runner still owns the key, collision and saved flags.
+var progress: Dictionary = {}
+var denied := 0.
+var denied_at := Vector2.ZERO
+
+func update(g,dt: float) -> void:
+	denied = maxf(denied-dt,0)
+	if Input.is_action_just_pressed("use") and g.playing() and g.hero:
+		denied_at = g.hero.position
+		denied = .19
+	for id in ["bolt","hatch","freight","shortcut"]:
+		var target := float(g.second.has(id))
+		if not progress.has(id): progress[id] = target
+		progress[id] = move_toward(progress[id],target,dt*4.5)
+
+func state(id:String,persisted: bool) -> float:
+	return progress.get(id,float(persisted))
+
+func stop(n: CanvasItem,x:int,y:int,part:=2) -> void:
+	var near := denied>0.0 and denied_at.distance_to(Vector2(x,y))<57
+	var offset := roundi(2.5*sin(denied*44)) if near else 0
+	fit(n,part,x,y+offset)
+
+static func nave(n: Node2D) -> void:
+	# Through the existing high western light, beyond the first ladder.
+	# Only reveal the receding return. The district's Rose keeps its own sun.
+	for j in 16:
+		var top := absi(j-8)*3
+		var extent := Vector2(4,89-top)
+		n.draw_texture_rect_region(CITY,Rect2(Vector2(277+4*j,276+top),extent),
+			Rect2(Vector2(241+4*j,63+top),extent),Color("8d8999"))
+	for x in [277,298,319,339]:
+		var top := 276+roundi(absf(x-309)*.75)
+		n.draw_rect(Rect2(x,top,2,366-top),Color("161624"))
+		n.draw_line(Vector2(x,top),Vector2(x,365),Color("62535a"))
+	for y in [320,356,364]: n.draw_rect(Rect2(276,y,66,2),Color("151621"))
+	door(n,16,550,500,1,true,Color("e5d8cf"))
+	prop(n,5,1,550,435,SMOKE)
+	prop(n,1,3,541,501,SMOKE)
+	place(n,"ARC",10,550,500)

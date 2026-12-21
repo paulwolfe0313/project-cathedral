@@ -89,3 +89,26 @@ static func contact(room,origin: Vector2,edge: PackedVector2Array,area: Rect2,ra
 	var pt := edge[0]+delta*u
 	var inside := pt.clamp(area.position,area.end)
 	return clear(room,origin,inside) and clear(room,edge[0],pt)
+
+# Segment motion between consecutive *live* samples only. No extrapolation
+# beyond the actual endpoints. Bound interpolation to half a collision
+# diameter, testing terrain through the contact, not beyond the target.
+static func swept_contact(room, origin: Vector2, previous: PackedVector2Array, edge: PackedVector2Array, areas: Array, radius: float) -> Vector2:
+	if edge.size()!=2 or areas.is_empty(): return Vector2.INF
+	var old := previous if previous.size()==2 else edge
+	var distance := maxf(old[0].distance_to(edge[0]),old[1].distance_to(edge[1]))
+	var steps := maxi(1,ceili(distance/maxf(1.0,radius)))
+	# A room change or warp cannot project a strike across the map.
+	if steps>72: steps = 1
+	for i in range(1,steps+1):
+		var t := float(i)/steps
+		var a := old[0].lerp(edge[0],t)
+		var d := old[1].lerp(edge[1],t)-a
+		for box: Rect2 in areas:
+			var u := entry(a,d,box.grow(radius))
+			if u>1: continue
+			var candidate := a+d*u
+			var at := candidate.clamp(box.position,box.end)
+			if clear(room,origin,at) and clear(room,a,candidate):
+				return at
+	return Vector2.INF

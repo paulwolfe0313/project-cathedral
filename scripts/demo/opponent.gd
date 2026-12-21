@@ -93,6 +93,16 @@ var shift_dir := 1
 var resistance := .54
 var punish_scale := 1.28
 var brace_time := .31
+var swing_epoch := 0
+var sweep_edge := PackedVector2Array()
+var impact_point := Vector2.INF
+var reaction := ""
+var shrug := 0.0
+
+func _drop_contact() -> void:
+	swing_epoch += 1
+	sweep_edge.clear()
+	impact_point = Vector2.INF
 
 func can_critical(p) -> bool:
 	if not susceptible or hp<=0 or intangible() or state in ["intro","dormant"] or not p.is_on_floor(): return false
@@ -124,6 +134,9 @@ func seek_lane() -> void:
 
 func setup(session, key: String, row: Array) -> void:
 	game = session
+	# The existing controller resolves paid actions before incoming checks,
+	# independently of child order. Already accepted hits stay committed.
+	if session.physical: process_physics_priority = 1
 	uid = key
 	kind = row[0]
 	base = STATS[kind]
@@ -205,6 +218,7 @@ func hurtbox() -> Rect2:
 	return outer
 
 func touched_by(player,bounds: Rect2) -> bool:
+	if game.physical and player.active_contact(): return player.melee_contact(self,bounds)
 	if absf(player.position.x-position.x)>bounds.size.x+size_px.x+45: return false
 	var edge: PackedVector2Array = player.edge()
 	for zone in hurt_regions():
@@ -220,6 +234,7 @@ func _clear(a: Vector2,b: Vector2) -> bool:
 	return Trace.clear(game.room,a,b)
 
 func change_state(next: String, seconds: float) -> void:
+	if state=="strike" or next=="strike": _drop_contact()
 	if game and is_inside_tree() and state!=next: game.foley.enemy(self,next)
 	state = next
 	timer = seconds
@@ -266,6 +281,9 @@ func receive(amount: int, force: float, execution:=false) -> void:
 		_engage()
 	var back: bool = (game.hero.position.x-position.x)*face<0
 	var armor := armored()
+	var blocked := not execution and kind=="guardian" and not back and amount<maximum
+	var planted := braced() or boss or (kind=="watchman" and move=="overhead" and state in ["tell","strike"] and timer<.32)
+	var accepted := hp
 	if not execution and kind=="guardian" and amount<maximum:
 		amount = roundi(amount*(1.35 if back else .68))
 	if kind=="halberdier" and absf(position.x-game.hero.position.x)<48:
@@ -274,12 +292,16 @@ func receive(amount: int, force: float, execution:=false) -> void:
 		amount = roundi(amount*1.3)
 	hp = maxi(0,hp-amount)
 	if hp>0 and kind!="watchman": game.sound.one(kind+"_pain",global_position)
-	blink = 0.115 if game.fx.options.reaction else 0.0
+	blink = 0.115 if game.fx.options.reaction and not game.physical else 0.0
 	var where := position-Vector2(0,size_px.y*.61)
-	game.fx.impact(where,Color("ffe9b4") if execution else Color("ffcb70"),amount,2 if execution else int(force>=2.0))
-	game.fx.emit("armor" if armor else ("magic" if kind in ["sister","wraith"] else "blood"),where,-face)
+	reaction = "block" if blocked else ("resist" if planted else "hurt")
+	if not game.physical:
+		game.fx.impact(where,Color("ffe9b4") if execution else Color("ffcb70"),amount,2 if execution else int(force>=2.0))
+		game.fx.emit("armor" if armor else ("magic" if kind in ["sister","wraith"] else "blood"),where,-face)
+	elif game.hero.active_contact() and game.hero.struck.has(self) and game.hero.strike_point.is_finite():
+		where = game.hero.strike_point
 	if execution:
-		game.fx.emit("critical",where,-face)
+		if not game.physical: game.fx.emit("critical",where,-face)
 		opening = 0
 	elif break_lock<=0 and state not in ["stun","transform","intro"]:
 		var weight := resistance if braced() else (punish_scale if state=="recover" else 1.0)
@@ -289,18 +311,37 @@ func receive(amount: int, force: float, execution:=false) -> void:
 	point = game.hero.position.x
 	memory = 2.1
 	if hp==0:
+		reaction = "critical" if execution else "down"
+		_drop_contact()
 		change_state("dead",1.0 if boss else .72)
-		game.fx.emit("death",where,face)
+		if not game.physical: game.fx.emit("death",where,face)
 		game.defeated(self)
 	elif execution or (poise<=0 and break_lock<=0 and state not in ["stun","transform","intro"]):
 		guard_break = true
 		opening = stagger_span*.85 if susceptible and not execution else 0.0
 		break_lock = stagger_span+.6
-		game.fx.emit("break",where,face)
+		reaction = "critical" if execution else "break"
+		_drop_contact()
+		if not game.physical: game.fx.emit("break",where,face)
 		change_state("stun",stagger_span if not execution else .52)
 		velocity.x = signf(position.x-game.hero.position.x)*(86 if execution else 40) if game.fx.options.knockback else 0.0
 	elif state=="dormant":
 		change_state("intro",.48)
+	elif game.physical and state in ["tell","strike"]:
+		if planted or blocked:
+			shrug = .167
+		else:
+			# Cancel the one exposed check, no free critical or timer refresh.
+			_drop_contact()
+			guard_break = false
+			landed = true
+			volley = true
+			velocity.x = signf(position.x-game.hero.position.x)*36 if game.fx.options.knockback else 0.0
+			change_state("stun",.18)
+	if game.physical:
+		if reaction=="block":
+			where.x = position.x+face*size_px.x*.5
+		game.fx.confirm(self,accepted-hp,reaction,where)
 
 func _engage() -> void:
 	active = true
@@ -414,6 +455,9 @@ func has_contact(target: Rect2) -> bool:
 		return false
 	if not motion.active:
 		return false
+	if game.physical:
+		impact_point = Trace.swept_contact(game.room,position-Vector2(0,22),sweep_edge,attack_edge(),[target],contact_radius())
+		return impact_point.is_finite()
 	return Trace.contact(game.room,position-Vector2(0,22),attack_edge(),target,contact_radius())
 
 func _strike() -> float:
@@ -618,6 +662,7 @@ func _physics_process(delta: float) -> void:
 	blessed -= delta
 	memory -= delta
 	blink = maxf(0,blink-delta)
+	shrug = maxf(0.0,shrug-delta)
 	decay -= delta
 	opening = maxf(0,opening-delta)
 	rethink -= delta

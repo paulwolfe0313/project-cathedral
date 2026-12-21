@@ -1,6 +1,18 @@
-# Recording and playback for The Held Sea
+# Recording and playback for Project Cathedral
 
-## The Second Count · current scope
+## 4D.5 · The Last Prisoner
+
+[Offline plan](../tools/audio/prisoner.json) · [Cue inventory](../reviews/held_sea/4d5/audio/sound_log.json) · [Listening notes](LAST_PRISONER_PROOF.md)
+
+Run `python -I -B tools/audio/plan_prisoner.py` for the local comparison only. The queue has 31 new effects and six carried forward, estimated at 953 credits together, plus six unpriced spoken lines. The owner authorized necessary 4D.5 work. No provider calls were made. The protected credential and archive were missing. Reconcile private receipts before submitting anything. Use original or approved voices only. The campaign already plays existing local cues with captions.
+
+## 4D.4 · Veyr
+
+User authorization covers available allowance and prepaid credits for 4D.4 only, with no separate purchase, subscription change or overage. No provider activity occurred in this run. The protected credential, raw archive and both private ledgers were absent. The balance is unknown. Do not infer it from any earlier phase. Keep the established safety checks. Resume at IDL-11 after reconciling the private receipts and in-flight jobs against real account access.
+
+The [offline planner](../tools/audio/plan_veyr.py) uses the [Veyr recording brief](../tools/audio/veyr.json) with the existing job and duplicate checks. The [queue](../reviews/held_sea/4d4/queue.json) estimates 9,320 credits for 59 jobs excluding 17 unpriced speech lines. Fourteen earlier requests are included once. No takes were generated or approved. The live title and Yard use local substitutions. Mara and Rusk remain captioned. Review the [sound log](../reviews/held_sea/4d4/sound_log.json), [listening reel](../reviews/held_sea/4d4/listen.wav), [cast timing](../reviews/held_sea/4d4/cast/signals.json) and [production handoff](veyr/HANDOFF.md). Keep generation out of the game.
+
+## The Second Count · 4D.3 archive
 
 The 4D.3 allowance is capped at 4,376 credits across effects, score and speech. No requests, reservations, imported takes or charges in this phase. An offline readiness check found no usable protected credential or complete private archive and ledgers. No TLS generation check was made. The historical budgets below are closed. Do not spend against them.
 

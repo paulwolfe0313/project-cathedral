@@ -98,11 +98,20 @@ func _physics_process(dt: float) -> void:
 	if not g or not g.playing(): return
 	clock += dt
 	if g.second.has("sluice") and sluice<1:
+		var old := sluice
 		sluice = minf(1,sluice+dt*.38)
+		if zone=="cistern":
+			if old<.36 and sluice>=.36: g.sound.one("chain",Vector2(902,344),-5,.84)
+			if sluice==1.0: g.sound.one("lock",Vector2(902,344),-3,.75)
 	if g.second.has("stair"): stair = minf(1,stair+dt*.89)
 	if zone=="ropewalk":
 		# Dwell briefly flush with both edges, without a discontinuity at reversal.
 		var phase := absf(fposmod(clock,CYCLE)-CYCLE*.5)
+		var prior := absf(fposmod(clock-dt,CYCLE)-CYCLE*.5)
+		if (prior<=DWELL and phase>DWELL) or (prior>=CYCLE*.5-DWELL and phase<CYCLE*.5-DWELL):
+			g.sound.one("rope",deck_point,-7,.86)
+		if (prior>DWELL and phase<=DWELL) or (prior<CYCLE*.5-DWELL and phase>=CYCLE*.5-DWELL):
+			g.sound.one("wood",deck_point,-4,.71)
 		deck_point.x = lerpf(637,453,smoothstep(DWELL,CYCLE*.5-DWELL,phase))
 		deck.position = deck_point
 		if pebble<0 and g.hero.position.x<355: pebble = 0

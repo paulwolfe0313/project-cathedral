@@ -18,6 +18,7 @@ const CUES := {
 	"knock":["wood",.79,6],"answer":["wood",.75,5],"rim":["ring",1.29,-2],
 	"palm":["leather",.74,2],"bead":["metal",1.34,-4],"vent":["shutter",.82,-2],"counterweight":["crash",.71,-4]
 }
+var last
 var game
 var p
 var watch
@@ -67,8 +68,11 @@ func remember(id: String) -> void:
 func mount(g) -> void:
 	game = g
 	p = g.hero
+	if game.flags.has("last.revision"):
+		last = preload("res://scripts/last/collection.gd").new()
+		add_child(last)
 	words.install(self)
-	if has("keys") or game.second.has("drawer"):
+	if game.second.has("drawer") or (not last and has("keys")):
 		shift = 1
 		slack = 1
 		pull = 1
@@ -81,7 +85,7 @@ func mount(g) -> void:
 		mara_pos = Vector2(982,920)
 		mara_face = -1
 		remember("shutter")
-	if not has("keys"):
+	if not last and not has("keys"):
 		block("back",861,302)
 		block("bolt",975,302)
 	if not has("bridge"):
@@ -90,11 +94,8 @@ func mount(g) -> void:
 	else: deck()
 	if not has("gate"): block("gate",1500,302)
 	if not has("pass"): block("east",1940,920)
-	if not has("dead"):
-		watch = Watch.new()
-		game.room.add_child(watch)
-		watch.setup(game)
-		game.foes.append(watch)
+	if last: last.mount(self)
+	if not has("dead") and (not last or has("service")): add_watch()
 	wing = Wing.new()
 	add_child(wing)
 	wing.mount(self)
@@ -102,6 +103,13 @@ func mount(g) -> void:
 	grating.z_index = 2
 	grating.draw.connect(draw_drain)
 	old_sector = int(game.survey.get("intake",0))
+
+func add_watch() -> void:
+	if watch or has("dead"): return
+	watch = Watch.new()
+	game.room.add_child(watch)
+	watch.setup(game)
+	game.foes.append(watch)
 
 func block(id: String,x: int,y: int) -> void:
 	var body := StaticBody2D.new()
@@ -129,6 +137,11 @@ func deck() -> void:
 
 func frame(target: Vector2) -> Vector2:
 	# On the landings, look past the player to the matching keystone.
+	if last and p.position.x<1020 and p.position.y<390:
+		var lock := smoothstep(699,802,p.position.x)
+		target.x = lerpf(target.x,858.0,lock)
+		target.y += lock*18
+		return target
 	if p.position.y<360:
 		var amount := smoothstep(742,918,p.position.x)*(1.0-smoothstep(1410,1590,p.position.x))
 		var across := 1108.0
@@ -183,15 +196,19 @@ func near(at: Vector2) -> String:
 	if busy(): return ""
 	if has("dead") and not has("pass") and at.distance_to(pass_pos)<45: return "pass"
 	var c = game.second
-	if not has("keys") and at.y<345:
+	if last and at.y<345 and at.x<1040:
+		var focus: String = last.near(at)
+		if focus!="normal": return focus
+	if not last and not has("keys") and at.y<345:
 		if at.x<906: return ""
 		if c.has("keyring"): return "unlock"
 		return "keys" if c.has("drawer") else "drawer"
+	if last and at.y<344 and at.x<779 and not has("service"): return ""
 	if at.y<344 and at.x<867 and at.x>779 and not has("mara") and c.has("proof") and not c.has("told"): return "confide"
 	if at.y<335 and at.x>873 and at.x<918 and has("keys"):
 		if has("bridge") and (c.has("tally") or c.has("hatch") or c.has("seen_hatch")): return "archive"
 		return "patch"
-	if at.y<340 and at.x>=918 and at.x<951 and has("keys"): return "slip"
+	if not last and at.y<340 and at.x>=918 and at.x<951 and has("keys"): return "slip"
 	if at.y<340 and absf(at.x-1446)<31 and has("bridge"): return "office"
 	if at.y>902 and has("bridge"):
 		if absf(at.x-1150)<39: return "cistern"
@@ -200,6 +217,7 @@ func near(at: Vector2) -> String:
 	var best := 40.0
 	var choice := ""
 	for key in PLACES:
+		if last and key in ["keys","cudgel"]: continue
 		var d := at.distance_to(PLACES[key])
 		if key=="keys" and not has("keys"): d -= 23
 		if key=="gate" and not has("gate") and d<=35: d -= 32
@@ -229,6 +247,9 @@ func near(at: Vector2) -> String:
 
 func prompt(id: String) -> String:
 	match id:
+		"search": return "Take baton and keys"
+		"service": return "Turn the service key"
+		"fragment": return "Free the wedged drawer"
 		"drawer": return "Pull the ration drawer"
 		"unlock": return "Turn the key in the bolt"
 		"keys": return "Take Edrin’s keys"
@@ -242,7 +263,7 @@ func prompt(id: String) -> String:
 		"shelf":
 			if not game.second.has("sluice"): return "Look through the dust screen"
 			if not game.second.has("stash"): return "Unwrap the dry shelf purse"
-			return "Crawl down to the cistern" if game.second.has("shortcut") else "Unlatch the maintenance grille"
+			return "Crawl down to the foundry" if game.second.has("shortcut") else "Unlatch the maintenance grille"
 		"witness": return "Rest at the Witness Seal" if has("bound") else "Leave your mark"
 		"nave": return "Service passage   ·   Hollow Nave" if has("bridge") else "Service passage   ·   Bridge raised"
 		"shutter": return "Speak to Mara" if has("shutter") else "Look through the slats"
@@ -273,6 +294,12 @@ func begin(id: String,duration: float,pose: String="",target:=0.0) -> void:
 
 func use(id: String) -> void:
 	if busy() or not p.is_on_floor() or danger(): return
+	if last:
+		if id in ["drawer","unlock","keys","cudgel"]: return
+		if id in ["search","service","fragment"]:
+			last.use(id)
+			return
+		if not has("keys"): return
 	match id:
 		"drawer":
 			if has("keys") or game.second.has("drawer"): return
@@ -308,7 +335,7 @@ func use(id: String) -> void:
 			if not game.second.has("sluice"): words.read("shelf")
 			elif not game.second.has("stash"):
 				game.brass += 16
-				game.second.earn("stash","coin","Dry shelf   ·   16 brass")
+				game.second.earn("stash","coin","Linen shelf   ·   16 brass")
 			elif not game.second.has("shortcut"): game.second.earn("shortcut","lock","Maintenance grille unlatched")
 			else: game.second.go("cistern","shortcut")
 		"mara","gate":
@@ -346,6 +373,7 @@ func rest() -> void:
 func finish() -> void:
 	var id := action
 	action = ""
+	if last: last.commit(id)
 	match id:
 		"drawer":
 			game.second.remember("drawer")
@@ -353,6 +381,7 @@ func finish() -> void:
 		"keys":
 			game.second.remember("keyring")
 		"unlock":
+			cue("chain",p.position)
 			release("back")
 			release("bolt")
 			remember("keys")
@@ -365,6 +394,7 @@ func finish() -> void:
 			for n in range(1,13): waypoints.append(Vector2(681-45*n,roundi(302+51.5*n)))
 			waypoints.append(Vector2(982,920))
 		"gate":
+			cue("lock",p.position)
 			remember("gate")
 			release("gate")
 		"cudgel":
@@ -415,6 +445,7 @@ func animate(dt: float) -> void:
 	var before := phase
 	phase += dt
 	var t := minf(1,phase/phase_total)
+	if last: last.animate(action,t,before)
 	match action:
 		"drawer":
 			p.position.x = move_toward(p.position.x,939,166*dt)
@@ -428,6 +459,7 @@ func animate(dt: float) -> void:
 		"unlock":
 			p.position.x = move_toward(p.position.x,939,125*dt)
 			door = .57+.43*t
+			if before<.13 and phase>=.13: game.sound.one("metal",p.position,-7,1.26)
 			if before<.29 and phase>=.29: cue("lock",p.position)
 		"cudgel","vial","locker","wages":
 			var x: float = PLACES[action].x-21*p.facing
@@ -446,6 +478,7 @@ func animate(dt: float) -> void:
 		"winch":
 			bridge = t
 			if before<.48 and phase>=.48: cue("gear",p.position)
+			if before<1.43 and phase>=1.43: cue("chain",p.position)
 			if before<2.43 and phase>=2.43: cue("counterweight",p.position)
 	if t>=1: finish()
 
@@ -507,11 +540,14 @@ func practice(dt: float) -> void:
 func _physics_process(dt: float) -> void:
 	if not game.playing(): return
 	clock += dt
-	if shift<1.0 and (clock>6.4 or p.position.x>933 or action=="drawer" or shift>0):
+	if last: last.refresh()
+	if not last and shift<1.0 and (clock>6.4 or p.position.x>933 or action=="drawer" or shift>0):
 		if shift==0: cue("gear",Vector2(973,207))
 		shift = minf(1.,shift+dt*(3.6 if action=="drawer" else 1.15))
-		if shift==1: game.second.sound("slack",p.position)
-	if shift>.45 and slack<1:
+		if shift==1:
+			game.second.sound("slack",p.position)
+			words.caption("The chain catches",1.15)
+	if not last and shift>.45 and slack<1:
 		slack = minf(1.,slack+dt*(5.5 if action=="drawer" else 2.))
 		if slack==1 and not busy() and not has("keys"): words.read("now")
 	if has("bridge") and not game.second.has("knocks") and p.position.y<330 and p.position.x<1170:
@@ -526,8 +562,8 @@ func _physics_process(dt: float) -> void:
 	practice(dt)
 	var prev := count
 	count = fposmod(clock,30)
-	if prev<.8 and count>=.8: game.sound.one("bell",null,-8,.82)
-	if prev<3 and count>=3:
+	if prev<.8 and count>=.8 and (not last or has("service")): game.sound.one("bell",null,-8,.82)
+	if prev<3 and count>=3 and (not last or has("service")):
 		game.sound.one("gear",Vector2(673,880),-8,.79)
 		words.caption("The press turns under the floor",1.8)
 	if prev<5.5 and count>=5.5: cue("canvas",Vector2(674,850))
@@ -535,7 +571,7 @@ func _physics_process(dt: float) -> void:
 	water = move_toward(water,surge*(.48 if has("drawn") else 1.0),dt*.54)
 	if watch: tally = watch.tally
 	if floori(clock/4.7)!=floori((clock-dt)/4.7): game.sound.one("chain",null,-11,.88)
-	if not waypoints.is_empty():
+	if not waypoints.is_empty() and (not last or has("service") or mara_pos.x>774):
 		mara_walk = true
 		var dest: Vector2 = waypoints.front()
 		mara_face = 1 if dest.x>mara_pos.x else -1

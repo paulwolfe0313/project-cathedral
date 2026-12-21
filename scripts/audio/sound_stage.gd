@@ -197,9 +197,10 @@ func stop_all() -> void:
 		b.key = ""
 		b.weight = 0.0
 
-func ambience(event: String, seconds:=.7, pitch:=1.0) -> void:
+func ambience(event: String, seconds:=.7, pitch:=1.0,trim_db:=0.0) -> void:
 	# Reversing a fade resumes the same decoder, including a rapid return through a door.
 	var key := "" if event.is_empty() else event+"@"+str(pitch)
+	if trim_db!=0.0 and not key.is_empty(): key += "@"+str(trim_db)
 	if key==current_bed: return
 	fade_time = maxf(.01,seconds)
 	current_bed = key
@@ -212,7 +213,7 @@ func ambience(event: String, seconds:=.7, pitch:=1.0) -> void:
 	var row: Dictionary = library.entries[event]
 	next.key = key
 	next.weight = 0.0
-	next.gain = row.get("gain",0.0)
+	next.gain = row.get("gain",0.0)+trim_db
 	next.player.stream = Library.with_loop(clip,true)
 	next.player.bus = row.bus
 	next.player.pitch_scale = clampf(pitch,.25,3.0)

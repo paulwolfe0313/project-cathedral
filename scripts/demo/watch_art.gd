@@ -86,6 +86,18 @@ func _draw() -> void:
 		box(-15,p.y-9,30.0*f.hp/f.maximum,1,hot)
 	draw_set_transform(Vector2.ZERO,0,Vector2(f.face,1))
 	f.motion.paint(self)
+	if f.shrug>0 and f.state in ["tell","strike"] and f.hp>0 and sparks and f.game.fx.options.reaction:
+		# Keep the arm and weapon on the active cel. A cropped shoulder
+		# plate slips a pixel away from contact and settles back.
+		var cursor = f.motion
+		var nudge := -roundf(sin(f.shrug/.167*PI)*1.7)
+		var fold := Rect2((cursor.heart-Vector2(9,11)).round(),Vector2(12,7))
+		var cut := Rect2(fold.position+cursor.anchor,fold.size)
+		cut = cut.intersection(Rect2(Vector2.ZERO,cursor.cell.size))
+		if cut.has_area():
+			var to := Rect2(cut.position-cursor.anchor+Vector2(nudge,0),cut.size)
+			cut.position += cursor.cell.position
+			draw_texture_rect_region(cursor.data.texture,to,cut)
 	if f.phase==2 and f.hp>0 and f.state!="transform":
 		var data: Dictionary = f.motion.data
 		var crown: Dictionary = data.tags.crown

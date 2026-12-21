@@ -1,6 +1,6 @@
 extends "res://tests/demo_harness.gd"
 const Ledger = preload("res://scripts/demo/chronicle.gd")
-const LAB := "res://reviews/held_sea/4d4/saves/"
+const LAB := "res://reviews/held_sea/4d5/legacy/"
 var path: String
 var step := 0
 

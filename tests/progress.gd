@@ -36,6 +36,8 @@ func run() -> void:
 	await tap("accept")
 	check(g.mode=="settings" and not g.settings[0],"settings and skip unavailable Continue")
 	await tap("cancel")
+	check(g.mode=="title" and g.cursor==2,"Settings keeps title focus")
+	await pad(JOY_BUTTON_DPAD_UP)
 	await pad(JOY_BUTTON_A)
 	check(g.mode=="play" and p.is_on_floor() and g.level()==1 and g.points()==0 and FileAccess.file_exists(path),"Xbox A starts a new journey without a buffered jump")
 	await pad(JOY_BUTTON_RIGHT_SHOULDER)

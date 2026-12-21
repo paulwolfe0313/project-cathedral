@@ -1,6 +1,10 @@
-# The Held Sea | Playtest
+# Project Cathedral | Playtest
 
-> **Play 4D.3 first** · Follow [the five-minute sampler or the full route](SECOND_COUNT.md). For an unbiased first visit, start with `-- --trial --intake` and choose New Game before viewing [the recordings](../reviews/held_sea/4d3/index.html). Note when the drawer becomes legible without a hint, the question the officer leaves you with, whether you can repeat a pin deliberately and whether you find two different reasons to return. Record actual retry time, controller comfort, fall audibility, stereo balance and missed cues.
+> **Start with 4D.5** · [The Last Prisoner](LAST_PRISONER.md). Run the isolated command. Try a first punch, a late punch, then a roll through the guard and a counter. Search, unlock the west grille, use the baton on the post and return after the bridge. Record any misleading tell or unreadable contact with the input device and window size.
+
+> **Earlier 4D.4 route** · [Safe no-save commands, controls and five-minute route](veyr/HANDOFF.md). For a blind visit choose New Game before opening the [private review](../reviews/held_sea/4d4/index.html). Identify the closed wall, the laborers, the free end of the key and the hand in the press. Repeat a pin with sound off. Check the laundry lift, covered shelf, second return and restored gate. Record recognition time, controller type and audio device. Use [Cast](VEYR_CAST.md) separately. The notes below use earlier room names.
+
+> **4D.3 archive** · Follow [the five-minute sampler or the full route](SECOND_COUNT.md). For an unbiased first visit, start with `-- --trial --intake` and choose New Game before viewing [the recordings](../reviews/held_sea/4d3/index.html). Note when the drawer becomes legible without a hint, the question the officer leaves you with, whether you can repeat a pin deliberately and whether you find two different reasons to return. Record actual retry time, controller comfort, fall audibility, stereo balance and missed cues.
 
 > **4D.2** · [The Ninth Intake](PRISON_OPENING.md) is the New Game opening. For a safe run use `-- --trial --intake` or F6 on [Ninth Intake](../scenes/tests/ninth_intake.tscn). Add `--intake-slot` to the command-line trial to test Continue on a separate local character. Normal F5 uses your personal slot.
 

@@ -6,7 +6,7 @@ const PERKS := ["+9 maximum health","+7 stamina and +2 recovery / sec","+3 weapo
 
 # Slot, label, lore, damage or defense, speed, attack reach.
 const ITEMS := {
-	"blade":["weapon","Keeper's Blade","The plain steel of a flood officer. Balanced.",20,1.0,60],
+	"blade":["weapon","Keeper's Blade","The plain steel of a gate officer. Balanced.",20,1.0,60],
 	"knife":["weapon","Tally Knife","One notch for each debt. Swift and close.",14,1.57,47],
 	"great":["weapon","Greatsword of the Gate","A lock beam sharpened along one edge.",35,0.73,81],
 	"shears":["weapon","Wick Shears","Pell's final offering. Heavy cuts sear fiercely.",32,1.09,73],
@@ -18,7 +18,7 @@ const ITEMS := {
 	"key":["key","Foundry Key","A crown of five teeth. Opens the Nave's east gate.",0,0,0],
 	"tonic":["use","Sunwax","Consume to refill all healing flasks.",0,0,0],
 	"draught":["use","Brightwater","Drink to restore full health.",0,0,0],
-	"cudgel":["weapon","Warden’s Cudgel","Worn ash. The knotted end breaks a guard at close quarters.",17,1.05,46]
+	"cudgel":["weapon","Wooden Baton","Nicked ash, bound twice in leather. Breaks guard up close.",17,1.05,46]
 }
 
 # ID -> title, effect, map position, neighboring IDs. The root is always owned.

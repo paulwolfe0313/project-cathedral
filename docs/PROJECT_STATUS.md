@@ -1,8 +1,20 @@
 # Project Cathedral | Repository status
 
+## Phase 4D.5 · The Last Prisoner
+
+[Safe New Game and return review](LAST_PRISONER.md) · [Production proof](LAST_PRISONER_PROOF.md) · [Private films](../reviews/held_sea/4d5/index.html)
+
+Fresh characters start with the two escorts and the unarmed duel in the existing campaign. Older characters retain the prior route. Eight layered Aseprite masters are new. All 107 selected runs passed. Speech recording, dedicated foley, performance follow-up and physical controller review remain open.
+
+## Phase 4D.4 · Veyr and the Ninth Intake
+
+Start with the [handoff, safe commands and five-minute review](veyr/HANDOFF.md), [private films](../reviews/held_sea/4d4/index.html) and [768 production entries](veyr/targets.json). **Project Cathedral** is the public title. The live opening now uses Veyr, the Linen Hall, Witness Seal and Bell Foundry. Keep the legacy keys and existing campaign. The new [room library](veyr/masonry.md), [motion work](veyr/motion.md) and [24 cast studies](VEYR_CAST.md) add 48 editable masters. Cast, fitted trials and spell studies stay isolated.
+
+The 85 counted runs yielded 6,767 passing checks. The strongest unresolved items are IDL-11 onward in [audio](AUDIO_PIPELINE.md), the first Ropewalk hitch and review on real speakers and a physical controller. See the [file comparison](../reviews/held_sea/4d4/changed_files.txt) before relying on Git alone. HEAD moved during production. Preserve the working tree and existing review slots. The notes below describe earlier builds.
+
 ## Phase 4D.3 · The Second Count
 
-Use the [current handoff and safe launch commands](SECOND_COUNT.md) and [private film index](../reviews/held_sea/4d3/index.html). The previous opening, uncommitted at the start of this phase, is included in this tree. Do not rebuild from the last commit. The Office, Ropewalk, Bell Cistern, Lift Pit, yard and Count Room are now playable. The [art direction](ART_DIRECTION.md), [audio plan](AUDIO_PIPELINE.md), [rooms](COUNT_PLACES.md), [hero](COUNT_HERO.md) and [Rusk](RUSK.md) record what shipped locally. Local fallback music and vocals remain temporary. No ElevenLabs usage this phase. The [counted configurations](../reviews/held_sea/4d3/checks.txt) passed 2,695 assertions. Keep the 4D.3 lab under its own ignored directory. The next step is a real first-time playtest with the reinforcement off. Earlier status below is historical.
+Use the [4D.3 handoff and safe launch commands](SECOND_COUNT.md) and [private film index](../reviews/held_sea/4d3/index.html). The previous opening, uncommitted at the start of this phase, is included in this tree. Do not rebuild from the last commit. The Office, Ropewalk, Bell Cistern, Lift Pit, yard and Count Room are now playable. The [art direction](ART_DIRECTION.md), [audio plan](AUDIO_PIPELINE.md), [rooms](COUNT_PLACES.md), [hero](COUNT_HERO.md) and [Rusk](RUSK.md) record what shipped locally. Local fallback music and vocals remain temporary. No ElevenLabs usage this phase. The [counted configurations](../reviews/held_sea/4d3/checks.txt) passed 2,695 assertions. Keep the 4D.3 lab under its own ignored directory. The next step is a real first-time playtest with the reinforcement off. Earlier status below is historical.
 
 ## The Held Sea · Phase 4D.2 · The Ninth Intake
 

@@ -99,7 +99,7 @@ func cut(p) -> void:
 	if id=="": effect = "cloth"
 	if id=="cudgel":
 		effect = "cloth"
-		game.sound.one("stick",at,-10,.84 if p.heavy else 1.19)
+		game.sound.one("flight",at,-12,.8 if p.heavy else 1.08)
 	if not p.heavy and id=="blade" and strike_index%4==0:
 		game.sound.play_cue(game.sound.Library.SWING,at,{"pitch":pitch})
 	else: game.sound.one(effect,at,0,pitch)
@@ -158,7 +158,13 @@ func impact(source: String, material: String, at: Vector2, damage: int, speed: f
 func contact(p,foe,damage: int) -> void:
 	var at: Vector2 = foe.global_position-Vector2(0,foe.size_px.y*.61)
 	var speed: float = p.reach/maxf(.1,p.swing_total*.62)+p.velocity.length()
-	impact(game.gear.weapon,armor_of(foe),at,damage,speed,p.heavy)
+	if foe.kind=="turnkey" and game.gear.weapon=="":
+		# A blunt, muffled strike. Never play the sword/flesh cue here.
+		game.sound.one("land",at,-2,.94 if p.heavy else 1.25,0.0,"Impacts")
+		game.sound.one("cloth",at,-4,.78,0.0,"Impacts")
+		if foe.hp<=0: game.sound.one("tired",at,-2,.88)
+	else:
+		impact(game.gear.weapon,armor_of(foe),at,damage,speed,p.heavy)
 	if p.form=="mercy": game.sound.one("critical",at)
 	if game.room.world and p.heavy: game.room.world.quake = .27
 

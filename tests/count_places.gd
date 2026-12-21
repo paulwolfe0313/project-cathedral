@@ -254,7 +254,12 @@ func run() -> void:
 		g.enter(key,peer)
 		await wait(3)
 		var art = g.second.place.painter
-		check(art and art.plate and art.plate.resource_path=="res://assets/environment/count/"+key+".png" and
+		var plate_path := "res://assets/environment/count/"+str(key)+".png"
+		if key=="cistern":
+			plate_path = "res://assets/environment/veyr/foundry.png"
+			check(art and art.plate and art.plate.get_size()==Vector2(1240,572) and
+				FileAccess.file_exists("res://art_source/environment/veyr/foundry.aseprite"),"Dry Foundry plate and editable source")
+		check(art and art.plate and art.plate.resource_path==plate_path and
 			art.texture_filter==CanvasItem.TEXTURE_FILTER_NEAREST,key+" scene mounts its own nearest-filtered plate")
 	g.flags.erase("count.dead")
 	await platforms()

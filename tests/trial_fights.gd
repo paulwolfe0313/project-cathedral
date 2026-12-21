@@ -4,7 +4,7 @@ extends "res://tests/demo_harness.gd"
 # is optional and does not advance the scenario or supply its clock.
 const ENEMY := preload("res://scenes/tests/enemy_studio.tscn")
 const FITTING := preload("res://scenes/tests/character_studio.tscn")
-const OUT := "res://reviews/held_sea/4d1/proof/"
+const OUT := "res://reviews/held_sea/4d5/regression/proof/"
 const ACTIONS := ["attack","power","critical","jump","north","south","drink",
 	"move_left","move_right","stride","step","roll","use","grip"]
 const FORMS := {"cross":"l","return":"ll","thrust":"lll","heavy":"h","rake":"lh",

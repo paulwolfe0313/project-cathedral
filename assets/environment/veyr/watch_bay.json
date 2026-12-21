@@ -1,0 +1,29 @@
+{ "frames": [
+   {
+    "filename": "watch_bay.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 192, "h": 128 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 192, "h": 128 },
+    "sourceSize": { "w": 192, "h": 128 },
+    "duration": 100
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.7-x64",
+  "image": "watch_bay.png",
+  "format": "RGBA8888",
+  "size": { "w": 192, "h": 128 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "watch_bay", "from": 0, "to": 0, "direction": "forward", "color": "#000000ff" }
+  ],
+  "layers": [
+   { "name": "01 • Order of repair / interlocked teeth", "opacity": 255, "blendMode": "normal" },
+   { "name": "02 • Watch bay / foreshortened sides / cantilever", "opacity": 255, "blendMode": "normal" },
+   { "name": "03 • Counterseal / receiving guard", "opacity": 255, "blendMode": "normal" },
+   { "name": "04 • Double impression, lost name and patched tab", "opacity": 255, "blendMode": "normal" }
+  ]
+ }
+}

@@ -27,7 +27,7 @@ var production := false
 const LOT := [3,3,3,3,3,0,0,0,0,0]
 const LOT_LABELS := ["Lot 47","Prison robe","Worn cuffs","Cut breeches","Bare feet"]
 const CUDGEL := 6
-const WEAPONS := ["Empty","Keeper's Blade","Wick Shears","Sluice Greatsword","Tally Knife","Mirror Tine"]
+const WEAPONS := ["Empty","Keeper's Blade","Wick Shears","Greatsword of the Gate","Tally Knife","Mirror Tine"]
 var memory := [2,2,2,2,2,1,1,1,2,1]
 
 func dress(index: int) -> void:
@@ -59,7 +59,7 @@ func toggle(slot: int) -> void:
 		selected[slot] = memory[slot]
 
 func choice(slot: int) -> String:
-	if slot==5 and selected[5]==CUDGEL: return "Warden’s Cudgel"
+	if slot==5 and selected[5]==CUDGEL: return "Wooden Baton"
 	if slot<5 and selected[slot]==3: return LOT_LABELS[slot]
 	if revised and slot==5: return WEAPONS[selected[slot]]
 	return ITEMS[slot][selected[slot]]

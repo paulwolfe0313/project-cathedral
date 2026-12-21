@@ -29,6 +29,13 @@ func still(name: String) -> void:
 	await RenderingServer.frame_post_draw
 	var shot := root.get_texture().get_image()
 	check(shot.get_size()==Vector2i(640,360) and shot.save_png(DEST+name+".png")==OK,name+" native")
+	if name.ends_with("_load"):
+		for y in shot.get_height():
+			for x in shot.get_width():
+				var c := shot.get_pixel(x,y)
+				var v := c.r*.2126+c.g*.7152+c.b*.0722
+				shot.set_pixel(x,y,Color(v,v,v))
+		check(shot.save_png(DEST+name.trim_suffix("_load")+"_value.png")==OK,name+" luma")
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
@@ -74,6 +81,7 @@ func run() -> void:
 		for k in 32:
 			var r: Dictionary = room.chart.frames[k].frame
 			check(Rect2(r.x,r.y,r.w,r.h)==Rect2(k%8*336,k/8*176,336,176),name+" uv")
+		var starts: int = room.sound.serial
 		if glass and film:
 			print("CAST ",name," draw ",Engine.get_frames_drawn())
 			for j in 120:
@@ -81,9 +89,19 @@ func run() -> void:
 				await RenderingServer.frame_post_draw
 		else:
 			for j in 32: room.seek(room.dates[j],true)
+		check(room.sound.serial==starts+expected.size(),name+" exact number of voices")
 		check(room.heard==expected,"%s voices %s, expected %s"%[name,room.heard,expected])
 		print("VOICES ",name," ",JSON.stringify(room.heard))
 		if not glass or film: continue
+		var sheet: Image = room.pose.get_image()
+		for k in 32:
+			var cel := sheet.get_region(Rect2i((k%8)*336,(k/8)*176,336,176))
+			var bounds := cel.get_used_rect()
+			check(bounds.has_area() and Rect2i(1,1,334,174).encloses(bounds),"%s frame %d clear border"%[name,k+1])
+		input_key(KEY_W)
+		room._process(1.65)
+		check(room.frame==0 and room.work_only,name+" isolated work loop")
+		input_key(KEY_W)
 		room.clean = true
 		room.seek(700.)
 		await still(name)

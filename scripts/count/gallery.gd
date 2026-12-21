@@ -1,6 +1,6 @@
 extends Node2D
 # Room plates use a common perspective and anchors. The run-time layers below
-# follow the real car, crew, eyes of the locks and local cistern water level.
+# follow the real car, crew, eyes of the locks and dust screen position.
 const ART := "res://assets/environment/count/"
 const RIG = preload("res://assets/environment/count/rig.png")
 const CREW = preload("res://assets/environment/count/crew.png")
@@ -8,7 +8,8 @@ const TOUCH = preload("res://assets/environment/count/signatures.png")
 const RECEIPTS = preload("res://scripts/count/records.gd")
 const SCALE = preload("res://assets/environment/count/scales.png")
 const WING = preload("res://assets/environment/intake/rigging.png")
-const CITY = preload("res://assets/environment/intake/beyond.png")
+const KIT = preload("res://scripts/veyr/aisles.gd")
+var works := KIT.new()
 var p
 var g
 var second
@@ -25,7 +26,7 @@ func mount(places) -> void:
 	p = places
 	g = p.g
 	second = g.second
-	plate = load(ART+p.zone+".png")
+	plate = load("res://assets/environment/veyr/foundry.png" if p.zone=="cistern" else ART+p.zone+".png")
 	texture_filter = TEXTURE_FILTER_NEAREST
 	z_index = -1
 	fore.z_index = 7
@@ -35,6 +36,7 @@ func mount(places) -> void:
 
 func _process(dt: float) -> void:
 	t = p.clock
+	works.update(g,dt)
 	if p.zone=="yard":
 		if second.intro: crew_time = second.elapsed
 		if second.has("dead") and released<0: released = 0
@@ -73,14 +75,6 @@ func _rungs(x: int,y: int,length: int) -> void:
 		y += n
 		length -= n
 
-func _bars(x: int,y: int,amount: float,stamp:=false,cool:=false) -> void:
-	_detail(x-40,y-106,80 if cool else 0,0,80,106,Color(.66,.77,.85) if amount>.99 else Color.WHITE)
-	var height := roundi(100*clampf(amount,0,1))
-	if height>0: _cut(x-39,y-102,181,22,78,height)
-	if stamp and height>74:
-		_cut(x-24,y-76,862,77,49,50)
-		RECEIPTS.cut(self,x-7,y-43,298,92,15,4)
-
 func _sign(x: int,y: int,id: int) -> void:
 	_cut(x-20,y-48,638+56*id,0,41,48)
 	_glow(x,y-16,38,.36)
@@ -88,8 +82,7 @@ func _sign(x: int,y: int,id: int) -> void:
 func _draw() -> void:
 	if not p: return
 	if p.zone=="ropewalk":
-		var slip := (Vector2(view.x*.11,view.y*.24)).round() if effects and not reduced else Vector2.ZERO
-		draw_texture(CITY,view-slip)
+		KIT.rear(self,false,reduced or not effects)
 	draw_texture(plate,Vector2.ZERO)
 	match p.zone:
 		"yard": _yard()
@@ -108,14 +101,12 @@ func _office() -> void:
 	_detail(28,83,289,6,136,94)
 	_detail(267,217,444,60,22,39)
 	_detail(596,212,472,56,24,41)
-	_bars(66,300,0,false,true)
-	_bars(824,300,0)
+	works.office(self)
 	_glow(320,209,88,.48)
 	_glow(122,162,61,.36)
 	_glow(813,208,62,.46)
 	_sign(109,217,3)
 	_sign(768,211,2)
-	_bars(501,300,0 if second.has("bolt") else 1)
 	if second.has("bolt"):
 		_glow(501,264,44,.32)
 		_hand(477,238,.65)
@@ -133,7 +124,7 @@ func _walk() -> void:
 	var cy := 50+roundi(128*(637.-x)/184.)
 	_chain(662,28,cy-28,true,-cy)
 	_cut(641,cy,577,0,43,112,Color(.74,.78,.83))
-	_bars(300,218,0)
+	works.walk(self)
 	_detail(166,109,160,0,48,106)
 	for idx in 4:
 		var y: int = [344,466,592,714][idx]
@@ -147,17 +138,11 @@ func _walk() -> void:
 		_glow(165,186,41,.45)
 		for j in 5:
 			_cut(238+j*8,205+j%2,874,191,14,12,Color(.73,.72,.68,.84))
-		var drop: float = p.pebble
-		if drop>=0 and drop<1.44:
-			var s := maxf(0,drop-.15)
-			var y := minf(809,209+s*s*422.)
-			_cut(203-76*drop,y,874,190,15,12)
 		if view.y<446:
 			var drift := roundi(3*sin(t*.8)) if not reduced else 0
 			_chain(528+drift,0,90)
-			_cut(483+drift,75,480,0,91,155,Color(.64,.72,.87,.69))
+			_cut(483+drift,75,480,0,91,155,Color(.64,.72,.87,.22))
 	if view.x>190:
-		_bars(1300,218,0)
 		_glow(1259,165,83,.61)
 		_sign(1061,173,1)
 		_sign(1235,116,2)
@@ -170,55 +155,7 @@ func _walk() -> void:
 		if second.has("dead"): _glow(1300,179,73,.28,true)
 
 func _cistern() -> void:
-	var f: float = smoothstep(0,1,p.sluice)
-	var level := roundi(449+55*f)
-	if not reduced and effects: level += roundi(sin(t*1.2))
-	_bars(66,344,0,false,true)
-	for idx in [1,2,4,6]:
-		var x: int = 91+idx*175
-		_detail(x-63,260,idx%3*126,126,126,66,Color(.86,.92,.94))
-		var height := maxi(0,33-roundi(f*36))
-		if height>0:
-			var wave := roundi(sin(t*1.9+idx)) if effects and not reduced else 0
-			_detail(x-58,324-height+wave,0,200,116,height-wave,Color(.78,.94,.95,.87))
-		_detail(x-42,288,126+idx%3*82,200,81,43,Color(.88,.97,.96,.65))
-	for j in 4: _detail(460+j*48,486,2+j*62,318,48,10)
-	# Reflection is confined to the race, behind the lower actor and the stone lip.
-	var bottom := 485
-	if level<bottom:
-		draw_rect(Rect2(0,level,1240,bottom-level),Color("12424cca"))
-		for j in range(0,bottom-level,2):
-			var span := roundi(6*sin(t*2+j*.7)) if effects and not reduced else 0
-			draw_texture_rect_region(plate,Rect2(4,level+j,1232,2),Rect2(4+span,302-j,1232,2),Color(.74,1,.93,.41))
-		draw_line(Vector2(0,level),Vector2(1240,level),Color("648b87"))
-	draw_rect(Rect2(0,maxi(506,level),1240,110),Color(.04,.21,.23,.72-.29*f))
-	if effects:
-		for j in 21:
-			var x := posmod(j*177,1192)
-			var y := level+j*53%33
-			if y>480 and y<505: continue
-			var wave := roundi(sin(t*1.5+j*3)*3) if not reduced else 0
-			_cut(x+wave,y,862+(j%3)*44,226,40,15,Color(1,1,1,.39))
-	_glow(563,284,136,.32,true)
-	_glow(894,273,78,.52)
-	for x in [161,957]:
-		_cut(x-7,227+f*77,874,190,15,12)
-	_chain(932,0,272,true,roundi(f*62))
-	draw_set_transform(Vector2(900,307),roundf(f*64)*TAU/32)
-	_cut(-38,-39,637,71,77,79)
-	draw_set_transform(Vector2.ZERO)
-	if second.has("sluice"): _hand(907,261,.7)
-	_bars(1184,492,1-f,false,true)
-	_bars(190,492,0 if second.has("shortcut") else 1,false,true)
-	_detail(155,437,214,61,24,25)
-	if f>.1:
-		for j in 3: _detail(350+j*108,446,126+(j%3)*82,200,79,14,Color(.86,.93,.9,.60*f))
-	# A crumb of lint caught in the teeth. It returns through the grate on the next draw.
-	if p.worker and p.worker.hp>0 and p.worker.state=="idle":
-		var grip: Vector2 = p.worker.world_at(p.worker.motion.tip)
-		_detail(grip.x-19,482,0,342,46,10,Color(.82,.95,.9,.9))
-	_sign(130,242,0)
-	_glow(1189,445,56,.43*f,true)
+	works.foundry(self)
 
 func _lift() -> void:
 	var y := roundi(p.deck_point.y)
@@ -233,8 +170,7 @@ func _lift() -> void:
 	_glow(514,568,44,.4)
 	_glow(623,260,121,.4,true)
 	_glow(734,527,88,.38,true)
-	_bars(65,300,0 if second.has("freight") else 1,true)
-	_bars(746,600,0 if second.has("sluice") else 1,false,true)
+	works.lift(self)
 	_worn(275,600,1)
 	_detail(548,544,396,132,46,36)
 	_detail(207,208,248,60,22,17)
@@ -245,14 +181,12 @@ func _lift() -> void:
 		_hand(212,223,.55)
 
 func _archive() -> void:
-	_bars(65,300,0,false,true)
+	preload("res://scripts/veyr/seal.gd").pipe(self,second)
 	_detail(101,185,428,6,142,34)
-	RECEIPTS.cut(self,122,247,110,74,50,44,Color("937c71"))
-	RECEIPTS.cut(self,126,256,52,74,42,37,Color("a8bcc3"))
+	works.archive(self)
 	_detail(260,157,470,61,22,32)
 	_glow(301,225,87,.46)
 	_glow(459,242,57,.35)
-	_bars(660,300,0 if second.has("bolt") else 1)
 	if second.has("proof"):
 		_cut(295,215,556,185,34,26)
 		_hand(275,233,.76)
@@ -273,13 +207,9 @@ func _yard() -> void:
 		_chain(261+idx*57,0,159)
 	for x in [225,327]:
 		_cut(x,165,333,12,108,10,Color(.55,.61,.64))
-	var travel := smoothstep(6.,6.5,crew_time)
+	works.yard(self)
 	for j in 4:
 		_detail(94+j*128,301,395+j*59,132,42,29,Color(.64,.72,.85,.57))
-	_bars(35,300,0 if second.has("dead") else 1 if second.replay else travel)
-	var closed := 0.0 if second.has("freight") else 1.0
-	if rusk: closed *= 1.-float(rusk.gate)
-	_bars(597,300,closed,second.has("dead"),true)
 	_glow(320,82,91,.23,true)
 	_glow(78,175,71,.37)
 	_glow(558,175,71,.37)

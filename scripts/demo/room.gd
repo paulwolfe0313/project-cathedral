@@ -81,6 +81,11 @@ func build(session, key: String, bake:=false) -> void:
 			_mount(x,ground-91)
 			if ground>590:
 				_mount(x,ground-396)
+	if id=="nave" and not baking and marks.has("intake"):
+		var threshold := Node2D.new()
+		threshold.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		threshold.draw.connect(preload("res://scripts/veyr/stones.gd").nave.bind(threshold))
+		add_child(threshold)
 	var start := 0
 	for gap in spec.gaps:
 		_stone(Rect2(start,ground,gap[0]-start,118))

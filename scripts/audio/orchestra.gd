@@ -11,6 +11,8 @@ var cue_left := 0.0
 var cue := ""
 var previous := ""
 var combat := 0.0
+var wall_time := 0.0
+const WATCH := [[2.1,"wood",-12,.76],[5.0,"gear",-14,1.12],[7.3,"stone",-11,.78],[7.86,"stone",-12,.9],[13.2,"chain",-13,.84],[17.8,"bell",-14,.82],[21.9,"rope",-12,.75]]
 
 func bind(session, bus=null) -> void:
 	g = session
@@ -44,7 +46,7 @@ func follow(live: bool) -> void:
 	elif g.mode=="travel": bed = ""
 	if bed!=last_bed:
 		last_bed = bed
-		stage.ambience(bed,1.0)
+		stage.ambience(bed,1.0,1.0,-8.0 if bed=="loft" and region in ["intake","yard","ropewalk","lift"] else 0.0)
 		stage.acoustics(.28 if bed=="kiln" else .06 if region in ["market","court"] else .18,false)
 	if live and g.mode=="dead":
 		if previous!="dead": sting("death")
@@ -75,7 +77,7 @@ func follow(live: bool) -> void:
 		switch("score.kiln" if region=="cistern" else "score.loft" if region=="ropewalk" else "",1.2)
 		return
 	if live and region=="intake":
-		switch("" if g.flags.has("intake.dead") else "score.cell",1.7)
+		switch("" if g.flags.has("intake.dead") or (g.intake and g.intake.last and not g.intake.has("service")) else "score.cell",.48 if g.mode=="collection" else 1.7)
 		return
 	switch("score."+region if live else "score.court",1.65)
 
@@ -103,6 +105,14 @@ func switch(key: String, fade: float) -> void:
 	deck.player.play(start)
 
 func _process(dt: float) -> void:
+	if g and last_bed=="wind" and g.mode=="title":
+		var next := wall_time+dt
+		for marker in WATCH:
+			if wall_time<marker[0] and next>=marker[0]:
+				stage.one(marker[1],null,marker[2],marker[3],.1,"Ambience")
+		wall_time = fposmod(next,24.)
+	elif g and g.mode=="play":
+		wall_time = 0.0
 	cue_left = maxf(0,cue_left-dt)
 	combat = move_toward(combat,1.0 if g and g.hero.swing_time>0 else 0.0,dt)
 	for d in decks:

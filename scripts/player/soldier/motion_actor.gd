@@ -167,6 +167,8 @@ func hit(amount: int,direction: int,source: String="strike",at:=Vector2.INF,spee
 		intake_left = 0
 		intake_action = ""
 		art.stretch = 1
+		art.rear_hurt = hurt_side==facing
+		art.wound_lift = 0
 		art.sample("death" if health<=0 else "hurt",0)
 
 func attack_name() -> String:
@@ -267,13 +269,22 @@ func _animate(delta: float,travel: Vector2) -> void:
 	art.ink_shadow = floor_now
 	art.glow_enabled = not game.clean_view
 	art.scale.x = facing
-	art.modulate = Color(1.75,1.1,1.1) if hurt>0 and not game.clean_view else Color.WHITE
+	art.modulate = Color.WHITE
+	if hurt>0 and not game.clean_view:
+		if not art.rig.production:
+			art.modulate = Color(1.75,1.1,1.1)
+		elif game.fx.enabled and game.fx.options.reaction:
+			# Hold the first two samples. Keep enough headroom for ivory folds.
+			art.modulate = Color(1.24,1.04,.94).lerp(Color.WHITE,smoothstep(.035,.084,hurt_age))
 	if art.rig.index!=1:
 		return
 	if fall_brace>0:
 		art.sample("brace",1.0-fall_brace/brace_total)
-	elif hurt>0:
-		art.sample("hurt",1.0-hurt/0.21)
+	elif hurt>0 or (art.rig.production and hurt_age<.39 and floor_now and absf(travel.x)<.12 and rolling<=0 and swing_time<=0 and charge<=0 and healing<=0 and interact_left<=0):
+		# The last ten ticks only settle the cloth. Fresh movement and strikes win.
+		var t := clampf(hurt_age/.39,0,1) if art.rig.production else 1.0-hurt/.21
+		art.wound_lift = roundi(sin(t*PI)*(2.0 if hurt_high else -1.0 if hurt_low else 1.0))
+		art.sample("hurt",t)
 	elif slide and rolling>0:
 		art.sample("slide",(roll_tick-.5)/22.0)
 	elif rolling>0:

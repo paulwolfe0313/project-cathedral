@@ -2,6 +2,18 @@ extends "res://tests/intake_route.gd"
 # Motion and action helpers are inherited from the original continuous replay.
 # Only the explicitly named --count fixtures place a character at a later milestone.
 
+var trail := PackedStringArray()
+var actions := PackedStringArray()
+
+func sample() -> void:
+	var r = g.second.rusk
+	trail.append(str([g.current,g.mode,p.position,p.velocity,p.health,p.stamina,p.flasks,p.form,p.rolling,g.brass,
+		r.hp if r else -1,r.position if r else Vector2.ZERO,r.state if r else ""]))
+	var mask := 0
+	for id in ["move_left","move_right","north","south","jump","roll","attack","drink","use","accept","power","hush","stride"]:
+		mask = (mask<<1)+int(Input.is_action_pressed(id))
+	actions.append(str(mask))
+
 func run() -> void:
 	var a := OS.get_cmdline_user_args()
 	assert("--trial" in a and "--intake" in a)
@@ -16,6 +28,7 @@ func run() -> void:
 	g.sound.started.connect(func(_a,_b): audiocount+=1)
 	await wait_ticks(9)
 	started = Engine.get_physics_frames()
+	if "--trace" in a: physics_frame.connect(sample)
 	slate("title_count")
 	await tap("accept")
 	await wait_ticks(7)
@@ -43,6 +56,9 @@ func run() -> void:
 				await move_to(1446)
 				await use("office",26)
 				await upper()
+	if "--trace" in a:
+		physics_frame.disconnect(sample)
+		print("VERIFY ",trail.size()," inputs ","|".join(actions).sha256_text()," gameplay ","|".join(trail).sha256_text())
 	print("ROUTE ",g.second.entry," elapsed ",Engine.get_physics_frames()-started," audio ",audiocount," facts ",g.flags)
 	await finish()
 

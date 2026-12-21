@@ -25,18 +25,10 @@ static func fittings(node: Node2D,i) -> void:
 		cut(node,847,138+k*6+18*i.shift,147,147,6,6)
 	cut(node,841,174+20*i.shift,5,129,24,11)
 	cut(node,825-12*smoothstep(0,.62,i.shift),273,0,147,37,17,Color("a0a5bd"))
-	cut(node,869,255,110,74,50,44,Color("b9a8a6"))
-	cut(node,873,264,52 if c.has("hatch") else 0,74,42,37,Color("a8bcc3"))
-	if not c.has("hatch"):
-		cut(node,888,279,298,92,15,4)
-		if i.knock>0: node._spark(891,276,Color("c4a278"),2)
-	if i.has("bridge"):
-		cut(node,1412,254,225,66,57,53)
-		node._fire(Vector2(1444,260),38,.53)
 	var lip = roundi(969-4*i.slack-15*i.pull)
 	var bow = Vector2(988,298).lerp(Vector2(960,288),smoothstep(.24,.93,i.pull))
 	if i.action=="keys": bow = bow.lerp(Vector2(954,285),smoothstep(.21,.46,i.phase))
-	if i.action=="unlock": bow = Vector2(963,274)
+	if i.action=="unlock": bow = Vector2(961,274).lerp(Vector2(965,274),smoothstep(.15,.24,i.phase))
 	cut(node,937,298,104,150,37,4)
 	cut(node,lip,276,0,147,37,17)
 	cut(node,969,284-roundi(i.slack*3),43,149,8,6)
@@ -49,24 +41,16 @@ static func fittings(node: Node2D,i) -> void:
 		a.y += sin(j*PI/7)*slack
 		if c.has("keyring"): a.x = lip+32-j*2
 		node._box(roundf(a.x),roundf(a.y),3,1,Color("ba8456"))
-	if not c.has("keyring") and (i.action!="keys" or i.phase<=.54) or i.action=="unlock" and i.phase<.43:
+	if not i.last and not c.has("keyring") and (i.action!="keys" or i.phase<=.54) or i.action=="unlock" and i.phase<.43:
 		cut(node,bow.x-4,bow.y-3,58,148,9,12)
 
 static func laundry(node: Node2D,i) -> void:
 	var c = i.game.second
-	cut(node,182,875,52 if c.has("shortcut") else 0,74,50,46)
-	if not c.has("stash"): cut(node,204,895,182,145,9,14)
-	if not c.has("sluice"):
-		node._box(182,897,50,23,Color("21466cb5"))
-		node._box(181,897+roundf(sin(i.clock*2)),52,1,Color("719daa"))
-	else: node._box(182,897,49,1,Color("bdb190"))
 	if c.has("stair"):
 		cut(node,722,873,225,66,57,53)
 		cut(node,770,841,225,66,57,53)
 	else:
 		cut(node,727,791,225,66,57,53,Color("7f8a9a"))
-	cut(node,1124,875,52 if i.has("bridge") else 0,74,50,46)
-	node._chain(1148,741,134,true,int(i.bridge*21))
 
 static func bubble(h,speaker: String,phrase: String,point: Vector2,distant:=false,cutscene:=false) -> void:
 	var g = h.g
@@ -84,10 +68,22 @@ static func bubble(h,speaker: String,phrase: String,point: Vector2,distant:=fals
 	var accent = h.TEAL if distant else h.GOLD
 	h.part(PAGE,left,top,0,0,336,68,Color("cee8ff") if distant else Color.WHITE)
 	if not away and at.y>top+71: h.part(PAGE,clampi(int(at.x)-9,left+10,left+306),top+66,363 if distant else 341,1,19,10)
-	h.text_at(speaker,left+23,top+16,12,accent,-1,152,true)
+	if distant:
+		h.part(h.SIGNET,left+12,top+19,3,17,32,6)
+		h.jewel(left+13,top+13,2,accent)
+	elif speaker in ["Dawn count","The edges fit","The rubbed impression","The count","Torn transfer"]:
+		h.stamp(4,left+16,top+14)
+	var heading := speaker
+	if speaker=="Mara" and g.intake and not g.intake.has("mara") and not g.second.has("heard.first.1"):
+		heading = "Next cell"
+	if away: heading = ("‹  " if at.x<320 else "  ›  ")+heading
+	h.text_at(heading,left+27,top+16,12,accent,-1,132,true)
 	var guide = title(g,"accept")+"  Next    "+title(g,"hush")+"  Skip"
 	if not cutscene: guide += "    "+title(g,"recall")+"  Recall"
-	h.text_at(guide,left+313,top+16,10,h.FAINT,1,164)
+	if font_width(h,guide)>162: guide = title(g,"accept")+"  Next    "+title(g,"hush")+"  Skip"
+	if font_width(h,guide)>162:
+		guide = title(g,"accept")+"  Next" if fmod(h.clock,5.0)<2.5 or h.prefs.values[4] else title(g,"hush")+"  Skip"
+	h.text_at(guide,left+320,top+16,10,h.FAINT,1,162)
 	var font: Font = h.theme.default_font
 	var type = 14 if g.second.large else 12
 	var rows = [""]
@@ -98,6 +94,9 @@ static func bubble(h,speaker: String,phrase: String,point: Vector2,distant:=fals
 		else: rows[-1] = test
 	for j in rows.size():
 		h.text_at(rows[j],left+168,top+(49 if rows.size()==1 else 39+j*16),type,ink,0,306)
+
+static func font_width(h,text: String) -> float:
+	return h.theme.default_font.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,10).x
 
 static func ceremony(h,d) -> void:
 	if d.paused:

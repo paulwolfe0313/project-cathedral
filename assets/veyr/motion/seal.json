@@ -110,6 +110,7 @@
    { "name": "Hand – hollow channels", "opacity": 255, "blendMode": "normal" },
    { "name": "Impression – heat from the heel", "opacity": 255, "blendMode": "normal" },
    { "name": "Bearing plate – flat copper palm rest", "opacity": 255, "blendMode": "normal" },
+   { "name": "Palm – sloped bearing edge", "opacity": 255, "blendMode": "normal" },
    { "name": "Pulse – relief valve", "opacity": 255, "blendMode": "normal" }
   ]
  }

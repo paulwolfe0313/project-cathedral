@@ -92,21 +92,28 @@ func _physics_process(delta: float) -> void:
 		return
 	flinch = maxf(0,flinch-delta)
 	# Resolve swinging weapons against the actual post-slide position.
+	var pre_move := swing_epoch
 	deferred_melee = true
 	super._physics_process(delta)
 	deferred_melee = false
-	if state!="strike" or move in SHOTS or move in SPELLS or landed or evaded or caught:
+	if hp<=0 or not game.playing() or state!="strike" or move in SHOTS or move in SPELLS or landed or evaded or caught or not motion.active:
+		sweep_edge.clear()
 		return
+	if game.physical and pre_move!=swing_epoch:
+		sweep_edge.clear()
+	var token := swing_epoch
 	for region in game.hero.regions():
 		if not has_contact(region):
 			continue
 		# Consume the contact even when protected. Preserve the longer
 		# Guardian whiff recovery unless it actually caused injury.
+		if token!=swing_epoch or state!="strike" or hp<=0: return
 		var before: int = game.hero.health
 		var edge := attack_edge()
 		game.hero.hit(base[4]+(3 if phase==2 else 0)+(5 if blessed>0 else 0),
-			-face if move=="grab" else face,kind,region.get_center(),
+			-face if move=="grab" else face,kind,impact_point if game.physical else region.get_center(),
 			absf(velocity.x)+edge[0].distance_to(edge[1])/maxf(.1,duration))
 		landed = game.hero.health<before
 		evaded = not landed
 		break
+	if game.physical: sweep_edge = attack_edge()

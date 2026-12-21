@@ -5,6 +5,7 @@ const RAKE := "res://assets/characters/enemies/count/raker"
 const SHEET = preload("res://assets/characters/enemies/count/raker.png")
 const STATION := 571.
 const STRIDE := 44.
+const Marks := preload("res://scripts/veyr/marks.gd")
 var previous := -1
 
 class Reel extends RefCounted:
@@ -55,8 +56,28 @@ func _paint() -> void:
 	art.draw_set_transform(Vector2.ZERO,0,Vector2(face,1))
 	var idx: int = motion.index
 	var src := Rect2(idx%8*176,floori(idx/8.)*96,176,96)
-	art.draw_texture_rect_region(SHEET,Rect2(-56,-88,176,96),src,
-		Color(1.6,1.18,1.1) if blink>.06 else Color.WHITE)
+	var dye := Color(1.6,1.18,1.1) if blink>.06 else Color.WHITE
+	if motion.clip=="set" or motion.clip=="listen" or (motion.clip=="idle" and floori(time/1.4)%3==2):
+		Marks.stance(art,idx+8 if idx<12 else idx,Vector2.ZERO,dye)
+		return
+	art.draw_texture_rect_region(SHEET,Rect2(-56,-88,176,96),src,dye)
+	var row: Array = motion.marks[idx]
+	if motion.clip!="collapse":
+		Marks.acting(art,6,motion.tip,idx%8 if motion.clip=="idle" else 5)
+	if motion.clip=="reap":
+		var stage := clampi(idx-20,0,7)
+		var near_hand := Vector2(row[9],row[10])
+		var far_hand := Vector2(row[11],row[12])
+		Marks.acting(art,4,near_hand,stage)
+		Marks.acting(art,4,far_hand,7-stage)
+	if game.clean_view or not game.fx.enabled or game.hud.prefs.values[4]: return
+	if motion.clip=="idle" and idx>=3:
+		Marks.contact(art,3,Vector2(motion.tip.x*face,0),idx-3,face)
+	if motion.clip=="wade":
+		var foot := 13 if idx<16 else 15
+		Marks.contact(art,3,Vector2(row[foot]*face,0),floori(fposmod(gait*2,1)*6),face)
+	if idx>=29 and idx<=34:
+		Marks.contact(art,11,Vector2(motion.tip.x*face,0),idx-29,-face)
 
 func change_state(next: String,seconds: float) -> void:
 	state = next

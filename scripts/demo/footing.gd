@@ -44,6 +44,12 @@ static func denial(p,f,from: Vector2,to: Vector2) -> String:
 	var r: float = (PLAYER.x+f.size_px.x)*.5
 	if (to.x-f.position.x)*p.roll_heading<r+EPS: return "short"
 	if p.test_move(p.global_transform,to-from): return "wall"
+	# During a contextual slide the physical body is temporarily shorter.
+	# Revalidate the standing exit envelope as the room changes around it.
+	if p.low_slide:
+		for shoulder in [-7.9,0,7.9]:
+			if not Trace.clear(p.game.room,to+Vector2(shoulder,-22),to+Vector2(shoulder,-54)):
+				return "headroom"
 	var start := from-Vector2(0,19)
 	if not Trace.clear(p.game.room,start,to-Vector2(0,19)): return "door"
 	var path := bounds(from,PLAYER).merge(bounds(to,PLAYER)).grow(-EPS)

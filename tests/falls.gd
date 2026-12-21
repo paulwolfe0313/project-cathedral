@@ -331,7 +331,7 @@ func rescues() -> void:
 	await place(1184,492)
 	p.place(Vector2(1184,267.9))
 	await landing("shallow",224)
-	check(p.fall.last.surface=="wet","wet film has impact without cushioning")
+	check(p.fall.last.surface=="metal" and p.fall.last.charge>0,"foundry grate has metal contact with no cushioning")
 	g.enter("intake","lot47")
 	await place(950,302)
 	Input.action_press("move_right")

@@ -7,6 +7,104 @@ var sparks: Array = []
 var shots: Array = []
 var traps: Array = []
 var numbers: Array = []
+var contact_art := preload("res://scripts/veyr/marks.gd").new()
+
+const HIT_ART := preload("res://assets/effects/last/contact.png")
+const IVORY := preload("res://scripts/impact/ivory.gdshader")
+const MARKS := ["linen","cheek","ash","iron","plate","trace","brace","buckle","injury","blood","grit","shield"]
+var streaks := []
+var highlights := {}
+var confirmation := {}
+
+func _accent(kind: String,at: Vector2,side: int) -> void:
+	if not enabled or game.clean_view or not at.is_finite(): return
+	streaks.append([MARKS.find(kind),at.round(),side,0,Engine.get_physics_frames()])
+	queue_redraw()
+
+func _flash(foe,amount: float) -> void:
+	if not enabled or game.clean_view or not options.reaction: return
+	var piece: CanvasItem = foe.figure if foe.has_meta("turnkey") else foe.art
+	if not is_instance_valid(piece): return
+	var id := piece.get_instance_id()
+	if not highlights.has(id):
+		var tint := ShaderMaterial.new()
+		tint.shader = IVORY
+		if not foe.has_meta("turnkey") and foe.motion and "data" in foe.motion:
+			tint.set_shader_parameter("atlas",foe.motion.data.texture.get_size())
+		highlights[id] = [weakref(piece),piece.material,tint,0,amount,Engine.get_physics_frames()]
+		piece.material = tint
+	var row: Array = highlights[id]
+	row[4] = maxf(row[4],amount)
+	row[2].set_shader_parameter("amount",row[4])
+
+func _age_marks() -> void:
+	if game.mode!="play": return
+	# Independent of hit stop. The bright exposure occupies two physics
+	# intervals even with a single rendered sample at 30 FPS.
+	var now := Engine.get_physics_frames()
+	for id in highlights.keys():
+		var row: Array = highlights[id]
+		if row[5]==now: continue
+		var piece = row[0].get_ref()
+		row[3] += 1
+		if row[3]>=5 or not piece or not enabled or not options.reaction:
+			if piece and piece.material==row[2]: piece.material = row[1]
+			highlights.erase(id)
+		else:
+			row[2].set_shader_parameter("amount",row[4]*[1.,1.,.69,.34,.14][row[3]])
+	for i in range(streaks.size()-1,-1,-1):
+		var row: Array = streaks[i]
+		if row[4]==now: continue
+		row[3] += 1
+		if row[3]>=12: streaks.remove_at(i)
+		queue_redraw()
+
+func _contact_art() -> void:
+	if game.clean_view or not enabled: return
+	for row in streaks:
+		var cel: int = [0,1,2,3,3,4,4,4,5,5,5,5][row[3]]
+		draw_set_transform(row[1],0,Vector2(row[2],1))
+		draw_texture_rect_region(HIT_ART,Rect2(-10,-10,20,20),Rect2(cel*20,row[0]*20,20,20))
+	if not streaks.is_empty(): draw_set_transform(Vector2.ZERO)
+
+func _stop(at: Vector2,amount: int,weight: int,hurt: bool) -> void:
+	if not game.clean_view and game.settings[1]:
+		numbers.append([at,amount,.58,Color("ff8463") if hurt else Color("ffda96")])
+	if options.stop:
+		game.freeze = maxf(game.freeze,[.033,.05,.059][weight])
+	if weight>0 and enabled and options.shake and game.settings[0] and not game.clean_view:
+		game.shake = maxf(game.shake,.08+.02*weight)
+
+func clatter(hit: Dictionary,side: int) -> void:
+	if options.spark: _accent("iron" if hit.surface=="metal" else "grit",hit.at,-side)
+	if hit.body and hit.body.has_method("absorb"): hit.body.absorb("blade")
+
+func wounded(at: Vector2,amount: int,side: int) -> void:
+	if options.reaction: _accent("injury",at,side)
+	_stop(at,amount,int(amount>=25),true)
+
+func confirm(foe,amount: int,outcome: String,at: Vector2) -> void:
+	if not at.is_finite(): at = foe.position-Vector2(0,foe.size_px.y*.61)
+	var side := 1 if foe.position.x>game.hero.position.x else -1
+	var strong: bool = game.hero.heavy
+	var hard: bool = foe.kind in ["guardian","halberdier","pell","sentinel","rusk"]
+	var kind := "ash" if game.gear.weapon=="cudgel" else "linen"
+	if at.y<foe.position.y-foe.size_px.y*.70: kind = "cheek"
+	if hard: kind = "iron" if game.gear.weapon in ["","cudgel"] else "plate"
+	if foe.kind in ["sister","wraith"]: kind = "trace"
+	match outcome:
+		"resist": kind = "brace"
+		"block": kind = "shield"
+		"break","critical": kind = "buckle"
+	confirmation = {"at":at,"outcome":outcome,"material":kind,"amount":amount,"target":foe.get_instance_id(),"tick":Engine.get_physics_frames()}
+	var dim: bool = game.hud.prefs.values[4]
+	if outcome!="block":
+		_flash(foe,.25 if dim or outcome=="resist" else .95)
+	if (options.armor if hard else options.spark) or (kind=="buckle" and options["break"]):
+		_accent(kind,at,side)
+	if options.blood and strong and not hard and kind in ["ash","cheek"]:
+		_accent("blood",at,side)
+	_stop(at,amount,2 if outcome=="critical" else int(strong or outcome=="break"),false)
 
 var commit_gap := 0.0
 var geometry := false
@@ -18,6 +116,9 @@ const TINT := {"break":"ffc960","critical":"ffffcb","armor":"f6e7af","blood":"a6
 
 func emit(effect: String,at: Vector2,side: int) -> void:
 	if not enabled or game.clean_view or not options[effect]:
+		return
+	if effect=="armor" and game.physical and game.current in contact_art.DISTRICT and game.hero.art.kit.selected[5]==6:
+		contact_art.mark(5,at,side)
 		return
 	var count := 13 if effect in ["break","critical"] else 8 if effect in ["death","debris"] else 4
 	for i in count:
@@ -46,6 +147,8 @@ func surface(hit: Dictionary,kind: String,direction: Vector2) -> void:
 	var material: String = hit.surface
 	var point: Vector2 = hit.at
 	var side := -1 if direction.x>0 else 1
+	if kind=="blade" and material=="metal" and game.physical and game.current in contact_art.DISTRICT and options.spark:
+		contact_art.mark(6,point,side)
 	emit("magic" if magic else ("armor" if material=="metal" else "dust"),point,side)
 	if material=="wood" and kind in ["arrow","bolt","fire"]:
 		var body = hit.body
@@ -105,7 +208,9 @@ func cut(area: Rect2) -> void:
 			burst(Vector2(t.x,game.room.ground-10),Color("ffd671"))
 
 func _physics_process(dt: float) -> void:
+	_age_marks()
 	if not game.playing(): return
+	contact_art.tick(self)
 	queue_redraw()
 	if enabled and options.trail and not game.clean_view and game.gear.weapon not in ["","cudgel"] and game.hero.active_contact():
 		var edge: PackedVector2Array = game.hero.edge()
@@ -151,6 +256,9 @@ func _physics_process(dt: float) -> void:
 
 func _draw() -> void:
 	var p = game.hero
+	if game.physical:
+		contact_art.draw(self)
+		_contact_art()
 	if geometry and game.physical:
 		_footprints(p)
 	var base: Vector2 = p.position-Vector2(0,23)

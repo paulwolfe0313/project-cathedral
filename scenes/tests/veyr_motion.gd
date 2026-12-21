@@ -91,7 +91,7 @@ func _ready() -> void:
 	mat.add_child(top)
 	top.draw.connect(_legend)
 	select(0)
-	get_window().title = "The Held Sea   /   Character Studio   /   Rehearsals"
+	get_window().title = "Project Cathedral   /   Character Studio   /   Rehearsals"
 
 func select(index: int) -> void:
 	selection = posmod(index,16)

@@ -97,7 +97,9 @@ func _input(e: InputEvent) -> void:
 	if e is InputEventMouseMotion:
 		if e.relative.is_zero_approx(): return
 		if key.begins_with("choice") and modal=="" and g.mode in ["title","confirm","pause","settings"]:
-			g.cursor = key.trim_prefix("choice").to_int()
+			var row := key.trim_prefix("choice").to_int()
+			if g.cursor!=row: prefs.sound(false)
+			g.cursor = row
 		if dragging and e.button_mask&MOUSE_BUTTON_MASK_LEFT:
 			g.pan += e.relative
 			if origin.distance_to(pointer)>3: origin = Vector2.INF
@@ -130,7 +132,11 @@ func navigate() -> void:
 	var x := int(pressed("move_right") or pressed("ui_right"))-int(pressed("move_left") or pressed("ui_left"))
 	var y := int(pressed("south") or pressed("ui_down") or key=="down")-int(pressed("north") or pressed("ui_up") or key=="up")
 	if ok or key.begins_with("choice"): press_flash = .13
-	if x or y or key!="" or ok or back: prefs.sound(ok or key.begins_with("choice"))
+	if back:
+		g.sound.one("leaf",null,-6,.76,.08,"Interface")
+	elif x or y or key!="" or ok:
+		prefs.sound(ok or key.begins_with("choice"))
+		if g.mode=="title" and (ok or key.begins_with("choice")): g.sound.one("metal",null,-9,1.21,.08,"Interface")
 	if modal!="":
 		if back or key=="no" or (ok and answer==0):
 			if modal=="witness": g.mode = "play"
@@ -145,6 +151,7 @@ func navigate() -> void:
 		"title":
 			g.cursor = posmod(g.cursor+y,TITLE.size())
 			if g.resume_data.is_empty() and g.cursor==0: g.cursor = 5 if y<0 else 1
+			if g.protected_slot and g.cursor==1 and y!=0: g.cursor = 5 if y<0 else 2
 			if ok:
 				match g.cursor:
 					0:
@@ -324,8 +331,11 @@ func prompts() -> void:
 	for entry in entries:
 		var cap := Label.new()
 		var label := key_hint(entry[1],entry[2])
+		if entry[0] in ["apply","back"]:
+			var mapped := preload("res://ui/veyr_input.gd").describe("accept" if entry[0]=="apply" else "cancel",g.use_pad)
+			if mapped!="": label = mapped.split(" or ")[0]
 		cap.text = label+"  "+entry[3]
-		if g.use_pad and label.length()<=2:
+		if g.use_pad and label in ["A","B","X","Y","LB","RB","LT","RT"]:
 			cap.text = "       "+entry[3]
 			var badge := TextureRect.new()
 			badge.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -392,6 +402,9 @@ func _draw() -> void:
 	if g.mode=="book": return
 	if g.mode in ["title","confirm","credits"] or (g.mode=="settings" and g.previous=="title"):
 		title_art()
+	if g.mode=="collection":
+		preload("res://scripts/last/letter.gd").cinema(self,g.intake.last)
+		return
 	if g.mode=="cinema":
 		preload("res://scripts/count/records.gd").ceremony(self,g.second)
 		return
@@ -407,6 +420,10 @@ func _draw() -> void:
 			heading("Passage to "+District.ROOMS[g.destination].name,320,181,19)
 		elif g.fade>0: box(-700,-480,2048,1280,Color(0,0,.05,g.fade*4))
 		return
+	if press_flash>0 and g.mode in ["settings","confirm","credits"] and g.previous!="pause":
+		var cy := 140+(1 if g.mode=="confirm" else parent_row)*27
+		part(preload("res://assets/environment/veyr/livery.png"),34,cy-6,0,27,27,13)
+		jewel(62,cy,3,GOLD)
 	if g.mode!="title": box(-700,-480,2048,1280,Color("02030cb5"))
 	match g.mode:
 		"title":

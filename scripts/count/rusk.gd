@@ -205,8 +205,13 @@ func receive(amount: int,force: float,_execution:=false) -> void:
 	if hp<=0 or preview: return
 	var total := mini(hp,amount)
 	hp -= total
-	blink = .105
-	game.fx.impact(position-Vector2(0,47),Color("ffda94"),total,int(force>=2.5))
+	blink = 0.0 if game.physical else .105
+	if game.physical:
+		var where := position-Vector2(0,47)
+		if game.hero.active_contact() and game.hero.struck.has(self): where = game.hero.strike_point
+		game.fx.confirm(self,total,"down" if hp<=0 else ("resist" if state in ["strike","lift","lower"] else "hurt"),where)
+	else:
+		game.fx.impact(position-Vector2(0,47),Color("ffda94"),total,int(force>=2.5))
 	cue("rusk_hurt")
 	mark("hurt")
 	if hp<=0:

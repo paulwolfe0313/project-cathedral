@@ -233,6 +233,21 @@ if app.params.set=='seal' then
   rect(51,132,27,1,'b') rect(52,141,26,1,'m')
   stamp(54,134,{'g...g.c.....g..g.g.c','.c.g..c.....g..g.g.c','..g...c.....g..g.g.c','.g.c..b.....b..b.c.b','c...c.c....c.c.c.c.c','b...b.cccc..c..b.b.b'})
  end)
+ layer('Palm – sloped bearing edge',function(f)
+  local c=f==0 and 'q' or 'c'
+  local h=f==0 and 'e' or 'g'
+  for j=0,8 do
+   local w=13+j//3
+   rect(64-w,128+j,2*w+1,1,'k')
+   rect(65-w,128+j,2*w-1,1,j%4==2 and 'd' or 'm')
+   p(65-w,128+j,'b') p(63+w,128+j,'c')
+   if j<6 then for x=55,73,4 do p(x,128+j,c) p(x+1,128+j,h) end end
+  end
+  rect(55,133,18,3,c) line(56,133,71,133,h) line(55,135,72,135,h)
+  line(49,137,79,137,'b') line(49,138,79,138,'k')
+  rect(51,139,27,7,'n')
+  stamp(54,140,{'g...g.c...g...g.g.g','.c.g..c...g...g.g.g','..g...c...g...g.g.g','.g.c..b....b.b..c.b','c...c.cccc..c...c.c'})
+ end)
  layer('Pulse – relief valve',function(f)
   if f<1 then return end
   for j=1,3 do
@@ -243,7 +258,7 @@ if app.params.set=='seal' then
   end
   if f==9 then line(63,56,65,56,'h') p(64,55,'w') end
  end)
- layer('Registration – contact and imprint',function() reg(64,126) reg(64,48) end,true)
+ layer('Registration – contact and imprint',function() reg(64,135) reg(64,48) end,true)
  tag('cold',0,0,1000) tag('bind',1,8,100) tag('set',9,9,1000)
  save('seal')
 end
@@ -487,7 +502,13 @@ if app.params.set=='equipment' then
   local a,j,pt=data(f) if a~=8 then return end
   local x,y=pt('off_grip')
   local kx,ky=pt('front_knee')
-  if math.abs(x-kx)<13 and y>ky-11 then x=kx+14 end
+  local gx,gy=x,y
+  if math.abs(x-kx)<13 and y>ky-11 then x=kx+13 end
+  y=math.min(87,y)
+  if gx~=x or gy~=y then
+   beam(gx,gy,x,y,1,2,'n','d','c')
+   line(gx-1,gy-2,gx+1,gy-2,'g')
+  end
   local w=j>=3 and j<=5 and 5 or 8
   disk(x,y,w,11,'n') disk(x,y,w-1,10,'m')
   for u=1,10 do
@@ -795,4 +816,344 @@ if app.params.set=='wall' then
  layer('Planted foot',function() reg(144,100) end,true)
  tag('stone',0,0,1000) tag('gallery',1,1,1000) tag('furnace',2,2,1000)
  save('bench')
+end
+
+
+if app.params.set=='vfx' then
+ local names={'grit','lime','clinker','fibers','chip','skim','roll','slide','sip','cancel','tooth','brass','rim','guide','pin','fall'}
+ start(64,48,96)
+ local function data(f) return f//6+1,f%6 end
+ layer('Lime – ridged toe and heel',function(f)
+  local a,j=data(f) if a~=2 then return end
+  local c=({ 'a','l','l','v','r','s' })[j+1]
+  line(26,35,28,35,c) line(30,35,35-j//2,35,c)
+  p(26,36,c) p(27,36,c) p(30,36,c) p(32,36,c) p(34,36,c)
+  if j<3 then p(29,35,'u') p(36,35,'t') p(36,34,'a') end
+ end)
+ layer('Ground – loose fragments',function(f)
+  local a,j=data(f)
+  if a==2 or a==9 or a==10 or a==12 or a==14 then return end
+  local wide=a==13 or a==15 or a==16
+  local count=wide and 17 or (a==5 and 3 or 7)
+  for k=0,count do
+   local dir=wide and (k%2==1 and 1 or -1) or -1
+   local o=k*7%5
+   local h=({.12,.63,1,.78,.27,0})[j+1]*(2+o)
+   local x,y=32+dir*(k%4+(j+1)*(.9+.83*o)),35-h*(wide and 2.5 or 1)
+   if a==1 or a==7 or a==8 then
+    local w=a==1 and 0 or (j<4 and 2 or 1)
+    local tint=o==1 and 'l' or 'H'
+    if k%2==0 then line(x,y,x+w,y,tint) else p(x,y+1,'r') end
+    if a==8 and j<4 then line(x-3,35,x+1,35,'t') end
+   elseif a==3 or wide or a==5 then
+    if a==5 then y=31-j*(k%3)+.65*j*j end
+    if dir<0 and a==5 then x=64-x end
+    disk(x,y,1,1,'n')
+    p(x,y,a==3 and 'd' or 'l')
+    p(x-1,y,a==3 and 'b' or 'v')
+    if j<3 then p(x,y-1,a==3 and 'c' or 't') end
+   elseif a==4 then
+    x=32-(j+1)*(1+o*.79) y=36+((k%4)-2)*(j+1)*1.4
+    line(x,y,x-3,y+2-k%4,'m') p(x-1,y,'c') if j<2 then p(x,y,'g') end
+   elseif a==6 or a==11 then
+    local dx=a==11 and (1+o)*(5-j)*.42 or (4-j)*.63
+    local dy=a==11 and o*.63 or (4-j)*1.37
+    y=y-(a==6 and j*(k%4) or 0)
+    line(x,y,x+dx,y+dy,j<3 and 'c' or 'b') p(x,y,j<2 and 'w' or 'g')
+   end
+  end
+ end)
+ layer('Glass and brass – single bright beat',function(f)
+  local a,j=data(f)
+  if a~=9 and a~=10 and a~=12 then return end
+  if a==10 and j>=3 then return end
+  local x,y=32+(a==10 and -j or 0),36-j
+  local w=({2,4,2,1,0,0})[j+1]
+  if a==10 then w=w//2 end
+  line(x-w,y,x+w,y,j<3 and 'g' or 'c') line(x,y-w,x,y+w,j<3 and 'h' or 'g')
+  if j<3 then p(x,y,'w') end
+  if a==9 then
+   for k=1,4 do
+    p(32+math.sin(k*2)*(4+j),36-k-j*2,k%2==0 and 'c' or 'h')
+   end
+  end
+ end)
+ layer('Fine fall • slack overhead',function(f)
+  local a,j=data(f)
+  if a~=14 then return end
+  for k=0,12 do
+   local x,y=32+k*17%27-13,33-j*6+k%6
+   line(x,y,x,y+1+k%2,k%3==1 and 'v' or 'l')
+  end
+ end)
+ layer('Registration • contact',function() reg(32,36) end,true)
+ for j,id in ipairs(names) do tag(id,j*6-6,j*6-1,id=='lime' and 94 or 39) end
+ save('bite')
+
+ start(64,64,80)
+ layer('Evidence – bracing hand and paper',function(f)
+  if f>=8 then return end
+  local x,y=31,31
+  line(40,35,46,27,'n') line(41,35,46,28,'l')
+  stamp(33,21,{'nlltttttttlln','ntTTTTtttttln','nlTTttTTtttln','ntTttttttttln','ntttllllllltn','nltllllltlltn','nlltltltlttln','nltllllttttln','nltllllllllln','nttttttttllln','ntttttttTtln.','nttttllltln..','nlllllllnn...'})
+  stamp(42,20,{'nnnn.','nlTln','nlmln','nllmn','.nnnn'})
+  for j=1,f+1 do
+   line(35,23+j,37+(j*3)%6,23+j,'H')
+   p(37+j%3,23+j,'r')
+  end
+ end)
+ layer('Tally • fitting grooves',function(f)
+  if f<16 or f>=24 then return end
+  local n=f-16
+  local x=34+math.min(n,4)*2
+  stamp(x,25,{'..nnnnn','..nggcn','nnnhccn','ngccmcn','ncbcnbn','ngcgcbn','nbcbmbn','nnnnnnn'})
+  line(x+4,28,x+4,30,'h')
+ end)
+ layer('Sleeve • resisted pull or knock',function(f)
+  if f>=32 then return end
+  local a,j=f//8,f%8
+  local x,y=32,32
+  if a==0 then
+   x=32+j%2*5 y=28+j
+   line(x+1,y-2,x+7,y-6,'n') p(x+6,y-5,'v')
+  elseif a==1 then
+   x=41+math.cos(j*tau/8)*7 y=32+math.sin(j*tau/8)*7
+   line(x-1,y-4,x+1,y+4,'n')
+  elseif a==2 then
+   x=34+math.min(j,4)*2
+  else
+   x=({34,39,48,39,32,33,32,32})[j+1] y=31-math.min(4,j)
+   if j==2 then p(51,27,'g') p(52,30,'t') end
+  end
+  beam(28,35,x,y,2,2,'n','r','a')
+  stamp(x-2,y-2,{'nnnnnn','ntTtln','nltlln','nmllmn','.nnnn.'})
+ end)
+ layer('Returned • trade the leather grip',function(f)
+  if f<32 or f>=40 then return end
+  local n=f%8
+  local x=32+({0,0,1,1,2,3,1,0})[n+1]
+  stamp(x-4,29,{'nnnnnnnn','ncttllbn','nbltmlmn','nmtmmmdn','nhmlmmdn','.nddkkn.'})
+  if n==2 or n==3 then line(x,30,x+4,28,'t') end
+ end)
+ layer('Count – mouth and brow',function(f)
+  if f<40 or f>=48 then return end
+  local j=f-40
+  local o=({0,0,1,2,1,0,1,0})[j+1]
+  line(32,31,36,31,'k')
+  if j~=6 then p(34,32,'T') p(35,32,'n') end
+  if j>=1 then
+   rect(33,35,4,1+o,'n') line(34,36+o,36,36+o,'m')
+   if o>0 then p(34,35,'t') end
+  end
+ end)
+ layer('Grate • inward tooth and ash cord',function(f)
+  if f<48 or f>=56 then return end
+  local u=f-48
+  stamp(31,26,{'......nrvn...','....nnvuan...','...nruurzvn..','...nvvarrvnn.','..nvrrnrvann.','.nuvn.nvvnn..','nzan.nrnvrn..','nnn.nrrnvan..','....nvn..nvn.','....nn...nn..'})
+  if u==0 or u>=6 then
+   stamp(29,32,{'.lt..','t.ltl','...ll'})
+  else
+   p(32-u,33+u//2,'a')
+  end
+ end)
+ layer('Hand • belted glass, pass, copper key',function(f)
+  if f<56 or f>=64 then return end
+  if f<60 then
+   stamp(29,26,{'..bcn..','..gm...','..tt...','.nlnn..','nuTttn.','nhcgun.','nggcbn.','nbcbmn.','.nmmn..'})
+  else
+   stamp(27,28,{'..ngccn...','.ngmnbcn..','.ngnnncn..','..nccbn...','...ncn....','...ngn....','...ngccn..','...nbnn...','...nbbn...'})
+  end
+  stamp(28,31,{'nlTtn','ntmln','.nmn.'})
+ end)
+ layer('Weft • articulate cuff and forearm',function(f)
+  if f<64 or f>=72 then return end
+  local j=f%8
+  stamp(29,29,{'.nnnnn.','nvlllan','nltttln','ntlllvn','nvvlvrn','nnvrrnn','.nnnnn.'})
+  if j%2==0 then p(31,31,'T') p(33,33,'l') end
+ end)
+ layer('Duty • cut-glass wick',function(f)
+  if f<72 then return end
+  local j=f%8
+  stamp(29,28,{'nnmcmmn','nbgngbn','nghgghn','nchwhcn','nbghgbn','nmcgcmn','nnmbmnn','..nnn..'})
+  p(31+math.floor(j/3),30+j%2,'w')
+  line(32,29,32+j%2,28-j%3,'g')
+ end)
+ layer('Registration – wrist or temple',function() reg(32,32) end,true)
+ for j,key in ipairs({'charcoal','spindle','tally','tap','exchange','question','tooth','pickup','cuff','wick'}) do tag(key,(j-1)*8,j*8-1,60) end
+ save('acting')
+end
+
+-- Separate corrective plate for pivots, the loose snag and an exchange of hands.
+if app.params.set=='stances' then
+ local folder=app.fs.filePath(app.params.mara)
+ local path=folder..'/../../characters/enemies/count/raker'
+ local src=Image{fromFile=path..'.png'}
+ local file=assert(io.open(path..'.points.json','rb'))
+ local row=json.decode(file:read('*a')).frames file:close()
+ local function index(f)
+  if f<8 then return nil end
+  if f<20 then return f-8 end
+  return f
+ end
+ start(144,96,27)
+ layer('Lot 47 – head leads, chin follows',function(f)
+  if f>=8 then return end
+  local styles={
+   {'.nnkddkkn.','nkllldddkn','nccbmkkkkn','nbmkbmkddn','nbcmhcbmkn','ncbmcdcbkn','.gbbcbbkn.','.mcbbkkn..','..ndkdkn..'},
+   {'.nnkddkkn.','nkllddddkn','nmbcccdkkn','nbddcmbmkn','ncnhbnhmkn','nbcgcbcbkn','.bmdbmbdn.','.mcccbmk..','..nkkdkn..'},
+   {'.nnkddkkn.','nkldddlmdn','nmmccccmbn','nbmdgmbmkn','ngnbhbnckn','nbccbcbgkn','.mbmkmbmn.','.mbcccbk..','..ndmkkn..'},
+   {'.nnkddkkn.','nkllddddkn','nkkdmcccbn','nkmmbmdmbn','nkbccbncgn','nkbmgcccbn','.ndcbdbgn.','..kmbccm..','..nkdkdn..'},
+   {'.nnkddkn..','nklllddkn.','nddkkmccg.','nkkdmdmbn.','.kmbmcgnhn','.kdmbdccbn','..dmccbkgn','..nddbccm.','...ndkmdn.'}
+  }
+  local ix=({1,2,3,3,4,4,5,5})[f+1]
+  stamp(67,44,styles[ix])
+  if f==7 then p(74,48,'h') p(73,48,'n') p(75,48,'g') end
+ end)
+ layer('Grate tender – retained original gesture base',function(f)
+  local n=index(f) if not n then return end
+  local a=row[n+1]
+  local clip=n<12 and a[12]+3 or 101
+  for y=0,94 do for x=-41,clip do
+   local c=src:getPixel(n%8*176+56+x,n//8*96+y)
+   if C.rgbaA(c)>0 then p(42+x,y,c) end
+  end end
+ end)
+ layer('Rake – draw through, turn edge-on, exchange',function(f)
+  local n=index(f) if not n then return end
+  local a=row[n+1]
+  local x,y,u,v=42+a[10],88+a[11],42+a[12],88+a[13]
+  local function hand(xx,yy,high)
+   stamp(xx-3,yy-2,high and {'nnnnnnn','netttin','nljqqln','nqeqljn','nrjrjn.'} or {'nnnnnnn','nqttttn','nljljln','nqlejjn','.nrrnn.'})
+  end
+  if n<12 then
+   local use=n<8
+   local length=({30,21,15,9,8,10,14,26,17,7,9,26})[n+1]
+   local lift=({2,1,-2,-3,-3,-2,0,2,-5,-12,-13,-9})[n+1]
+   local tx,ty=u+length,v+lift
+   beam(x-6,y-2,tx,ty,1,1,'n','d','c')
+   line(x-6,y-2,tx,ty,'m')
+   for j=1,3 do p(x-j*2,y-2,'c') end
+   local span=use and 7 or ({5,2,3,5})[n-7]
+   beam(tx,ty-span,tx,ty+span,1,1,'n','r','a')
+   for j=-span,span,3 do
+    line(tx-1,ty+j,tx-6,ty+j+2,'n') line(tx-1,ty+j-1,tx-5,ty+j+1,'u')
+   end
+   if use then
+    local q=({0,.15,.43,1,1,.72,.25,0})[n+1]
+    local hx,hy=u+q*(length-4),v+q*(lift-4)
+    beam(u-4,v-2,hx,hy,1,1,'n','q','e')
+    hand(hx,hy,n==4)
+    local px=n>=4 and hx+1 or tx-5
+    local py=n>=4 and hy+1 or ty-4
+    if n<=5 then stamp(px,py,{'.tt.', 'tltl','..lt'}) end
+   else hand(u,v,false) end
+   hand(x,y,true)
+  else
+   local t=({0,.22,.39,.56,.72,.92,1})[n-19]
+   local h=1-math.abs(t*2-1)
+   local ux,uy=x+(u-x)*t,y+(v-y)*t-h*5
+   local vx,vy=u+(x-u)*t,v+(y-v)*t+h*4
+   beam(x,y,ux,uy,2,1,'o','j','q') beam(u,v,vx,vy,2,1,'o','r','v')
+   hand(ux,uy,true) hand(vx,vy,false)
+   p(ux,uy-2,'g')
+   stamp(42+a[7],82+a[8],{'......nrvn...','....nnvuan...','...nruurzvn..','...nvvarrvnn.','..nvrrnrvann.','.nuvn.nvvnn..','nzan.nrnvrn..','nnn.nrrnvan..','....nvn..nvn.','....nn...nn..'})
+  end
+ end)
+ layer('Guide – head, footing and support',function(f)
+  if f<8 then reg(72,48) return end
+  reg(42,88)
+  local a=row[index(f)+1]
+  reg(42+a[10],88+a[11]) reg(42+a[12],88+a[13])
+ end,true)
+ tag('turn',0,5,17) tag('glance',6,7,115) tag('lint',8,15,175) tag('measure',16,19,100) tag('exchange',20,26,115)
+ save('stances')
+end
+
+-- Ropewalk, secondary plane. One eight-second deck circuit.
+if app.params.set=='loader' then
+ start(96,108,32)
+ local function pose(f)
+  local x=({34,34,35,36,37,38,39,39,38,37,35,32,29,26,23,21,21,21,21,21,22,22,22,22,22,22,24,26,29,31,33,34})[f+1]
+  local load=({54,55,56,57,59,60,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,60,59,58,57,55,54})[f+1]
+  local lift=({0,0,0,0,0,0,0,0,0,1,4,9,16,24,33,43,54,61,64,64,64,62,56,48,37,25,14,7,2,0,0,0})[f+1]
+  local reach=({0,1,2,3,4,5,5,4,3,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0})[f+1]
+  return x,load,90-lift,reach
+ end
+ layer('Narrow loading recess',function()
+  for n=1,6 do
+   arc(61,47,34-n,41-n,n%2==1 and 'o' or 's',math.pi,tau)
+  end
+  for _,x in ipairs({11,84}) do
+   rect(x,43,7,52,'o') line(x+2,48,x+2,92,'r')
+   rect(x-2,40,11,5,'s') line(x-2,40,x+8,40,'v')
+  end
+  rect(39,36,45,55,'o')
+  for x=41,81,5 do line(x,37,x,90,'s') end
+  for j=0,1 do
+   rect(9,91+j*4,79,4,'n') line(10,91+j*4,85,91+j*4,'r')
+   line(12,92+j*4,85,92+j*4,'s')
+  end
+  line(10,90,85,90,'v') line(49,90,72,90,'l')
+ end)
+ layer('Freight • folded uniforms and wagon',function(f)
+  local x,w,h=pose(f)
+  for u=-8,8,16 do
+   line(w+u,0,w+u,h-13,'d') line(w+u+1,0,w+u+1,h-13,'l')
+   for k=h-15,0,-6 do p(w+u,k,'c') end
+   disk(w+u,h-2,2,2,'n') p(w+u,h-2,'l')
+  end
+  rect(w-13,h-5,26,3,'k') line(w-12,h-5,w+12,h-5,'b')
+  rect(w-10,h-17,21,12,'n')
+  for j=1,3 do
+   local y=h-5-j*4
+   rect(w-9+j%2,y+1,18,3,j==1 and 'j' or j==2 and 'r' or 'd')
+   line(w-8,y+1,w+8,y+1,j==1 and 'q' or j==2 and 'H' or 'l')
+   line(w-7,y+2,w-4,y+2,'r')
+  end
+  for u=-7,7,14 do line(w+u,h-18,w+u,h-4,'l') p(w+u,h-17,'t') end
+  stamp(w-4,h-13,{'nnnnnnn','nllllln','nlmmmln','nltmtln','nnnnnnn'})
+ end)
+ layer('Feet • leave under the running hook',function(f)
+  local x,w,h,r=pose(f)
+  local back=({0,0,1,1,1,1,1,1,1,1,2,4,6,4,2,0,0,0,0,0,0,0,0,0,0,1,3,5,5,4,2,1})[f+1]
+  local rear=math.min(32,math.max(15,x-6-back))
+  local lead=math.min(44,math.max(26,x+5+back))
+  local dy=(f==10 or f==11 or f==29) and 2 or 0
+  local dy2=(f==13 or f==14 or f==26 or f==27) and 3 or 0
+  beam(x-2,77,rear,88-dy,2,1,'n','s','v')
+  beam(x+2,77,lead,88-dy2,2,1,'n','r','a')
+  line(rear-1,89-dy,rear+4,89-dy,'n')
+  line(lead-1,89-dy2,lead+4,89-dy2,'n')
+  p(lead+2,88-dy2,'l') p(rear+1,88-dy,'r')
+ end)
+ layer('Shoulder yoke • observe the rising load',function(f)
+  local x,w,h,r=pose(f)
+  local up=(f>=13 and f<=24) and 1 or 0
+  local y=64+round(r*.4)-up
+  local head=x+2+round(r*.55)
+  beam(x,77,head-2,y+1,4,3,'o','j','q')
+  line(x-2,76,head+2,y+3,'l') line(x-1,76,head+3,y+3,'d')
+  line(x-4,75,x+4,75,'d')
+  stamp(head-4,y-9,{'..nnnnnn.','.nrbblbn.','nmdmlmmn.','nmlttllln','njjllnlbn','nrrllmln.','.nrdlln..','..nnrnn..'})
+  if up==1 then p(head+2,y-6,'t') p(head+3,y-6,'n') end
+  local contact=(f<=8 or f>=30)
+  local hand=contact and w-11 or x+6
+  local hy=contact and 76 or (f==9 and 72 or 78)
+  local elbow=x+4+r
+  beam(head-3,y+3,elbow,72,2,1,'o','r','v')
+  beam(elbow,72,hand,hy,1,1,'n','j','q')
+  rect(hand-1,hy-1,3,2,'l') p(hand+1,hy-1,'t')
+ end)
+ layer('Fixed lintel • rigging stop',function()
+  rect(38,32,52,6,'n') rect(39,33,50,3,'r')
+  line(39,33,88,33,'v') line(47,35,77,35,'s')
+  for _,x in ipairs({40,80}) do bolt(x,35,false) end
+  line(41,40,50,40,'r') line(72,40,81,40,'r')
+ end)
+ layer('Guide • deck toe and travelling hook',function(f)
+  local x,w,h=pose(f)
+  reg(x,90) reg(w,h)
+ end,true)
+ tag('load',0,7,250) tag('clear',8,15,250) tag('observe',16,23,250) tag('return',24,31,250)
+ save('sky_load')
 end

@@ -186,7 +186,7 @@ func inventory() -> void:
 		hit(id,x-20,y-21,42,43)
 		var rar := status(k)
 		jewel(x,y+17,2,TEAL if rar=="Rare" else GOLD if rar=="Unique" else FAINT)
-		if k in g.gear.values(): icon(14,x+13,y-12)
+		if k in g.gear.values(): stamp(6,x+13,y-12)
 		if focus:
 			jewel(x-19,y,2,IV)
 			jewel(x+19,y,2,IV)
@@ -203,7 +203,7 @@ func inventory() -> void:
 			item(k,x,276)
 			hit("worn"+k,x-17,259,34,36)
 		else: icon([2,9,10][i],x,276,Color("887d89"))
-		text_at(["Blade","Armor","Relic"][i],x,305,10,FAINT)
+		text_at(["Weapon","Armor","Relic"][i],x,305,10,FAINT)
 	panel(407,48,219,264)
 	var key := selected()
 	if key=="":
@@ -283,7 +283,7 @@ func skills() -> void:
 	if not owned: choice("apply","Light pane" if ready else "Unlit path",536,239,152,true,not ready,22)
 	else: text_at("Pane restored",536,243,12,TEAL)
 	if g.from_font: choice("refund",key_hint("X","X")+"   Return points",536,266,152,false,false,22)
-	else: text_at("Refunds at a font",536,270,11,FAINT)
+	else: text_at("Refunds at rest",536,270,11,FAINT)
 	lens()
 
 func map_key() -> void:
@@ -329,9 +329,10 @@ func draw_records() -> void:
 	heading("Intake   ·   XLVII",148,74,17,GOLD)
 	rule(148,83,218)
 	var facts: Array[String] = []
+	if g.flags.has("last.revision") and g.flags.has("intake.keys"): facts.append("Intake Keys   ·   Service grille")
 	if c.has("drawer") and not c.has("legacy"): facts.append("Two turns, like Edrin’s belt.")
 	if c.has("slip"): facts.append("First bell   ·   XLVII lowered.")
-	if c.has("rubbing"): facts.append("Rusk signed the damp page.")
+	if c.has("rubbing"): facts.append("Rusk signed the page.")
 	if c.has("heard.rusk1"): facts.append("He sealed the cage at dawn.")
 	if c.has("proof"): facts.append("Two entries. Different prints.")
 	if c.has("heard.edrin.2"): facts.append("Edrin came back for me.")
@@ -349,18 +350,27 @@ func draw_records() -> void:
 		if not str(flag).begins_with("count.heard."): continue
 		var id: String = str(flag).get_slice(".",2)
 		if id.begins_with("rusk"):
-			lines.append(["Rusk",records.SCRIPT[id.right(1).to_int()]])
+			lines.append(["Rusk   ·   Weigh Yard",records.SCRIPT[id.right(1).to_int()]])
 		else:
 			var row: Array = c.speech.LINES.get(id,preload("res://scripts/intake/voices.gd").LINES.get(id,[]))
 			var n := str(flag).get_slice(".",3).to_int()
-			if n>0 and n<row.size(): lines.append([row[0],row[n]])
+			if n>0 and n<row.size():
+				var room := "West cells" if id.begins_with("collect") or id=="fragment" else ""
+				if id in ["shelf","mark","shutter","slats","trough","post","confide","wages"]: room = "Linen Hall"
+				elif id in ["patch","first","wait","now","freed","late","slip","slip_back","ring"]: room = "West cells"
+				elif id in ["aligned","manifest","edrin"]: room = "Count Room"
+				elif id in ["flood","latch","sluice"]: room = "Bell Foundry"
+				elif id in ["desk","relief","grille"]: room = "Counting gallery"
+				elif id in ["seal","strips"]: room = "Freight line"
+				elif id=="rubbing": room = "Receiving Office"
+				lines.append([str(row[0])+("   ·   "+room if room!="" else ""),row[n]])
 	var pages := maxi(1,ceili(lines.size()/3.))
 	sheet = mini(sheet,pages-1)
 	for j in 3:
 		var index := lines.size()-1-(sheet*3+j)
 		if index<0: break
 		var row: Array = lines[index]
-		text_at(row[0],288,104+57*j,11,TEAL,-1)
+		text_at(row[0],288,104+57*j,11,TEAL,-1,297)
 		prose(row[1],288,120+57*j,297,11,IV)
 	text_at("↑ ↓    "+str(sheet+1)+" / "+str(pages),438,291,11,FAINT)
 	choice("record",records.title(g,"recall")+"   Return to map",148,297,171,true,false,21)
@@ -379,6 +389,12 @@ func guide() -> void:
 		["Turn page   /   close","Z Q   /   Esc","LB RB   /   B"],
 		["Pack   Stats   Rose   Map","I   C   T   M","View then RB"],
 		["Pan   /   zoom   /   center","Shift + WASD   /   R F   /   Home","Right stick   /   RT LT   /   R3"]]
+	var inputs = preload("res://ui/veyr_input.gd")
+	for action in inputs.TABLE:
+		var bind: Array = inputs.TABLE[action]
+		for k in [1,2]:
+			var phrase := inputs.describe(action,k==2)
+			if phrase!="" and bind[k]!="": rows[bind[0]][k] = str(rows[bind[0]][k]).replace(bind[k],phrase)
 	for j in 3: text_at(["Action","Keyboard and mouse","Xbox"][j],40+j*198,67,14,GOLD,-1,185,true)
 	for i in rows.size():
 		var y := 86+i*19

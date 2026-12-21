@@ -53,6 +53,7 @@ func _sound(id: String) -> void:
 	game.intake.cue(id,position)
 
 func change_state(next: String,seconds: float) -> void:
+	if state=="strike" or next=="strike": _drop_contact()
 	state = next
 	timer = seconds
 	duration = maxf(seconds,.001)
@@ -62,7 +63,8 @@ func change_state(next: String,seconds: float) -> void:
 		"dead":
 			danger = false
 			_sound("watch_fall")
-		"stun": game.sound.one("block",position)
+		"stun":
+			if guard_break: game.sound.one("block",position)
 	_pose()
 	if art: art.queue_redraw()
 

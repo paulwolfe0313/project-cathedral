@@ -1,4 +1,10 @@
-# Art direction | Iron, glass and an overhead sea
+# Art direction | Veyr and the Ninth Intake
+
+## 4D.4 production decisions
+
+Use **Project Cathedral** alone on the live opening. Let the tower arch frame a complete walled city. The wall returns behind the cathedral, King's watch and prison. The outside stays concealed. Reserve sharp brass for the player's next decision. Carry the royal circle from the shutter to the sealed report, the number from shoulder to cage and the palm from the Witness Seal to the duplicated record. Compare the living porter's adjusted grip with the externally pulled wrist and the ash raker's independent habit. Give each dangerous hand empty space.
+
+The opening now uses dry cloth, soot, chalk, kiln light, stained glass and blackened iron. Keep the bindings and shelves legible with effects off. See [current evidence](veyr/HANDOFF.md), [room cuts](veyr/masonry.md), [contact sheets](veyr/motion.md) and [future cast](VEYR_CAST.md). The older maritime direction below survives in earlier districts and technical history.
 
 ## 4D.3 production decisions
 

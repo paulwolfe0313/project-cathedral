@@ -81,7 +81,7 @@ func restart() -> void:
 		game.fx.geometry = guides
 		game.sound.muted["Master"] = quiet
 		game.sound.mix_levels(game.sound.levels.x,game.sound.levels.y,game.sound.levels.z)
-	get_window().title = "The Held Sea   /   %s   /   No saves   /   U returns to drill" % Trial.LABELS[version]
+	get_window().title = "Project Cathedral   /   %s   /   No saves   /   U returns to drill" % Trial.LABELS[version]
 
 func _explain(source: String,amount: int) -> void:
 	var p = game.hero

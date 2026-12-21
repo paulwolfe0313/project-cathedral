@@ -167,7 +167,10 @@ func chart() -> void:
 			if k=="key" or k=="bell": at.y -= 9
 			if i==17 and (g.bound==id or g.bound==k): draw_arc(at,9,0,TAU,24,TEAL)
 			if i==27 and not g.seen.has(k): draw_circle(at,6,BG)
-			icon(i,at.x,at.y)
+			if k=="witness": stamp(0,at.x,at.y)
+			else: icon(i,at.x,at.y)
+		if id in ["yard","cistern","ropewalk"]:
+			stamp({"yard":1,"cistern":3,"ropewalk":2}[id],tile.get_center().x,tile.get_center().y-4)
 		if id in ["weir","kiln"]:
 			var won: bool = g.flags.has("boss."+id+(".antler" if id=="weir" else ".pell"))
 			icon(21 if won else 20,tile.get_center().x,tile.get_center().y+4)
@@ -179,6 +182,7 @@ func chart() -> void:
 	var spot := to_view(hero_mark())-Vector2(0,8)
 	halo(spot,12,Color("65f9fe90"))
 	icon(16,spot.x,spot.y)
+	for step in 4: box(spot.x+(7+step)*g.hero.facing,spot.y-3+step,1,7-step*2,IV)
 	var center := room_at(local_mark())
 	for s in [-1,1]:
 		for d in [Vector2.UP,Vector2.RIGHT]: line(ORIGIN+d*s*5,ORIGIN+d*s*9,IV if center else GOLD)

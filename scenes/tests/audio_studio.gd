@@ -306,7 +306,7 @@ func _draw_wave() -> void:
 func _draw() -> void:
 	hits.clear()
 	box(0,0,640,360,BG)
-	draw_texture_rect(CITY,Rect2(0,0,640,360),false,Color(.46,.53,.64,.7))
+	draw_texture_rect(preload("res://assets/environment/veyr/ring.png"),Rect2(0,0,640,360),false,Color(.46,.53,.64,.7))
 	box(0,0,640,360,Color("09091669"))
 	heading("Audio Studio",320,31,22)
 	rule(186,24,91)

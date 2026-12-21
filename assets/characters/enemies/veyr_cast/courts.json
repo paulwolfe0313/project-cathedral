@@ -1,0 +1,103 @@
+{ "frames": [
+   {
+    "filename": "courts 0.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 640, "h": 360 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 640, "h": 360 },
+    "sourceSize": { "w": 640, "h": 360 },
+    "duration": 500
+   },
+   {
+    "filename": "courts 1.aseprite",
+    "frame": { "x": 640, "y": 0, "w": 640, "h": 360 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 640, "h": 360 },
+    "sourceSize": { "w": 640, "h": 360 },
+    "duration": 500
+   },
+   {
+    "filename": "courts 2.aseprite",
+    "frame": { "x": 1280, "y": 0, "w": 640, "h": 360 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 640, "h": 360 },
+    "sourceSize": { "w": 640, "h": 360 },
+    "duration": 500
+   },
+   {
+    "filename": "courts 3.aseprite",
+    "frame": { "x": 1920, "y": 0, "w": 640, "h": 360 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 640, "h": 360 },
+    "sourceSize": { "w": 640, "h": 360 },
+    "duration": 500
+   },
+   {
+    "filename": "courts 4.aseprite",
+    "frame": { "x": 0, "y": 360, "w": 640, "h": 360 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 640, "h": 360 },
+    "sourceSize": { "w": 640, "h": 360 },
+    "duration": 500
+   },
+   {
+    "filename": "courts 5.aseprite",
+    "frame": { "x": 640, "y": 360, "w": 640, "h": 360 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 640, "h": 360 },
+    "sourceSize": { "w": 640, "h": 360 },
+    "duration": 500
+   },
+   {
+    "filename": "courts 6.aseprite",
+    "frame": { "x": 1280, "y": 360, "w": 640, "h": 360 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 640, "h": 360 },
+    "sourceSize": { "w": 640, "h": 360 },
+    "duration": 500
+   },
+   {
+    "filename": "courts 7.aseprite",
+    "frame": { "x": 1920, "y": 360, "w": 640, "h": 360 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 640, "h": 360 },
+    "sourceSize": { "w": 640, "h": 360 },
+    "duration": 500
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.7-x64",
+  "image": "courts.png",
+  "format": "RGBA8888",
+  "size": { "w": 2560, "h": 720 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "release", "from": 0, "to": 0, "direction": "forward", "color": "#000000ff" },
+   { "name": "market", "from": 1, "to": 1, "direction": "forward", "color": "#000000ff" },
+   { "name": "staging", "from": 2, "to": 2, "direction": "forward", "color": "#000000ff" },
+   { "name": "ascent", "from": 3, "to": 3, "direction": "forward", "color": "#000000ff" },
+   { "name": "parapet", "from": 4, "to": 4, "direction": "forward", "color": "#000000ff" },
+   { "name": "kennel", "from": 5, "to": 5, "direction": "forward", "color": "#000000ff" },
+   { "name": "casting", "from": 6, "to": 6, "direction": "forward", "color": "#000000ff" },
+   { "name": "records", "from": 7, "to": 7, "direction": "forward", "color": "#000000ff" }
+  ],
+  "layers": [
+   { "name": "Within the ring", "opacity": 255, "blendMode": "normal" },
+   { "name": "Distant trades", "opacity": 255, "blendMode": "normal" },
+   { "name": "Kiln air", "opacity": 255, "blendMode": "normal" },
+   { "name": "Masonry", "opacity": 255, "blendMode": "normal" },
+   { "name": "District", "opacity": 255, "blendMode": "normal" },
+   { "name": "Floor", "opacity": 255, "blendMode": "normal" },
+   { "name": "Lamps", "opacity": 255, "blendMode": "normal" },
+   { "name": "Foreground", "opacity": 255, "blendMode": "normal" }
+  ]
+ }
+}

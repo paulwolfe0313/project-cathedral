@@ -15,13 +15,22 @@ var recovered := false
 func _enter_tree() -> void:
 	physical = Edition.production(self)
 	if has_meta(&"intake_campaign"): save_path = ""
+	var launch := OS.get_cmdline_user_args()
+	for arg in launch:
+		if not arg.begins_with("--last-slot"): continue
+		save_path = ""
+		var n := arg.trim_prefix("--last-slot=")
+		if "--trial" in launch and "--intake" in launch and n.is_valid_int() and n.length()<=8 and n.to_int()>0 and str(n.to_int())==n:
+			var folder := "res://reviews/held_sea/4d5/lab/"+n
+			if DirAccess.make_dir_recursive_absolute(folder)==OK: save_path = folder+"/character.json"
+		return
 	if save_path==Chronicle.SAVE and (Chronicle.review_run() or get_parent()!=get_tree().root):
 		save_path = ""
 		# A fixed laboratory slot is opt-in and cannot address a personal file.
 		var args := OS.get_cmdline_user_args()
 		if physical and "--trial" in args and "--intake-slot" in args:
-			DirAccess.make_dir_recursive_absolute("res://reviews/held_sea/4d4/lab")
-			save_path = "res://reviews/held_sea/4d4/lab/character.json"
+			DirAccess.make_dir_recursive_absolute("res://reviews/held_sea/4d5/lab/1")
+			save_path = "res://reviews/held_sea/4d5/lab/1/character.json"
 @onready var hero := $Knight
 @onready var camera: Camera2D = $Camera
 @onready var hud := $HUD/Display
@@ -127,6 +136,11 @@ func begin(resume: bool) -> void:
 	var snap := resume_data.duplicate(true) if resume else {}
 	if physical and not resume:
 		snap = {"items":[],"gear":{"weapon":"","armor":"","relic":""},"flags":{"intake.lot":true},"bound":"lot47"}
+		var args := OS.get_cmdline_user_args()
+		var archive := has_meta("count_lab") or (Chronicle.review_run() and ("--prior-intake" in args or has_meta("prior_intake")))
+		for arg in args:
+			if arg.begins_with("--count=") and "--trial" in args: archive = true
+		if not archive: snap.flags["last.revision"] = 1
 	found = ""
 	save_failed = false
 	items = snap.get("items",["blade"])
@@ -148,7 +162,7 @@ func begin(resume: bool) -> void:
 	hero.flask_capacity = int(snap.get("capacity",0)) if flags.has("intake.lot") else 3
 	Gear.apply_build(self)
 	respawn()
-	if current=="intake": sound.one("lock",null,-6,.89)
+	if current=="intake" and not intake.last: sound.one("lock",null,-6,.89)
 	if not resume:
 		if physical: second.fixture()
 		save_now()
@@ -331,6 +345,8 @@ func _ready() -> void:
 	for kind in Opponent.TITLES:
 		Opponent.Motion.read_sheet(kind,TrialOpponent.REELS if hero.variant>0 else Opponent.Motion.PATH)
 	hero.game = self
+	# Decode the layered opening rig before the first cinematic frame.
+	if physical: preload("res://scripts/player/soldier/last_baton.gd").readback()
 	# Warm weapon and vial rig metadata on the title rather than a timed attack.
 	hero.art.rig.select(1,false,true)
 	hero.art.rig.select(1,true)
@@ -366,7 +382,7 @@ func _exit_tree() -> void:
 func _process(_dt: float) -> void:
 	approach.update()
 	hero.visible = mode not in ["title","confirm"] and not (mode=="settings" and previous=="title")
-	orchestra.follow(visible and hero.visible and mode!="credits")
+	orchestra.follow(visible and hero.visible and mode!="credits" and not (mode=="book" and hud.return_to=="title"))
 
 func playing() -> bool:
 	return mode == "play" and freeze<=0 and not closing_menu
@@ -410,6 +426,11 @@ func enter(place: String, anchor: String) -> bool:
 	intro = 0.0 if intake else 2.1
 	notice_time = 0
 	second.mount(anchor)
+	if intake and intake.last:
+		if intake.last.intro: mode = "collection"
+		if anchor=="lot47" and not intake.has("subdued"):
+			hero.facing = -1
+			hero.art.scale.x = -1
 	_track(0,true)
 	approach.plan(self)
 	return true
@@ -553,6 +574,9 @@ func _physics_process(delta: float) -> void:
 		if victory_delay<=0:
 			mode = "victory"
 			return
+	if mode=="collection":
+		intake.last.cinema(delta)
+		return
 	if mode=="cinema":
 		second.cinema_step(delta)
 		return
@@ -581,7 +605,7 @@ func _physics_process(delta: float) -> void:
 func die() -> void:
 	hero._cancel()
 	mode = "dead"
-	transition = 1.8
+	transition = .96 if intake and intake.last and not intake.has("subdued") else 1.8
 
 func _track(delta: float, snap := false) -> void:
 	var half := Vector2(320,180) if DisplayServer.get_name()=="headless" else get_viewport_rect().size/2

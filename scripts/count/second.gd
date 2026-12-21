@@ -162,7 +162,7 @@ func mount(anchor: String) -> void:
 	if g.intake and has("legacy") and not has("legacy_tag"):
 		remember("legacy_tag")
 		g.intake.words.read("visitor")
-	if g.intake and g.intake.has("keys"):
+	if g.intake and not g.intake.last and g.intake.has("keys"):
 		remember("drawer")
 		remember("keyring")
 	token.queue_redraw()
@@ -254,6 +254,7 @@ func cinema_step(dt: float) -> void:
 	for k in 4:
 		if elapsed>=[8.54,9.92,11.60,13.86][k] and elapsed<[9.8,11.55,13.76,14.95][k]: current = k
 	if current!=line and current>=0:
+		g.sound.duck = .34
 		event("speech"+str(current))
 		remember("heard.rusk"+str(current))
 		remember("noticed")
@@ -347,7 +348,9 @@ func use(id: String) -> void:
 	var pair: String = g.current+"/"+id
 	match pair:
 		"office/archive":
-			if not has("bolt"): return speech.read("barred")
+			if not has("bolt"):
+				g.sound.one("lock",g.hero.position,-4,.66,.5)
+				return speech.read("barred")
 		"archive/office":
 			if not has("bolt"): return earn("bolt","lock","Office stair unbolted")
 		"yard/lift","lift/yard":
@@ -355,7 +358,7 @@ func use(id: String) -> void:
 				if not has("tally"): return speech.read("seal")
 				return earn("freight","gate","The upper gate stands open")
 		"ropewalk/intake":
-			if not has("stair"): return earn("stair","gear","Wash stair lowered   ·   Both ways")
+			if not has("stair"): return earn("stair","gear","Service stair lowered   ·   Both ways")
 		"cistern/lift":
 			if not has("sluice"): return speech.read("flood")
 		"cistern/shortcut":
@@ -387,6 +390,9 @@ func use(id: String) -> void:
 
 func earn(key: String,cue: String,note: String) -> void:
 	remember(key)
+	if key in ["freight","hatch"]:
+		g.sound.one("ring",g.hero.position,-4,1.29)
+		g.sound.one("metal",g.hero.position,-6,.79)
 	token.queue_redraw()
 	sound(cue,g.hero.position)
 	g.say(note)

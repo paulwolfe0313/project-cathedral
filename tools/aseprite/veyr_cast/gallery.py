@@ -19,6 +19,12 @@ def split():
     chapter = {name: int(frame) for name, frame in re.findall(r'CAST (\w+) draw (\d+)', log)}
     heard = {name: json.loads(cues) for name, cues in re.findall(r'VOICES (\w+) (\[.*\])', log)}
     assert len(chapter) == len(heard) == len(ROWS) == 24
+    # The first deferred call has no previous present. Subsequent chapter
+    # markers are logged from frame_post_draw, before the counter advances.
+    offset = 1 if list(chapter.values())[:2] == [0,119] else 0
+    for i, (name, value) in enumerate(chapter.items()):
+        assert value + (offset if i else 0) == i*120
+        chapter[name] = i*120
     # Stream chunks in order to avoid holding an entire gallery in memory.
     frames = 0
     pcm = bytearray()
@@ -65,11 +71,16 @@ def split():
         assert peak > 0 and len(clip) == hz*16
         info = dict(start=chapter[name], rms_dbfs=round(db,2), peak=peak,
                     rails=samples.count(32767)+samples.count(-32768), events=heard[name])
-        print(name, info)
         report[name] = info
         entry['heard'] = heard[name]
         durations = json.loads((ASSETS/(name+'.json')).read_text(encoding='utf-8'))['frames']
         entry['starts'] = [sum(r['duration'] for r in durations[:j]) for j in range(32)]
+        first = entry['starts'][entry['cues'][0][0]-1]
+        intro = samples[:int(hz*2*(first-90)/1000)]
+        info['lead_peak'] = max(abs(min(intro)), max(intro))
+        info['first_mark_ms'] = first
+        info['first_above_minus_43_dbfs_ms'] = next((round(i*500/hz) for i,v in enumerate(samples) if abs(v)>232), None)
+        print(name, info)
     (BASE/'signals.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
 
 

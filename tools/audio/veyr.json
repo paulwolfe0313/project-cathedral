@@ -1,0 +1,605 @@
+{
+  "effects": [
+    {
+      "key": "fall_cry",
+      "duration": 1.6,
+      "variations": 2,
+      "bus": "Player vocals",
+      "source": "Short rising frightened scream while falling, cut breath",
+      "category": "count",
+      "loop": false,
+      "group": "count"
+    },
+    {
+      "key": "fall_crunch",
+      "duration": 1,
+      "variations": 2,
+      "bus": "Impacts",
+      "source": "Catastrophic body impact on dry stone, cloth and heavy dry bone crunch",
+      "category": "count",
+      "loop": false,
+      "group": "count"
+    },
+    {
+      "key": "slide",
+      "duration": 0.85,
+      "variations": 2,
+      "bus": "Player",
+      "source": "Coarse linen and bare palm sliding along dusty limestone, abrupt stop",
+      "category": "count",
+      "loop": false,
+      "group": "count"
+    },
+    {
+      "key": "heel",
+      "duration": 0.75,
+      "variations": 2,
+      "bus": "Bosses",
+      "source": "Massive iron heel on a brass tooth",
+      "category": "count",
+      "loop": false,
+      "group": "count"
+    },
+    {
+      "key": "ratchet",
+      "duration": 1,
+      "variations": 1,
+      "bus": "Bosses",
+      "source": "Tight double pawl locking a freight ratchet",
+      "category": "count",
+      "loop": false,
+      "group": "count"
+    },
+    {
+      "key": "weight_hit",
+      "duration": 1.5,
+      "variations": 2,
+      "bus": "Bosses",
+      "source": "Suspended iron block crashes against a slab shield, hard attack",
+      "category": "count",
+      "loop": false,
+      "group": "count"
+    },
+    {
+      "key": "hoist",
+      "duration": 1.6,
+      "variations": 1,
+      "bus": "Bosses",
+      "source": "Harness rope pulled taut, creak then rushing iron overhead",
+      "category": "count",
+      "loop": false,
+      "group": "count"
+    },
+    {
+      "key": "brass_throw",
+      "duration": 0.9,
+      "variations": 2,
+      "bus": "Weapons",
+      "source": "Heavy solid brass weight spinning rapidly past",
+      "category": "count",
+      "loop": false,
+      "group": "count"
+    },
+    {
+      "key": "strain",
+      "duration": 2,
+      "variations": 2,
+      "bus": "Enemy vocals",
+      "source": "Exhausted older living male officer straining against a pinned shield, deep breath",
+      "category": "count",
+      "loop": false,
+      "group": "count"
+    },
+    {
+      "key": "drawer",
+      "duration": 1.2,
+      "variations": 1,
+      "bus": "Environmental Effects",
+      "source": "Rusted ration drawer scraping stone then cord stretching taut",
+      "category": "count",
+      "loop": false,
+      "group": "count"
+    },
+    {
+      "key": "drain_rake",
+      "duration": 2,
+      "variations": 2,
+      "bus": "Enemies",
+      "source": "Iron rake pulls clinker over a bronze grate",
+      "category": "count",
+      "loop": false,
+      "group": "count"
+    },
+    {
+      "key": "pipe",
+      "duration": 1.5,
+      "variations": 1,
+      "bus": "Environmental Effects",
+      "source": "Muffled rounded hollow metallic knock through a dry speaking pipe",
+      "category": "count",
+      "loop": false,
+      "group": "count"
+    },
+    {
+      "key": "upper_watch",
+      "duration": 24,
+      "source": "High enclosed dry medieval city, distant cart wheel clicks over stone, work hammers in pairs, a muted muster horn and the wind under a lintel",
+      "variations": 1,
+      "group": "veyr",
+      "category": "veyr",
+      "bus": "Ambience",
+      "loop": true
+    },
+    {
+      "key": "linen_hall",
+      "duration": 12,
+      "source": "Working laundry loft under stone vault, slow linen sling rasp, stamp, small press creak, hot air sigh",
+      "variations": 1,
+      "group": "veyr",
+      "category": "veyr",
+      "bus": "Ambience",
+      "loop": true
+    },
+    {
+      "key": "brass_turn",
+      "duration": 0.55,
+      "source": "A fine brass bit enters an iron keyway and seats one pin",
+      "variations": 1,
+      "group": "veyr",
+      "category": "veyr",
+      "bus": "Environmental Effects",
+      "loop": false
+    },
+    {
+      "key": "ward_shake",
+      "duration": 0.7,
+      "source": "Small cluster of iron bars rattles sympathetically and settles",
+      "variations": 1,
+      "group": "veyr",
+      "category": "veyr",
+      "bus": "Environmental Effects",
+      "loop": false
+    },
+    {
+      "key": "refusal",
+      "duration": 0.5,
+      "source": "Stationary heavy square bolt resists and rattles a lever",
+      "variations": 1,
+      "group": "veyr",
+      "category": "veyr",
+      "bus": "Environmental Effects",
+      "loop": false
+    },
+    {
+      "key": "seal_thumb",
+      "duration": 1.1,
+      "source": "Skin presses cold copper and a crisp latch rings a delicate perfect fifth",
+      "variations": 1,
+      "group": "veyr",
+      "category": "veyr",
+      "bus": "Environmental Effects",
+      "loop": false
+    },
+    {
+      "key": "latch_back",
+      "duration": 0.5,
+      "source": "Thumb lifts small catch with a quiet two tone release, tight leather",
+      "variations": 1,
+      "group": "veyr",
+      "category": "veyr",
+      "bus": "Interface",
+      "loop": false
+    },
+    {
+      "key": "screen_stop",
+      "duration": 1.8,
+      "source": "Double iron dust grille scrapes upward with a chain jerk then one pawl catches",
+      "variations": 1,
+      "group": "veyr",
+      "category": "veyr",
+      "bus": "Environmental Effects",
+      "loop": false
+    },
+    {
+      "key": "chalk_heel",
+      "duration": 0.5,
+      "source": "Unshod callused foot on cold limestone, light toe drag after the heel",
+      "variations": 3,
+      "group": "veyr",
+      "category": "veyr",
+      "bus": "Environmental Effects",
+      "loop": false
+    },
+    {
+      "key": "cuff",
+      "duration": 0.55,
+      "source": "Hard steel loop bites a thin wire, abrupt pull against a dead load",
+      "variations": 1,
+      "group": "veyr",
+      "category": "veyr",
+      "bus": "Environmental Effects",
+      "loop": false
+    },
+    {
+      "key": "rusk_pin",
+      "duration": 4,
+      "source": "Iron plate squeals sideways held under a heavy weight with a pulse in the strained harness",
+      "variations": 1,
+      "group": "veyr",
+      "category": "veyr",
+      "bus": "Environmental Effects",
+      "loop": false
+    },
+    {
+      "key": "grd_one",
+      "duration": 1.8,
+      "source": "Gate Pikeman. Let a ferrule knock once on stone before the point comes forward",
+      "variations": 1,
+      "group": "veyr_cast",
+      "category": "veyr/cast",
+      "bus": "Enemy vocals",
+      "loop": false,
+      "study": "GRD-03"
+    },
+    {
+      "key": "grd_two",
+      "duration": 1.8,
+      "source": "Pass Inspector. Dry wax tap, then the tight double knock of wood on the buckler",
+      "variations": 1,
+      "group": "veyr_cast",
+      "category": "veyr/cast",
+      "bus": "Enemy vocals",
+      "loop": false,
+      "study": "GRD-06"
+    },
+    {
+      "key": "grd_three",
+      "duration": 1.8,
+      "source": "King’s Chain Guard. Separate the broad sweep of loose links from the abrupt lock of a taut chain",
+      "variations": 1,
+      "group": "veyr_cast",
+      "category": "veyr/cast",
+      "bus": "Enemy vocals",
+      "loop": false,
+      "study": "GRD-09"
+    },
+    {
+      "key": "grd_four",
+      "duration": 1.8,
+      "source": "Crown Halberdier. A sliding gauntlet and long iron scrape announce the two separate dangers",
+      "variations": 1,
+      "group": "veyr_cast",
+      "category": "veyr/cast",
+      "bus": "Enemy vocals",
+      "loop": false,
+      "study": "GRD-12"
+    },
+    {
+      "key": "bow_one",
+      "duration": 1.8,
+      "source": "Parapet Archer. A creaking limb resolves to one clean snap and a delayed wooden impact",
+      "variations": 1,
+      "group": "veyr_cast",
+      "category": "veyr/cast",
+      "bus": "Enemy vocals",
+      "loop": false,
+      "study": "BOW-03"
+    },
+    {
+      "key": "bow_two",
+      "duration": 1.8,
+      "source": "Crane Crossbowman. A tiny retaining click precedes a harsh bolt release and measured winding teeth",
+      "variations": 1,
+      "group": "veyr_cast",
+      "category": "veyr/cast",
+      "bus": "Enemy vocals",
+      "loop": false,
+      "study": "BOW-06"
+    },
+    {
+      "key": "bow_three",
+      "duration": 1.8,
+      "source": "Kennel Bowhunter. A short breath through teeth before a low string note, with no animal command during the release",
+      "variations": 1,
+      "group": "veyr_cast",
+      "category": "veyr/cast",
+      "bus": "Enemy vocals",
+      "loop": false,
+      "study": "BOW-09"
+    },
+    {
+      "key": "bow_four",
+      "duration": 1.8,
+      "source": "Royal Signal Archer. Let a soft flare hiss precede a distant falling whistle and a brief strike",
+      "variations": 1,
+      "group": "veyr_cast",
+      "category": "veyr/cast",
+      "bus": "Enemy vocals",
+      "loop": false,
+      "study": "BOW-12"
+    },
+    {
+      "key": "dol_one",
+      "duration": 1.8,
+      "source": "Mortar Bearer. A strained carrier strap gives way to a staggered clatter of hardened mortar",
+      "variations": 1,
+      "group": "veyr_cast",
+      "category": "veyr/cast",
+      "bus": "Enemy vocals",
+      "loop": false,
+      "study": "DOL-03"
+    },
+    {
+      "key": "dol_two",
+      "duration": 1.8,
+      "source": "Mallet Mason. Two light ticks from the pulling loop precede one blunt stone impact",
+      "variations": 1,
+      "group": "veyr_cast",
+      "category": "veyr/cast",
+      "bus": "Enemy vocals",
+      "loop": false,
+      "study": "DOL-06"
+    },
+    {
+      "key": "dol_three",
+      "duration": 1.8,
+      "source": "Scaffold Hauler. Rope strain, shoe drag and a stop against a timber buffer",
+      "variations": 1,
+      "group": "veyr_cast",
+      "category": "veyr/cast",
+      "bus": "Enemy vocals",
+      "loop": false,
+      "study": "DOL-09"
+    },
+    {
+      "key": "dol_four",
+      "duration": 1.8,
+      "source": "Bell Founder. The rivet creaks apart, then the jaws close with a single ringing bite",
+      "variations": 1,
+      "group": "veyr_cast",
+      "category": "veyr/cast",
+      "bus": "Enemy vocals",
+      "loop": false,
+      "study": "DOL-12"
+    },
+    {
+      "key": "gho_one",
+      "duration": 1.8,
+      "source": "Uncounted Clerk. A scratch stops in the middle of a word before the rising tear",
+      "variations": 1,
+      "group": "veyr_cast",
+      "category": "veyr/cast",
+      "bus": "Enemy vocals",
+      "loop": false,
+      "study": "GHO-03"
+    },
+    {
+      "key": "gho_two",
+      "duration": 1.8,
+      "source": "Wall Widow. One inward breath, cloth under tension and a dull extinguished footstep",
+      "variations": 1,
+      "group": "veyr_cast",
+      "category": "veyr/cast",
+      "bus": "Enemy vocals",
+      "loop": false,
+      "study": "GHO-06"
+    },
+    {
+      "key": "gho_three",
+      "duration": 1.8,
+      "source": "The Lost Bellman. One wavering overtone with a clear initial strike that stays distinct from the shift bell",
+      "variations": 1,
+      "group": "veyr_cast",
+      "category": "veyr/cast",
+      "bus": "Enemy vocals",
+      "loop": false,
+      "study": "GHO-09"
+    },
+    {
+      "key": "gho_four",
+      "duration": 1.8,
+      "source": "Lantern Echo. Footsteps precede the moving outline and finish just after it fades",
+      "variations": 1,
+      "group": "veyr_cast",
+      "category": "veyr/cast",
+      "bus": "Enemy vocals",
+      "loop": false,
+      "study": "GHO-12"
+    },
+    {
+      "key": "rat_one",
+      "duration": 1.8,
+      "source": "Granary Rat. A dry grain shuffle cuts to a tiny paired claw strike",
+      "variations": 1,
+      "group": "veyr_cast",
+      "category": "veyr/cast",
+      "bus": "Enemy vocals",
+      "loop": false,
+      "study": "RAT-03"
+    },
+    {
+      "key": "rat_two",
+      "duration": 1.8,
+      "source": "Quarry Rat. A trickle of small stones leads the scrape of a broad body",
+      "variations": 1,
+      "group": "veyr_cast",
+      "category": "veyr/cast",
+      "bus": "Enemy vocals",
+      "loop": false,
+      "study": "RAT-06"
+    },
+    {
+      "key": "rat_three",
+      "duration": 1.8,
+      "source": "Bell Rat. A rafter squeak, a falling tick and the quick patter of feet after landing",
+      "variations": 1,
+      "group": "veyr_cast",
+      "category": "veyr/cast",
+      "bus": "Enemy vocals",
+      "loop": false,
+      "study": "RAT-09"
+    },
+    {
+      "key": "rat_four",
+      "duration": 1.8,
+      "source": "Brood Mother. A low chattering warning and a distinctive burlap scrape under the lunge",
+      "variations": 1,
+      "group": "veyr_cast",
+      "category": "veyr/cast",
+      "bus": "Enemy vocals",
+      "loop": false,
+      "study": "RAT-12"
+    },
+    {
+      "key": "dog_one",
+      "duration": 1.8,
+      "source": "Yard Cur. A bowl rings, a breath catches and nails skid after contact",
+      "variations": 1,
+      "group": "veyr_cast",
+      "category": "veyr/cast",
+      "bus": "Enemy vocals",
+      "loop": false,
+      "study": "DOG-03"
+    },
+    {
+      "key": "dog_two",
+      "duration": 1.8,
+      "source": "Royal Mastiff. Collar studs rattle low before heavy paw beats and a long braking scrape",
+      "variations": 1,
+      "group": "veyr_cast",
+      "category": "veyr/cast",
+      "bus": "Enemy vocals",
+      "loop": false,
+      "study": "DOG-06"
+    },
+    {
+      "key": "dog_three",
+      "duration": 1.8,
+      "source": "Tracker Hound. Two audible sniffs end on the head lift, followed by a quick jaw snap",
+      "variations": 1,
+      "group": "veyr_cast",
+      "category": "veyr/cast",
+      "bus": "Enemy vocals",
+      "loop": false,
+      "study": "DOG-09"
+    },
+    {
+      "key": "dog_four",
+      "duration": 1.8,
+      "source": "Rampart Lurcher. A quiet preparatory paw scrape leads a fast rush and two offset landing beats",
+      "variations": 1,
+      "group": "veyr_cast",
+      "category": "veyr/cast",
+      "bus": "Enemy vocals",
+      "loop": false,
+      "study": "DOG-12"
+    }
+  ],
+  "music": [
+    {
+      "key": "score.rusk",
+      "title": "The Second Count",
+      "duration": 162,
+      "sections": [
+        6,
+        96,
+        60
+      ],
+      "direction": "Huge low strings, pounding struck iron in two pairs, silence before each downbeat, urgent prison work rhythm.",
+      "finale": "Second plate engages, rising low string ostinato with brass answers."
+    },
+    {
+      "key": "score.veyr",
+      "title": "Wall of Names",
+      "duration": 96,
+      "direction": "Sparse viol da gamba and low bowed strings in a minor mode, one very distant horn answering a two-note work bell, occasional muted hammer as percussion. No waves, no choir. 60 bpm. Four quiet 24 second phrases."
+    }
+  ],
+  "voice": [
+    [
+      "Rusk",
+      1.2,
+      "Forty-seven."
+    ],
+    [
+      "Rusk",
+      1.6,
+      "I sealed your cage at dawn."
+    ],
+    [
+      "Rusk",
+      2.1,
+      "If you're here … who did I send below?"
+    ],
+    [
+      "Rusk",
+      1.06,
+      "On the scale."
+    ],
+    [
+      "Mara",
+      1.3,
+      "Wait for the slack."
+    ],
+    [
+      "Mara",
+      1,
+      "Now. Pull."
+    ],
+    [
+      "Mara",
+      2.6,
+      "Take his keys. Leave him his ring."
+    ],
+    [
+      "Mara",
+      2.6,
+      "Palm down. Let it remember you."
+    ],
+    [
+      "Mara",
+      3.6,
+      "Wait for the second clack. He tries each lock twice."
+    ],
+    [
+      "Mara",
+      3.2,
+      "I’ll take the service stair. Watch the shutter."
+    ],
+    [
+      "Mara",
+      2.1,
+      "You came the long way for one lock."
+    ],
+    [
+      "Mara",
+      2,
+      "Meet me by the linen shutter."
+    ],
+    [
+      "Mara",
+      2,
+      "I heard a man in that cage."
+    ],
+    [
+      "Mara",
+      3.6,
+      "He kept asking them to call him by his name."
+    ],
+    [
+      "Mara",
+      3.5,
+      "He starts beneath the cracked arch. Count two turns."
+    ],
+    [
+      "Mara",
+      3.1,
+      "When the light goes under his arm, mind your head."
+    ],
+    [
+      "Mara",
+      3.1,
+      "My brother laid those stones. We slept safe behind them."
+    ]
+  ]
+}

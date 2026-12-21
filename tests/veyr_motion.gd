@@ -43,6 +43,23 @@ func exercise() -> void:
 		await studies()
 	if gl and "--studio-only" not in OS.get_cmdline_user_args():
 		await forms()
+	if "--studio-only" not in OS.get_cmdline_user_args():
+		var host = load("res://scenes/tests/character_studio.tscn").instantiate()
+		root.add_child(host)
+		var key := InputEventKey.new()
+		key.keycode = KEY_F8
+		key.pressed = true
+		host.kit.dress(7)
+		host._input(key)
+		var child = host.get_node_or_null("Rehearsal")
+		check(child!=null and child.kit==host.kit.selected and host.game.save_path.is_empty(),"F8 outfit copy")
+		if child:
+			child.select(9)
+			child._input(key)
+			await process_frame
+			check(host.is_processing_input() and host.kit.selected==host.kit.LOOKS[7],"F8 returns with kit")
+		host.queue_free()
+		await process_frame
 	print("REHEARSALS cels ",log_cels.size(),"  windows ",log_windows.size(),"  failures ",failed)
 	await Stage.close_session(self,mini(1,failed))
 
@@ -59,6 +76,7 @@ func studies() -> void:
 		s.ornaments = n % 2 == 0
 		var category := int(n>=8)
 		var total := 0
+		var reel := Image.create_empty(288*6,112*4,false,Image.FORMAT_RGBA8)
 		for i in s.durations.size():
 			var take: bool = i in keys[category]
 			s.show_cel(i,true)
@@ -72,10 +90,12 @@ func studies() -> void:
 			check(actual==expected,"Expected body %d at study %d cel %d but saw %d"%[expected,n,i,actual])
 			log_cels.append([n,s.NAMES[n],i,total,s.durations[i],s.subject.clip,actual,s.rack.scale.x,s.piece.frame])
 			total += s.durations[i]
-			if gl and take:
+			if gl:
 				var image := await snapshot()
-				sheets[category].blit_rect(image,Rect2i(176,100,288,112),Vector2i(keys[category].find(i)*288,n%8*112))
+				reel.blit_rect(image,Rect2i(176,100,288,112),Vector2i(i%6*288,floori(i/6.)*112))
+				if take: sheets[category].blit_rect(image,Rect2i(176,100,288,112),Vector2i(keys[category].find(i)*288,n%8*112))
 			elif not gl: await process_frame
+		if gl: save_image(reel,"reel_%02d"%(n+1))
 		for bg in 3:
 			s.size = 2
 			s.ornaments = bg != 0
@@ -94,6 +114,39 @@ func studies() -> void:
 	for cue in s.SFX:
 		for slot in [1,3]:
 			check(s.sound.library.available(cue[slot]),"Unavailable cue "+str(cue[slot]))
+
+func poses(a) -> void:
+	var names := ["idle","step","walk","run","brake","jump","apex","fall","land","plummet","brace","ladder","hurt","death","keys","pull","unlock","take","palm","drink","roll","slide"]
+	var table := Image.create_empty(128*8,96*names.size(),false,Image.FORMAT_RGBA8)
+	var panel := Image.create_empty(208*8,112*7,false,Image.FORMAT_RGBA8)
+	var order := []
+	a.debug = false
+	s.rack.scale = Vector2.ONE
+	s.rack.position = Vector2(176,100)
+	for y in names.size():
+		if y<12 or y in [14,15,16,17,18]: a.kit.prisoner()
+		else: a.kit.prisoner(true)
+		for j in 8:
+			a.sample(names[y],j/7.)
+			order.append([names[y],j,a.pose])
+			var frame := await snapshot()
+			table.blit_rect(frame,Rect2i(228,114,128,96),Vector2i(j*128,y*96))
+	save_image(table,"gaits")
+	save_data("pose_keys",order)
+	for y in 7:
+		a.kit.dress(0)
+		if y==6: a.kit.prisoner()
+		a.kit.selected[5] = y
+		for j in 8:
+			var poses_ := ["idle","cross","cross","return","thrust","heavy","roll","brace"]
+			a.sample(poses_[j],[.12,.19,.49,.38,.59,.4,.47,.61][j])
+			a.debug = false
+			var left := await snapshot()
+			a.debug = true
+			var right := await snapshot()
+			panel.blit_rect(left if j%2==0 else right,Rect2i(210,100,208,112),Vector2i(j*208,y*112))
+	save_image(panel,"sockets")
+	a.debug = false
 
 func forms() -> void:
 	var a = s.subject
@@ -147,3 +200,4 @@ func forms() -> void:
 	save_image(table,"weapons")
 	save_image(trace,"weapons_debug")
 	save_data("form_keys",log_windows)
+	await poses(a)
